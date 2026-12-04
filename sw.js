@@ -1,7 +1,7 @@
 // Généré par build.py : ne pas modifier à la main.
 // Cache hors ligne : l'appli marche sans réseau une fois ouverte. Nouvelle version = nouveau cache ;
 // les réglages (localStorage) ne sont pas touchés.
-const VERSION = "sport-07d4e7dfbd";
+const VERSION = "sport-3adb2762fe";
 const FICHIERS = ["./", "index.html", "manifest.json", "icone-180.png", "icone-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
