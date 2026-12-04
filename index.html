@@ -2539,7 +2539,8 @@ function fmtDur(sec) {
   return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
 }
 // Liste plate des étapes de la séance, dans l'ordre où on les fait (circuit : tour par tour).
-function buildSteps(warmup, tours, cardio, restSec) {
+// circuit = false (défaut) : toutes les séries d'un exercice à la suite ; true : tour par tour, comme un circuit.
+function buildSteps(warmup, tours, cardio, restSec, circuit) {
   var steps = [];
   if (warmup) warmup.blocks.forEach(function (b) {
     b.steps.forEach(function (st) {
@@ -2550,17 +2551,28 @@ function buildSteps(warmup, tours, cardio, restSec) {
   tours.forEach(function (t) {
     if (!t) return;
     var exs = (t.exercises || []).filter(function (e) { return e && e.ex; });
-    var n = exs.reduce(function (a, e) { return Math.max(a, parseSetsCount(e.sets)); }, 0);
-    for (var r = 1; r <= n; r++) {
-      exs.forEach(function (e) {
-        var cnt = parseSetsCount(e.sets);
-        if (cnt < r) return;
-        var reps = String(e.sets || "").replace(/^\d+\s*[x×]\s*/, "");
-        if (/^\d+([–-]\d+)?$/.test(reps)) reps += " rép.";
-        var info = EX[e.ex] || {};
-        steps.push({ kind: "ex", group: t.label, pos: "Tour " + r + "/" + n, title: info.name || e.ex, muscle: info.muscle, fig: e.ex, sub: reps, rir: e.rir, note: e.note, tech: info.note, dur: parseDur(reps), color: t.color || C.primary });
+    var mk = function (e, pos) {
+      var reps = String(e.sets || "").replace(/^\d+\s*[x×]\s*/, "");
+      if (/^\d+([–-]\d+)?$/.test(reps)) reps += " rép.";
+      var info = EX[e.ex] || {};
+      return { kind: "ex", group: t.label, pos: pos, title: info.name || e.ex, muscle: info.muscle, fig: e.ex, sub: reps, rir: e.rir, note: e.note, tech: info.note, dur: parseDur(reps), color: t.color || C.primary };
+    };
+    var rest = function (sub) { if (restSec > 0) steps.push({ kind: "rest", group: t.label, title: "Repos", sub: sub, dur: restSec, color: C.dim }); };
+    if (circuit) {
+      var n = exs.reduce(function (a, e) { return Math.max(a, parseSetsCount(e.sets)); }, 0);
+      for (var r = 1; r <= n; r++) {
+        exs.forEach(function (e) { if (parseSetsCount(e.sets) >= r) steps.push(mk(e, "Tour " + r + "/" + n)); });
+        if (r < n) rest("avant le tour " + (r + 1) + "/" + n);
+      }
+    } else {
+      exs.forEach(function (e, ei) {
+        var cnt = Math.max(1, parseSetsCount(e.sets));
+        for (var r = 1; r <= cnt; r++) {
+          steps.push(mk(e, "Série " + r + "/" + cnt));
+          if (r < cnt) rest("avant la série " + (r + 1) + "/" + cnt);
+          else if (ei < exs.length - 1) rest("avant : " + ((EX[exs[ei + 1].ex] || {}).name || exs[ei + 1].ex));
+        }
       });
-      if (r < n && restSec > 0) steps.push({ kind: "rest", group: t.label, title: "Repos", sub: "avant le tour " + (r + 1) + "/" + n, dur: restSec, color: C.dim });
     }
   });
   if (cardio) steps.push({ kind: "cardio", group: "Cardio", title: cardio.label, sub: "20 min", note: cardio.note, dur: 20 * 60, color: C.secondary });
@@ -2719,8 +2731,21 @@ function SessionRunner(p) {
     setList(false);
   };
   var quit = function (finished) {
-    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) p.onFinish({ done: nDone, skip: nSkip }); }
+    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) p.onFinish({ done: nDone, skip: nSkip, ex: detail() }); }
     p.onClose();
+  };
+  // Correction manuelle depuis la liste : ○ → ✓ fait → – passé → ○
+  var cycle = function (i) { setStatus(function (s) { var n = Object.assign({}, s); if (!n[i]) n[i] = "fait"; else if (n[i] === "fait") n[i] = "passé"; else delete n[i]; return n; }); };
+  // Détail enregistré : [nom, séries faites, séries prévues] ; l'échauffement est regroupé ; « Passer » ou rien = non fait.
+  var detail = function () {
+    var m = {}, order = [];
+    steps.forEach(function (s, i) {
+      if (s.kind === "rest") return;
+      var k = s.kind === "warmup" ? "Échauffement" : s.title;
+      if (!m[k]) { m[k] = [k, 0, 0]; order.push(k); }
+      m[k][2]++; if (status[i] === "fait") m[k][1]++;
+    });
+    return order.map(function (k) { return m[k]; });
   };
   var nDone = Object.keys(status).filter(function (k) { return status[k] === "fait"; }).length;
   var nSkip = Object.keys(status).filter(function (k) { return status[k] === "passé"; }).length;
@@ -2736,10 +2761,14 @@ function SessionRunner(p) {
     React.createElement("button", { onClick: function () { setList(!list); }, style: { background: "none", border: "none", fontSize: "0.95rem", color: C.secondary, fontWeight: 600, padding: "0.4rem 0", fontVariantNumeric: "tabular-nums" } }, list ? "Fermer" : Math.min(idx + 1, steps.length) + "/" + steps.length + " ☰"));
   var body;
   if (list) {
-    body = React.createElement("div", null, steps.map(function (s, i) {
-      return React.createElement("button", { key: i, onClick: function () { go(i); }, style: { display: "flex", width: "100%", textAlign: "left", gap: "0.6rem", padding: "0.7rem 0.2rem", border: "none", borderBottom: "1px solid " + C.border, background: i === idx ? "#ecfdf5" : "transparent", fontSize: "0.95rem", color: C.text } },
-        React.createElement("span", { style: { width: 22, color: status[i] === "fait" ? C.primary : C.dim } }, status[i] === "fait" ? "✓" : status[i] === "passé" ? "–" : "○"),
-        React.createElement("span", { style: { flex: 1 } }, s.title, React.createElement("span", { style: { color: C.muted } }, s.sub ? " · " + s.sub : ""), s.pos ? React.createElement("span", { style: { color: C.dim } }, " · " + s.pos) : null));
+    body = React.createElement("div", null,
+      React.createElement("div", { style: { fontSize: "0.85rem", color: C.muted, marginBottom: "0.4rem", lineHeight: 1.4 } }, "Touchez le rond pour corriger : ✓ fait, – non fait. Touchez le nom pour y aller."),
+      steps.map(function (s, i) {
+      var st = status[i];
+      return React.createElement("div", { key: i, style: { display: "flex", alignItems: "stretch", borderBottom: "1px solid " + C.border, background: i === idx ? "#ecfdf5" : "transparent" } },
+        React.createElement("button", { "data-mark": i, "aria-label": "Changer l'état", onClick: function () { cycle(i); }, style: { width: 44, border: "none", background: "none", fontSize: "1.1rem", fontWeight: 700, color: st === "fait" ? C.primary : st === "passé" ? C.red : C.dim } }, st === "fait" ? "✓" : st === "passé" ? "–" : "○"),
+        React.createElement("button", { onClick: function () { go(i); }, style: { flex: 1, textAlign: "left", padding: "0.7rem 0.2rem", border: "none", background: "none", fontSize: "0.95rem", color: C.text } },
+          s.title, React.createElement("span", { style: { color: C.muted } }, s.sub ? " · " + s.sub : ""), s.pos ? React.createElement("span", { style: { color: C.dim } }, " · " + s.pos) : null));
     }));
   } else if (end) {
     body = React.createElement("div", { style: { textAlign: "center", paddingTop: "3rem" } },
@@ -2772,7 +2801,14 @@ function StartSession(p) {
     React.createElement("button", { onClick: function () { Sound.init(); p.onStart(); }, style: { width: "100%", minHeight: 56, borderRadius: 14, border: "none", background: C.primary, color: "#fff", fontSize: "1.15rem", fontWeight: 800 } },
       saved && saved.idx < p.count && (saved.idx > 0 || Object.keys(saved.status || {}).length > 0) ? "▶ Reprendre la séance (" + (saved.idx + 1) + "/" + p.count + ")" : "▶ Lancer la séance"),
     React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.75rem", flexWrap: "wrap" } },
-      React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, "Repos entre les tours"),
+      React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, "Ordre"),
+      [[false, "Série par série"], [true, "Circuit"]].map(function (o) {
+        var on = !!p.circuit === o[0];
+        return React.createElement("button", { key: o[1], onClick: function () { p.setCircuit(o[0]); }, style: { padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, o[1]);
+      })),
+    p.circuit ? React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.35rem" } }, "Circuit : un passage par exercice à chaque tour (plus long à la salle, pour les jours où vous avez le temps)") : null,
+    React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.6rem", flexWrap: "wrap" } },
+      React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, p.circuit ? "Repos entre les tours" : "Repos entre les séries"),
       restOpts.map(function (r) {
         var on = p.rest === r;
         return React.createElement("button", { key: r, onClick: function () { p.setRest(r); }, style: { padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, r ? r + " s" : "aucun");
@@ -2899,7 +2935,7 @@ function Schema(p) {
 }
 
 // ─── NAVIGATION ───────────────────────────────────────────────────
-var TAB_TITLES = { seances: "Séance", reglages: "Réglages", progression: "Progressions", rehab: "Rééducation", volume: "Analyse", lacunes: "Analyse" };
+var TAB_TITLES = { seances: "Séance", reglages: "Réglages", progression: "Progressions", rehab: "Rééducation", volume: "Analyse", lacunes: "Analyse", suivi: "Analyse" };
 function AppHeader(p) {
   var E = React.createElement, t = p.tab;
   var seg = function (items) {
@@ -2914,7 +2950,7 @@ function AppHeader(p) {
       t === "seances" ? E("button", { onClick: function () { p.setTab("reglages"); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 600, padding: "0.4rem 0" } }, "Réglages")
         : t === "reglages" ? E("button", { onClick: function () { p.setTab("seances"); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 700, padding: "0.4rem 0" } }, "OK") : null),
     t === "seances" ? seg([{ label: "Salle", on: p.mode === "salle", go: function () { p.setMode("salle"); } }, { label: "Maison", on: p.mode === "maison", go: function () { p.setMode("maison"); } }]) : null,
-    t === "volume" || t === "lacunes" ? seg([{ label: "Volume", on: t === "volume", go: function () { p.setTab("volume"); } }, { label: "Groupes lacunaires", on: t === "lacunes", go: function () { p.setTab("lacunes"); } }]) : null);
+    t === "volume" || t === "lacunes" || t === "suivi" ? seg([{ label: "Volume", on: t === "volume", go: function () { p.setTab("volume"); } }, { label: "Groupes lacunaires", on: t === "lacunes", go: function () { p.setTab("lacunes"); } }, { label: "Suivi", on: t === "suivi", go: function () { p.setTab("suivi"); } }]) : null);
 }
 var TAB_ICONS = {
   seances: "M3 12h18M6 8v8M18 8v8M3 10v4M21 10v4",
@@ -2925,7 +2961,7 @@ var TAB_ICONS = {
 function BottomBar(p) {
   var E = React.createElement;
   var items = [["seances", "Séance"], ["progression", "Progressions"], ["rehab", "Rééducation"], ["volume", "Analyse"]];
-  var cur = p.tab === "reglages" ? "seances" : p.tab === "lacunes" ? "volume" : p.tab;
+  var cur = p.tab === "reglages" ? "seances" : p.tab === "lacunes" || p.tab === "suivi" ? "volume" : p.tab;
   return E("nav", { style: { position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", background: "rgba(255,255,255,0.96)", borderTop: "1px solid " + C.border, paddingBottom: "env(safe-area-inset-bottom)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)" } },
     items.map(function (it) {
       var on = cur === it[0];
@@ -2950,6 +2986,38 @@ function DoneMark(p) {
     done ? E("span", { style: { color: C.primary, fontWeight: 700 } }, "✓ Faite " + fmtDay(done.d) + (done.done ? " · " + done.done + " étapes" + (done.skip ? ", " + done.skip + " passées" : "") : ""))
       : E("span", { style: { color: C.muted } }, "Pas encore faite cette semaine"),
     E("button", { onClick: done ? p.onUnmark : p.onMark, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, done ? "Annuler" : "Marquer comme faite"));
+}
+// ─── SUIVI DES EXERCICES FAITS (onglet Analyse › Suivi) ───
+// Lit sport-hist : ex = [[nom, séries faites, séries prévues]] enregistré en fin de séance guidée.
+function Suivi(p) {
+  var E = React.createElement, w = weekStartStr();
+  var d0 = new Date(); d0.setDate(d0.getDate() - 27); var lim = dayStr(d0);
+  var recent = (p.hist || []).filter(function (x) { return x.d >= lim; }).slice().reverse();
+  var line = function (r, key) {
+    var full = r[1] >= r[2], none = r[1] === 0;
+    return E("div", { key: key, style: { display: "flex", justifyContent: "space-between", padding: "0.3rem 0", fontSize: "0.95rem", borderTop: "1px solid " + C.border } },
+      E("span", { style: { color: r[0] === "Échauffement" ? C.muted : C.text } }, r[0]),
+      E("span", { style: { fontWeight: 700, color: full ? C.primary : none ? C.red : C.accent, fontVariantNumeric: "tabular-nums" } }, r[1] + "/" + r[2] + (full ? " ✓" : none ? " ✗" : "")));
+  };
+  var card = function (x, i) {
+    var exs = x.ex || [], tot = exs.filter(function (r) { return r[0] !== "Échauffement"; }).reduce(function (a, r) { return [a[0] + r[1], a[1] + r[2]]; }, [0, 0]);
+    return E("div", { key: i, "data-suivi": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.7rem" } },
+      E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", marginBottom: exs.length ? "0.4rem" : 0 } },
+        E("span", { style: { fontWeight: 800, fontSize: "1.05rem" } }, (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d) + (x.m === "maison" ? " · Maison" : x.m === "salle" ? " · Salle" : "")),
+        E("span", { style: { fontSize: "0.9rem", color: C.muted, whiteSpace: "nowrap" } }, exs.length ? tot[0] + "/" + tot[1] + " séries" : "cochée à la main")),
+      exs.map(line));
+  };
+  var agg = {};
+  recent.forEach(function (x) { (x.ex || []).forEach(function (r) { if (r[0] === "Échauffement") return; var a = agg[r[0]] || (agg[r[0]] = [r[0], 0, 0]); a[1] += r[1]; a[2] += r[2]; }); });
+  var often = Object.keys(agg).map(function (k) { return agg[k]; }).filter(function (a) { return a[1] < a[2]; }).sort(function (a, b) { return a[1] / a[2] - b[1] / b[2]; });
+  var h = function (t) { return E("div", { style: { fontSize: "0.8rem", fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: "0.04em", margin: "1rem 0 0.5rem" } }, t); };
+  var thisW = recent.filter(function (x) { return x.d >= w; }), before = recent.filter(function (x) { return x.d < w; });
+  if (!recent.length) return E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5, padding: "1rem 0" } }, "Aucune séance ces 4 dernières semaines. Le détail des exercices s'enregistre quand vous touchez « Fermer » à la fin d'une séance guidée : « Fait » compte, « Passer » ne compte pas.");
+  return E("div", null,
+    h("Cette semaine"), thisW.length ? thisW.map(card) : E("div", { style: { color: C.muted, fontSize: "0.95rem" } }, "Aucune séance cette semaine."),
+    often.length ? h("4 dernières semaines · souvent non faits") : null,
+    often.length ? E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.5rem 1rem" } }, often.map(function (r, i) { return line(r, i); })) : null,
+    before.length ? h("Semaines précédentes") : null, before.map(card));
 }
 // Réglages gardés entre deux ouvertures (localStorage, clés "sport-…")
 function usePersist(key, def) {
@@ -3027,17 +3095,18 @@ function App() {
   }).filter(Boolean).map(t => adaptTour(t, seance, rp));
   const t4 = showT4 && seance !== "K" ? adaptTour(tourSet["T4"], seance, rp) : null;
   const [restSec, setRestSec] = usePersist("restSec", 0);
+  const [circuit, setCircuit] = usePersist("circuit", false);
   const [running, setRunning] = useState(false);
   const [hist, setHist] = usePersist("hist", []);
   const markDone = function (st) {
     var d = dayStr(new Date()), w = weekStartStr();
-    setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }).concat([{ d: d, slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0 }]).slice(-300); });
+    setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }).concat([{ d: d, slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null }]).slice(-300); });
   };
   const unmarkDone = function () { var w = weekStartStr(); setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }); }); };
   const [showDetail, setShowDetail] = usePersist("detail", false);
   const runCardio = hasCardio && cardioInfo ? { label: cardioInfo.label.replace(/^\S+\s/, ""), note: (cardioAdvice && cardioAdvice.note) || cardioInfo.note } : null;
-  const runSteps = seance === "K" ? [] : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec);
-  const runSig = [mode, seance, rp, tendinite ? 1 : 0, runSteps.length, runSteps.map(function (x) { return x.title; }).join("|").length].join("-");
+  const runSteps = seance === "K" ? [] : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec, circuit);
+  const runSig = [mode, seance, rp, tendinite ? 1 : 0, circuit ? "c" : "s", runSteps.length, runSteps.map(function (x) { return x.title; }).join("|").length].join("-");
   return /*#__PURE__*/React.createElement("div", {
     style: {
       minHeight: "100vh",
@@ -3360,7 +3429,7 @@ function App() {
     /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", opacity: 0.7 }
     }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? " 🏃" : ""));
-  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
+  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
   })), (showDetail || seance === "K") && ( /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3963,7 +4032,7 @@ function App() {
       textAlign: "center",
       lineHeight: 1.5
     }
-  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
+  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "suivi" && React.createElement(Suivi, { hist: hist }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
 }
 const container = document.getElementById('root');
 const root = ReactDOM.createRoot(container);
