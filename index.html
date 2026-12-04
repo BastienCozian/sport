@@ -1040,27 +1040,17 @@ const COMPLEMENT_MAP = {
 const WARMUP = {
   salle: {
     S1: {
-      total: "~14 min",
+      total: "~12 min",
       hasSuspension: true,
       blocks: [{
         type: "cardio",
         label: "Cardio doux",
-        duration: "4 min",
+        duration: "6 min",
         color: C.secondary,
         steps: [{
           txt: "Vélo elliptique RPE 3/10",
-          time: "4 min",
+          time: "6 min",
           detail: "Pédalage doux. EN PARALLÈLE : rotations d'épaules en grands cercles (bras tendus, 5 cercles avant/arrière). Puis rotations coudes et poignets 30s chacun."
-        }]
-      }, {
-        type: "cardio",
-        label: "Rameur lent",
-        duration: "4 min",
-        color: C.secondary,
-        steps: [{
-          txt: "Rameur RPE 3–4/10, cadence très basse",
-          time: "4 min",
-          detail: "Focus sur l'ouverture thoracique à chaque traction. Dos bien droit. Pas de performance — juste activation circulatoire et mobilité thoracique."
         }]
       }, {
         type: "mobilite",
@@ -1135,27 +1125,17 @@ const WARMUP = {
       }]
     },
     S2: {
-      total: "~10 min",
+      total: "~9 min",
       hasSuspension: false,
       blocks: [{
         type: "cardio",
         label: "Cardio doux",
-        duration: "4 min",
+        duration: "5 min",
         color: C.secondary,
         steps: [{
           txt: "Vélo elliptique RPE 3/10",
-          time: "4 min",
+          time: "5 min",
           detail: "EN PARALLÈLE : rotations d'épaules puis coudes puis poignets. Insister sur les poignets : flex/extension lente, puis cercles."
-        }]
-      }, {
-        type: "cardio",
-        label: "Rameur lent",
-        duration: "2 min",
-        color: C.secondary,
-        steps: [{
-          txt: "Rameur RPE 3/10, 2 min seulement",
-          time: "2 min",
-          detail: "Plus court que S1/S3 car pas de suspension. Focus sur l'ouverture de la poitrine à chaque mouvement."
         }]
       }, {
         type: "mobilite",
@@ -1192,27 +1172,17 @@ const WARMUP = {
       }]
     },
     S3: {
-      total: "~14 min",
+      total: "~12 min",
       hasSuspension: true,
       blocks: [{
         type: "cardio",
         label: "Cardio doux",
-        duration: "4 min",
+        duration: "6 min",
         color: C.secondary,
         steps: [{
           txt: "Vélo elliptique RPE 3/10",
-          time: "4 min",
+          time: "6 min",
           detail: "EN PARALLÈLE : rotations épaules, coudes, poignets. Insister sur la mobilité thoracique en pédalant — se tenir droit, ouvrir la poitrine."
-        }]
-      }, {
-        type: "cardio",
-        label: "Rameur lent",
-        duration: "4 min",
-        color: C.secondary,
-        steps: [{
-          txt: "Rameur RPE 3–4/10",
-          time: "4 min",
-          detail: "S3 contient T3 (tirage horiz) + T1 (lat pulldown). Le rameur prépare les deux. Accent sur la traction des coudes vers les hanches à chaque coup."
         }]
       }, {
         type: "mobilite",
@@ -1878,7 +1848,7 @@ function volCell(row, key, ids, showT4) {
 function KineCard() {
   return React.createElement("div", { style: { padding: "1rem", background: C.purple + "10", border: "1.5px solid " + C.purple, borderRadius: 12, marginBottom: "0.65rem" } },
     React.createElement("div", { style: { fontWeight: 800, color: C.purple, fontSize: "0.95rem", marginBottom: 4 } }, "🩺 Séance kiné"),
-    React.createElement("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.6 } }, "Exercices prescrits par ton kiné, à faire seul. Cette séance remplace un entraînement de la semaine."),
+    React.createElement("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.6 } }, "Exercices du kiné, à lancer en séance guidée. Cette séance remplace un entraînement de la semaine."),
     React.createElement("div", { style: { fontSize: "0.92rem", color: C.dim, marginTop: 6 } }, "Rééducation des poignets : toujours quotidienne (onglet Rééducation)."));
 }
 function ReprisePanel(p) {
@@ -2539,7 +2509,14 @@ function fmtDur(sec) {
   return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
 }
 // Liste plate des étapes de la séance, dans l'ordre où on les fait (circuit : tour par tour).
-// circuit = false (défaut) : toutes les séries d'un exercice à la suite ; true : tour par tour, comme un circuit.
+// Repos conseillé entre deux séries d'un même exercice (mode série par série).
+// Sources : Grgic 2017 (Sports Med) : 60–120 s suffisent pour la force chez le non-confirmé, > 2 min pour les confirmés ;
+// Singer 2024 (Front Sports Act Living) : petit gain d'hypertrophie au-delà de 60 s, plateau après 90 s.
+// → 2 min polyarticulaires lourds, 90 s isolement, 60 s gainage / mobilité / rééducation.
+var REST_EX = { latPull: 120, inclinePress: 120, rowMachine: 120, rowBag: 120, pushupIncl: 120, tricepsDip: 120, reverseLunge: 120, stepUp: 120,
+  legCurl: 90, legExtIso: 90, lateralRaise: 90, lateralRaiseDB: 90, tricepsCable: 90, straightArmPD: 90, reverseFly: 90, wristRopes: 90, gluteBridge: 90 };
+function restFor(id) { return REST_EX[id] || 60; }
+// circuit = true (défaut) : tour par tour ; false : toutes les séries d'un exercice à la suite (machines prises), repos adapté.
 function buildSteps(warmup, tours, cardio, restSec, circuit) {
   var steps = [];
   if (warmup) warmup.blocks.forEach(function (b) {
@@ -2557,26 +2534,44 @@ function buildSteps(warmup, tours, cardio, restSec, circuit) {
       var info = EX[e.ex] || {};
       return { kind: "ex", group: t.label, pos: pos, title: info.name || e.ex, muscle: info.muscle, fig: e.ex, sub: reps, rir: e.rir, note: e.note, tech: info.note, dur: parseDur(reps), color: t.color || C.primary };
     };
-    var rest = function (sub) { if (restSec > 0) steps.push({ kind: "rest", group: t.label, title: "Repos", sub: sub, dur: restSec, color: C.dim }); };
+    var rest = function (sub, sec) { if (sec > 0) steps.push({ kind: "rest", group: t.label, title: "Repos", sub: sub, dur: sec, color: C.dim }); };
     if (circuit) {
       var n = exs.reduce(function (a, e) { return Math.max(a, parseSetsCount(e.sets)); }, 0);
       for (var r = 1; r <= n; r++) {
         exs.forEach(function (e) { if (parseSetsCount(e.sets) >= r) steps.push(mk(e, "Tour " + r + "/" + n)); });
-        if (r < n) rest("avant le tour " + (r + 1) + "/" + n);
+        if (r < n) rest("avant le tour " + (r + 1) + "/" + n, restSec);
       }
     } else {
       exs.forEach(function (e, ei) {
         var cnt = Math.max(1, parseSetsCount(e.sets));
         for (var r = 1; r <= cnt; r++) {
           steps.push(mk(e, "Série " + r + "/" + cnt));
-          if (r < cnt) rest("avant la série " + (r + 1) + "/" + cnt);
-          else if (ei < exs.length - 1) rest("avant : " + ((EX[exs[ei + 1].ex] || {}).name || exs[ei + 1].ex));
+          if (r < cnt) rest("avant la série " + (r + 1) + "/" + cnt, restFor(e.ex));
+          else if (ei < exs.length - 1) rest("avant : " + ((EX[exs[ei + 1].ex] || {}).name || exs[ei + 1].ex), restFor(e.ex));
         }
       });
     }
   });
   if (cardio) steps.push({ kind: "cardio", group: "Cardio", title: cardio.label, sub: "20 min", note: cardio.note, dur: 20 * 60, color: C.secondary });
   return steps;
+}
+
+// Séance kiné : contenu réel communiqué par l'utilisateur (exercices épaule non détaillés).
+// Course : 5 × (1 min marche + 2 min course), minuteurs enchaînés (chain) qui démarrent seuls après le premier.
+function kineSteps() {
+  var G = "Séance kiné", col = C.purple, st = [];
+  var sets = function (title, n, reps, fig) { for (var r = 1; r <= n; r++) st.push({ kind: "ex", group: G, pos: "Série " + r + "/" + n, title: title, sub: reps, fig: fig, color: col }); };
+  st.push({ kind: "warmup", group: G + " · Échauffement", title: "Vélo elliptique", sub: "5 min", dur: 300, color: C.secondary });
+  st.push({ kind: "ex", group: G, title: "Déplacement latéral avec élastique", sub: "3 allers-retours", fig: "lateralBand", color: col });
+  sets("Fentes, élastique fixé sur le côté", 3, "10 rép.");
+  sets("Exercice épaule 1 (kiné)", 3, "10 rép.");
+  for (var i = 1; i <= 5; i++) {
+    st.push({ kind: "ex", group: G + " · Course", pos: "Bloc " + i + "/5", title: "Marche", sub: "1 min", dur: 60, chain: true, autoStart: i > 1, color: C.secondary });
+    st.push({ kind: "ex", group: G + " · Course", pos: "Bloc " + i + "/5", title: "Course", sub: "2 min", dur: 120, chain: true, autoStart: true, color: C.secondary });
+  }
+  sets("Exercice épaule 2 (kiné)", 3, "10 rép.");
+  sets("Exercice épaule 3 (kiné)", 3, "10 rép.");
+  return st;
 }
 
 // Bips : Web Audio en session « ambient » (Safari ≥ 16.4) pour se mélanger à la musique sans la couper.
@@ -2699,7 +2694,7 @@ function StepView(p) {
     s.sub ? React.createElement("div", { style: { fontSize: "1.5rem", fontWeight: 700, color: s.color, marginTop: "0.3rem" } }, s.sub, s.rir ? React.createElement("span", { style: { fontSize: "0.95rem", color: C.muted, fontWeight: 500 } }, "  · RIR " + s.rir) : null) : null,
     s.muscle ? React.createElement("div", { style: { fontSize: "0.9rem", color: C.muted, marginTop: "0.2rem" } }, s.muscle) : null,
     s.fig ? React.createElement(Schema, { id: s.fig, h: 120, style: { justifyContent: "center", marginTop: "0.9rem" } }) : null,
-    s.dur > 0 ? React.createElement(StepTimer, { dur: s.dur, auto: s.kind === "rest", color: s.color }) : null,
+    s.dur > 0 ? React.createElement(StepTimer, { dur: s.dur, auto: s.kind === "rest" || !!s.autoStart, color: s.color, onDone: s.chain ? p.onDone : null }) : null,
     s.note ? React.createElement("div", { style: { fontSize: "1rem", lineHeight: 1.5, marginTop: "1.2rem", color: C.text } }, s.note) : null,
     s.tech ? React.createElement("div", { style: { marginTop: "1rem" } },
       React.createElement("button", { onClick: function () { setShowTech(!showTech); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.3rem 0" } }, showTech ? "Masquer la technique" : "Voir la technique"),
@@ -2776,7 +2771,7 @@ function SessionRunner(p) {
       React.createElement("div", { style: { fontSize: "1.8rem", fontWeight: 800, marginTop: "0.5rem" } }, "Séance terminée"),
       React.createElement("div", { style: { fontSize: "1.05rem", color: C.muted, marginTop: "0.6rem" } }, nDone + " étape" + (nDone > 1 ? "s" : "") + " faite" + (nDone > 1 ? "s" : "") + (nSkip ? " · " + nSkip + " passée" + (nSkip > 1 ? "s" : "") : "")));
   } else {
-    body = React.createElement(StepView, { key: idx, step: steps[idx] });
+    body = React.createElement(StepView, { key: idx, step: steps[idx], onDone: function () { go(idx + 1, "fait"); } });
   }
   var foot = list ? null : end
     ? React.createElement("div", { style: { display: "flex", gap: "0.5rem" } }, bar("◀ Retour", function () { go(steps.length - 1); }), bar("Fermer", function () { quit(true); }, { main: true, flex: 2 }))
@@ -2800,15 +2795,15 @@ function StartSession(p) {
   return React.createElement("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 16, padding: "1rem", margin: "0.2rem 0 1rem" } },
     React.createElement("button", { onClick: function () { Sound.init(); p.onStart(); }, style: { width: "100%", minHeight: 56, borderRadius: 14, border: "none", background: C.primary, color: "#fff", fontSize: "1.15rem", fontWeight: 800 } },
       saved && saved.idx < p.count && (saved.idx > 0 || Object.keys(saved.status || {}).length > 0) ? "▶ Reprendre la séance (" + (saved.idx + 1) + "/" + p.count + ")" : "▶ Lancer la séance"),
-    React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.75rem", flexWrap: "wrap" } },
+    !p.kine && React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.75rem", flexWrap: "wrap" } },
       React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, "Ordre"),
-      [[false, "Série par série"], [true, "Circuit"]].map(function (o) {
+      [[true, "Circuit"], [false, "Série par série"]].map(function (o) {
         var on = !!p.circuit === o[0];
         return React.createElement("button", { key: o[1], onClick: function () { p.setCircuit(o[0]); }, style: { padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, o[1]);
       })),
-    p.circuit ? React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.35rem" } }, "Circuit : un passage par exercice à chaque tour (plus long à la salle, pour les jours où vous avez le temps)") : null,
-    React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.6rem", flexWrap: "wrap" } },
-      React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, p.circuit ? "Repos entre les tours" : "Repos entre les séries"),
+    p.circuit || p.kine ? null : React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.35rem", lineHeight: 1.4 } }, "Si les machines sont prises : toutes les séries d'un exercice à la suite. Repos adapté : 2 min (exercices lourds), 1 min 30 (isolement), 1 min (gainage)."),
+    p.circuit && !p.kine && React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.6rem", flexWrap: "wrap" } },
+      React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, "Repos entre les tours"),
       restOpts.map(function (r) {
         var on = p.rest === r;
         return React.createElement("button", { key: r, onClick: function () { p.setRest(r); }, style: { padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, r ? r + " s" : "aucun");
@@ -2978,7 +2973,9 @@ function DetailToggle(p) {
 // ─── SUIVI DES SÉANCES FAITES (sport-hist : [{ d: "AAAA-MM-JJ", slot, s, m, done, skip }]) ───
 function dayStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function weekStartStr() { var d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayStr(d); } // semaine du lundi
-function doneThisWeek(hist, slot) { var w = weekStartStr(); return (hist || []).filter(function (x) { return x.slot === slot && x.d >= w; }).pop() || null; }
+// Historique jamais effacé : une entrée remplacée (rep) ou annulée (off) reste stockée mais n'est plus affichée.
+function liveHist(hist) { return (hist || []).filter(function (x) { return !x.rep && !x.off; }); }
+function doneThisWeek(hist, slot) { var w = weekStartStr(); return liveHist(hist).filter(function (x) { return x.slot === slot && x.d >= w; }).pop() || null; }
 function fmtDay(ds) { var p = ds.split("-"), d = new Date(+p[0], p[1] - 1, +p[2]); return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][d.getDay()] + " " + d.getDate(); }
 function DoneMark(p) {
   var E = React.createElement, done = doneThisWeek(p.hist, p.slot);
@@ -2992,7 +2989,7 @@ function DoneMark(p) {
 function Suivi(p) {
   var E = React.createElement, w = weekStartStr();
   var d0 = new Date(); d0.setDate(d0.getDate() - 27); var lim = dayStr(d0);
-  var recent = (p.hist || []).filter(function (x) { return x.d >= lim; }).slice().reverse();
+  var recent = liveHist(p.hist).filter(function (x) { return x.d >= lim; }).slice().reverse();
   var line = function (r, key) {
     var full = r[1] >= r[2], none = r[1] === 0;
     return E("div", { key: key, style: { display: "flex", justifyContent: "space-between", padding: "0.3rem 0", fontSize: "0.95rem", borderTop: "1px solid " + C.border } },
@@ -3095,17 +3092,17 @@ function App() {
   }).filter(Boolean).map(t => adaptTour(t, seance, rp));
   const t4 = showT4 && seance !== "K" ? adaptTour(tourSet["T4"], seance, rp) : null;
   const [restSec, setRestSec] = usePersist("restSec", 0);
-  const [circuit, setCircuit] = usePersist("circuit", false);
+  const [circuit, setCircuit] = usePersist("circuit", true);
   const [running, setRunning] = useState(false);
   const [hist, setHist] = usePersist("hist", []);
   const markDone = function (st) {
     var d = dayStr(new Date()), w = weekStartStr();
-    setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }).concat([{ d: d, slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null }]).slice(-300); });
+    setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { rep: 1 }) : x; }).concat([{ d: d, t: Date.now(), slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null }]); });
   };
-  const unmarkDone = function () { var w = weekStartStr(); setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }); }); };
+  const unmarkDone = function () { var w = weekStartStr(); setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { off: 1 }) : x; }); }); };
   const [showDetail, setShowDetail] = usePersist("detail", false);
   const runCardio = hasCardio && cardioInfo ? { label: cardioInfo.label.replace(/^\S+\s/, ""), note: (cardioAdvice && cardioAdvice.note) || cardioInfo.note } : null;
-  const runSteps = seance === "K" ? [] : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec, circuit);
+  const runSteps = seance === "K" ? kineSteps() : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec, circuit);
   const runSig = [mode, seance, rp, tendinite ? 1 : 0, circuit ? "c" : "s", runSteps.length, runSteps.map(function (x) { return x.title; }).join("|").length].join("-");
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3429,7 +3426,7 @@ function App() {
     /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", opacity: 0.7 }
     }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? " 🏃" : ""));
-  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
+  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), runSteps.length > 0 && React.createElement(StartSession, { kine: seance === "K", sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
   })), (showDetail || seance === "K") && ( /*#__PURE__*/React.createElement("div", {
     style: {
