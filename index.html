@@ -330,36 +330,36 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 
 const C = {
-  bg: "#f8f9fa",
+  bg: "#f2f2f7",
   card: "#ffffff",
-  border: "#e5e7eb",
-  primary: "#059669",
-  secondary: "#2563eb",
-  accent: "#d97706",
-  text: "#111827",
-  muted: "#4b5563",
-  dim: "#9ca3af",
-  red: "#dc2626",
-  purple: "#7c3aed",
-  orange: "#ea580c",
-  pink: "#db2777",
-  t1: "#059669",
-  t2: "#2563eb",
-  t3: "#d97706",
-  t4: "#db2777"
+  border: "#e3e3e8",
+  primary: "#1a6ed8",
+  secondary: "#1a6ed8",
+  accent: "#a35a00",
+  text: "#1c1c1e",
+  muted: "#55555c",
+  dim: "#8e8e93",
+  red: "#c4161c",
+  purple: "#3a3a3f",
+  orange: "#3a3a3f",
+  pink: "#3a3a3f",
+  t1: "#3a3a3f",
+  t2: "#3a3a3f",
+  t3: "#3a3a3f",
+  t4: "#3a3a3f"
 };
 
 // ─── EXERCISE DICT ────────────────────────────────────────────────
 const EX = {
   latPull: {
-    name: "Lat pulldown",
+    name: "Tirage vertical (lat pulldown)",
     muscle: "Dos (grand dorsal) + biceps",
-    note: "Tirer vers le HAUT de la poitrine. Coudes vers les hanches. Recul buste ~10°. Descente 3s. Clé pour la traction. Objectif : atteindre 70 kg = poids de corps."
+    note: "Tirer vers le haut de la poitrine. Coudes vers les hanches. Recul buste ~10°. Descente 3s. Clé pour la traction. Objectif : atteindre 70 kg = poids de corps."
   },
   inclinePress: {
     name: "Développé incliné / Pompes inclinées",
     muscle: "Pectoraux haut + triceps + épaules",
-    note: "Machine : poignées au bas poitrine, coudes à 45°, descente 2–3s. Pompes inclinées : mains sur surface 60–80 cm, coudes à 45°. ⚠️ Transition progressive vers pompes au sol."
+    note: "Machine : poignées au bas poitrine, coudes à 45°, descente 2–3s. Pompes inclinées : mains sur surface 60–80 cm, coudes à 45°. Transition progressive vers pompes au sol."
   },
   rowMachine: {
     name: "Tirage horizontal",
@@ -367,39 +367,39 @@ const EX = {
     note: "Coudes près du corps. Serrer les omoplates en fin de tirage. Buste droit. Dans T3 : biceps récupérés depuis T1 (via jambes comme repos actif entre les deux tirages)."
   },
   hollow: {
-    name: "Hollow hold",
+    name: "Gainage creux (hollow)",
     muscle: "Transverse + droit profond",
-    note: "Sur le dos, bas du dos collé au sol. Jambes + bras tendus. Version facile : jambes à 60°. Fondamental L-sit. ✅ Aucun appui coude."
+    note: "Sur le dos, bas du dos collé au sol. Jambes + bras tendus. Version facile : jambes à 60°. Fondamental L-sit. Aucun appui coude."
   },
   deadbug: {
-    name: "Dead bug",
+    name: "Gainage dos au sol (dead bug)",
     muscle: "Stabilité antirotation profonde",
-    note: "Sur le dos, bras + jambes à 90°. Tendre bras + jambe OPPOSÉS sans cambrer le bas du dos. Très lent. ✅ Aucun appui coude."
+    note: "Sur le dos, bras + jambes à 90°. Tendre bras + jambe opposés sans cambrer le bas du dos. Très lent. Aucun appui coude."
   },
   legRaiseHip: {
     name: "Relevé jambes + bassin",
     muscle: "Droit abdomen bas + psoas",
-    note: "Allongé, mains sous fessiers. Monter jambes à 90°, basculer légèrement le bassin. Descente sans toucher le sol. ✅ Aucun appui coude."
+    note: "Allongé, mains sous fessiers. Monter jambes à 90°, basculer légèrement le bassin. Descente sans toucher le sol. Aucun appui coude."
   },
   superman: {
-    name: "Superman (maintien 10s)",
+    name: "Superman, maintien 10 s",
     muscle: "Érecteurs rachis + fessiers",
-    note: "Allongé ventre. Soulever bras + jambes. MAINTENIR 8–10s. Fibres lentes = maintien > reps rapides. ✅ Aucun appui coude."
+    note: "Allongé ventre. Soulever bras + jambes. Maintenir 8–10s. Fibres lentes = maintien > reps rapides. Aucun appui coude."
   },
   legExtIso: {
-    name: "Leg extension isométrique",
+    name: "Extension des jambes isométrique",
     muscle: "Quadriceps (VMO)",
-    note: "⚠️ GENOU : travailler entre 90° et 45° de flexion, ne pas finir jambe tendue. Maintien 6s/rep. Recommandation SFP : en chaîne ouverte, la zone 90°→45° est celle où la contrainte sur la rotule est la plus faible."
+    note: "Genou : travailler entre 90° et 45° de flexion, ne pas finir jambe tendue. Maintien 6s/rep. Recommandation SFP : en chaîne ouverte, la zone 90°→45° est celle où la contrainte sur la rotule est la plus faible."
   },
   legCurl: {
-    name: "Leg curl",
+    name: "Flexion des jambes (leg curl)",
     muscle: "Ischio-jambiers",
     note: "Mouvement contrôlé, descente 3s. Pas de balancement du bassin."
   },
   reverseLunge: {
     name: "Fentes arrière (4 kg)",
     muscle: "Jambes + fessiers",
-    note: "⚠️ GENOU : fente ARRIÈRE. Genou avant à 90° max. Descente contrôlée."
+    note: "Genou : fente arrière. Genou avant à 90° max. Descente contrôlée."
   },
   lateralBand: {
     name: "Déplacement latéral élastique",
@@ -407,14 +407,14 @@ const EX = {
     note: "Élastique sous les genoux. Pieds parallèles. 1 aller-retour ~10 m. Excellent SFP."
   },
   windshieldWiper: {
-    name: "Windshield wiper allongé",
+    name: "Essuie-glace allongé",
     muscle: "Obliques (excentrique + concentrique) + transverse",
-    note: "Sur le dos, jambes tendues à 90°. Laisser tomber les deux jambes d'un côté lentement (3s). Revenir au centre avec les obliques. ✅ Aucun appui épaule. ⚠️ Genou : limiter à 30–45° si douleur rotulienne."
+    note: "Sur le dos, jambes tendues à 90°. Laisser tomber les deux jambes d'un côté lentement (3s). Revenir au centre avec les obliques. Aucun appui épaule. Genou : limiter à 30–45° si douleur rotulienne."
   },
   russianTwist: {
-    name: "Russian twist",
+    name: "Rotation du buste assis (russian twist)",
     muscle: "Obliques (rotation dynamique)",
-    note: "⚠️ PROGRESSION : Étape 1 = pieds au sol, sans poids. Voir onglet Progressions."
+    note: "Progression : Étape 1 = pieds au sol, sans poids. Voir onglet Progressions."
   },
   wristRopes: {
     name: "Exercice avant-bras (sangles)",
@@ -422,52 +422,52 @@ const EX = {
     note: "Corps légèrement penché en arrière. Angle contrôle le poids. En dernier de T3 : préhension fraîche."
   },
   plankElbow: {
-    name: "Planche mountain climber (coudes)",
-    muscle: "Core + fléchisseurs hanche",
-    note: "Appui sur COUDES (pas les poignets ✅). Corps gainé. Genou vers la poitrine en alternance."
+    name: "Planche sur les coudes, genoux à la poitrine",
+    muscle: "Gainage + fléchisseurs hanche",
+    note: "Appui sur coudes (pas les poignets). Corps gainé. Genou vers la poitrine en alternance."
   },
   // T4 — compléments
   lateralRaise: {
     name: "Élévation latérale",
     muscle: "Deltoïdes latéraux",
-    note: "Haltère ou poulie basse. Bras tendus, monter à hauteur épaule. 1–2 kg au début. ⚠️ Coude : légèrement fléchi mais pas de charge en flexion — surveiller. Fondamental front lever + muscle-up."
+    note: "Haltère ou poulie basse. Bras tendus, monter à hauteur épaule. 1–2 kg au début. Coude : légèrement fléchi mais pas de charge en flexion, surveiller. Fondamental front lever + muscle-up."
   },
   tricepsCable: {
     name: "Extension triceps poulie (corde)",
     muscle: "Triceps (portion longue)",
-    note: "Poulie haute. Corde ou barre droite. Prise neutre. Coudes contre le flanc. Extension jusqu'au bout. ⚠️ Prise neutre = moins de charge sur l'épicondyle. Fondamental dips + muscle-up."
+    note: "Poulie haute. Corde ou barre droite. Prise neutre. Coudes contre le flanc. Extension jusqu'au bout. Prise neutre = moins de charge sur l'épicondyle. Fondamental dips + muscle-up."
   },
   hammerCurl: {
     name: "Curl prise marteau",
     muscle: "Biceps + brachioradial",
-    note: "Haltère, prise neutre (pouce vers le haut). Coude contre le flanc. Montée contrôlée 2s, descente 3s. ⚠️ Prise neutre = moins de stress tendineux que la prise supination. À introduire mois 3–4."
+    note: "Haltère, prise neutre (pouce vers le haut). Coude contre le flanc. Montée contrôlée 2s, descente 3s. Prise neutre = moins de stress tendineux que la prise supination. À introduire mois 3–4."
   },
   // Maison T4
   tricepsDip: {
     name: "Dips sur chaise",
     muscle: "Triceps + pectoraux bas",
-    note: "Mains sur le bord d'une chaise. Corps légèrement en avant. Descendre jusqu'à 90° de flexion. ⚠️ COUDE : commencer amplitude réduite. Stop si douleur."
+    note: "Mains sur le bord d'une chaise. Corps légèrement en avant. Descendre jusqu'à 90° de flexion. Coude : commencer amplitude réduite. Stop si douleur."
   },
   lateralRaiseDB: {
     name: "Élévation latérale (haltère/bouteille)",
     muscle: "Deltoïdes latéraux",
-    note: "Bouteille d'eau 1–2 L. Bras tendus, monter à hauteur épaule. Lent et contrôlé. ⚠️ Surveiller le coude gauche."
+    note: "Bouteille d'eau 1–2 L. Bras tendus, monter à hauteur épaule. Lent et contrôlé. Surveiller le coude gauche."
   },
   // Tendinite alternatives
   straightArmPD: {
     name: "Tirage bras tendus (poulie haute)",
-    muscle: "Grand dorsal SANS coude",
-    note: "Bras TENDUS (~15° flexion). Tirer de haut vers les cuisses. Charge sur l'ÉPAULE uniquement. ✅ Coude non sollicité."
+    muscle: "Grand dorsal sans coude",
+    note: "Bras tendus (~15° flexion). Tirer de haut vers les cuisses. Charge sur l'épaule uniquement. Coude non sollicité."
   },
   retractScap: {
     name: "Rétraction scapulaire",
     muscle: "Rhomboïdes + trapèzes moyens",
-    note: "Poulie basse. Bras tendus. Serrer omoplates SANS fléchir les coudes. Mouvement 5–10 cm. ✅ Coude non sollicité."
+    note: "Poulie basse. Bras tendus. Serrer omoplates sans fléchir les coudes. Mouvement 5–10 cm. Coude non sollicité."
   },
   reverseFly: {
-    name: "Reverse fly machine",
+    name: "Oiseau à la machine",
     muscle: "Deltoïdes postérieurs + rhomboïdes",
-    note: "Machine butterfly inversée. Avant-bras sur coussins. ✅ Zéro charge coudes/poignets."
+    note: "Machine butterfly inversée. Avant-bras sur coussins. Zéro charge coudes/poignets."
   },
   // Maison
   rowBag: {
@@ -478,22 +478,22 @@ const EX = {
   pushupIncl: {
     name: "Pompes inclinées (mains 60–80 cm)",
     muscle: "Pectoraux + triceps + épaules",
-    note: "Surface 60–80 cm. Coudes à 45° du buste. Corps gainé. ⚠️ Poignets : sur poings si besoin."
+    note: "Surface 60–80 cm. Coudes à 45° du buste. Corps gainé. Poignets : sur poings si besoin."
   },
   stepUp: {
-    name: "Step-up",
+    name: "Montée sur banc (step-up)",
     muscle: "Quadriceps + fessiers",
-    note: "⚠️ GENOU : genou dans l'axe du pied. Hauteur ~20 cm. Descente 3s."
+    note: "Genou : genou dans l'axe du pied. Hauteur ~20 cm. Descente 3s."
   },
   gluteBridge: {
     name: "Pont fessier",
     muscle: "Fessiers + ischio-jambiers",
-    note: "Allongé sur le dos. Monter hanches en serrant fessiers. Pause 1s. ✅ Bras non sollicités."
+    note: "Allongé sur le dos. Monter hanches en serrant fessiers. Pause 1s. Bras non sollicités."
   },
   sidecrunch: {
     name: "Crunch latéral au sol",
     muscle: "Obliques externes",
-    note: "Allongé sur le côté. Main basse sous la tête. Soulever le buste latéralement. ✅ Aucun appui coude."
+    note: "Allongé sur le côté. Main basse sous la tête. Soulever le buste latéralement. Aucun appui coude."
   }
 };
 
@@ -503,7 +503,7 @@ const TOURS = {
     normal: {
       T1: {
         id: "T1",
-        label: "T1 — Dos vertical + Core profond",
+        label: "Bloc 1 · Dos vertical + Gainage profond",
         color: C.t1,
         sessions: "S1 + S3",
         rationale: "Bras/dos récupèrent ~2min30 pendant hollow + dead bug. Biceps récupérés depuis T3 (autre séance).",
@@ -516,16 +516,16 @@ const TOURS = {
         }, {
           ex: "hollow",
           sets: "4 × 35s",
-          note: "✅ Épaules/dos au repos"
+          note: "Épaules/dos au repos"
         }, {
           ex: "deadbug",
           sets: "4 × 10/côté",
-          note: "✅ Épaules/dos au repos"
+          note: "Épaules/dos au repos"
         }]
       },
       T2: {
         id: "T2",
-        label: "T2 — Poitrine/Pompes + Core bas + Lombaires",
+        label: "Bloc 2 · Poitrine/Pompes + Gainage bas + Lombaires",
         color: C.t2,
         sessions: "S1 + S2",
         rationale: "Pectoraux récupèrent pendant relevé jambes + superman.",
@@ -538,16 +538,16 @@ const TOURS = {
         }, {
           ex: "legRaiseHip",
           sets: "4 × 10",
-          note: "✅ Pectoraux au repos"
+          note: "Pectoraux au repos"
         }, {
           ex: "superman",
           sets: "4 × 5 (10s)",
-          note: "✅ Pectoraux au repos. Maintien 10s."
+          note: "Pectoraux au repos. Maintien 10s."
         }]
       },
       T3: {
         id: "T3",
-        label: "T3 — Dos horizontal + Jambes + Obliques + Avant-bras",
+        label: "Bloc 3 · Dos horizontal + Jambes + Obliques + Avant-bras",
         color: C.t3,
         sessions: "S2 + S3",
         rationale: "Tirage horiz. séparé de T1 (biceps récupérés). En S2 : lat pulldown intercalé avec les jambes comme repos actif entre les deux tirages (biceps récupèrent ~3 min).",
@@ -557,27 +557,27 @@ const TOURS = {
           ex: "rowMachine",
           sets: "3 × 6",
           rir: "1–2",
-          note: "Biceps récupérés depuis T1 ✅"
+          note: "Biceps récupérés depuis T1 "
         }, {
           ex: "legExtIso",
           sets: "3 × 6 (6s)",
-          note: "✅ Dos au repos. SFP."
+          note: "Dos au repos. SFP."
         }, {
           ex: "legCurl",
           sets: "3 × 6",
-          note: "✅ Dos au repos"
+          note: "Dos au repos"
         }, {
           ex: "reverseLunge",
           sets: "2 × 10/jambe",
-          note: "✅ Épaules au repos"
+          note: "Épaules au repos"
         }, {
           ex: "lateralBand",
           sets: "2 × 1 A/R",
-          note: "✅ SFP"
+          note: "SFP"
         }, {
           ex: "windshieldWiper",
           sets: "2 × 8/côté",
-          note: "Descente 3s. ⚠️ Genou : limiter à 30–45° si douleur rotulienne."
+          note: "Descente 3s. Genou : limiter à 30–45° si douleur rotulienne."
         }, {
           ex: "russianTwist",
           sets: "2 × 8/côté",
@@ -587,32 +587,32 @@ const TOURS = {
           ex: "latPull",
           sets: "3 × 6",
           rir: "1–2",
-          note: "LAT PULLDOWN EN S2 — placé AVANT le tirage horizontal. Les jambes ci-dessous servent de repos actif entre les deux tirages (~3 min de récupération biceps)."
+          note: "Lat pulldown en S2, placé avant le tirage horizontal. Les jambes ci-dessous servent de repos actif entre les deux tirages (~3 min de récupération biceps)."
         }, {
           ex: "legExtIso",
           sets: "3 × 6 (6s)",
-          note: "✅ Biceps récupèrent pendant les jambes"
+          note: "Biceps récupèrent pendant les jambes"
         }, {
           ex: "legCurl",
           sets: "3 × 6",
-          note: "✅ Biceps récupèrent pendant les jambes"
+          note: "Biceps récupèrent pendant les jambes"
         }, {
           ex: "rowMachine",
           sets: "3 × 6",
           rir: "1–2",
-          note: "Biceps récupérés ~3 min grâce aux jambes ✅"
+          note: "Biceps récupérés ~3 min grâce aux jambes "
         }, {
           ex: "reverseLunge",
           sets: "2 × 10/jambe",
-          note: "✅ Épaules au repos"
+          note: "Épaules au repos"
         }, {
           ex: "lateralBand",
           sets: "2 × 1 A/R",
-          note: "✅ SFP"
+          note: "SFP"
         }, {
           ex: "windshieldWiper",
           sets: "2 × 8/côté",
-          note: "Descente 3s. ⚠️ Genou : limiter à 30–45° si douleur rotulienne."
+          note: "Descente 3s. Genou : limiter à 30–45° si douleur rotulienne."
         }, {
           ex: "russianTwist",
           sets: "2 × 8/côté",
@@ -621,7 +621,7 @@ const TOURS = {
       },
       T4: {
         id: "T4",
-        label: "T4 — Compléments calisténie (chaque séance)",
+        label: "Bloc 4 · Compléments calisténie (chaque séance)",
         color: C.t4,
         sessions: "S1 + S2 + S3",
         rationale: "Groupes lacunaires pour la calisténie : épaules latérales + triceps directs + avant-bras. ~12 min. Toujours en dernier de séance.",
@@ -629,22 +629,22 @@ const TOURS = {
         exercises: [{
           ex: "lateralRaise",
           sets: "2 × 12",
-          note: "1–2 kg. Fondamental front lever + muscle-up. ⚠️ Surveiller coude gauche."
+          note: "1–2 kg. Fondamental front lever + muscle-up. Surveiller coude gauche."
         }, {
           ex: "tricepsCable",
           sets: "2 × 10",
-          note: "Prise neutre. Fondamental dips + muscle-up. ⚠️ Prise neutre = moins de stress épicondyle."
+          note: "Prise neutre. Fondamental dips + muscle-up. Prise neutre = moins de stress épicondyle."
         }, {
           ex: "wristRopes",
           sets: "3 × 10",
-          note: "En fin de séance, après tous les tours principaux. Avant-bras frais = meilleure qualité. ✅ Ne fatigue plus la préhension pour les tirages."
+          note: "En fin de séance, après tous les tours principaux. Avant-bras frais = meilleure qualité. Ne fatigue plus la préhension pour les tirages."
         }]
       }
     },
     tendinite: {
       T1: {
         id: "T1",
-        label: "T1t — Dos bras tendus + Core profond",
+        label: "T1t · Dos bras tendus + Gainage profond",
         color: C.purple,
         sessions: "S1 + S3",
         rationale: "Lat pulldown remplacé par tirage bras tendus : charge sur l'épaule uniquement.",
@@ -653,20 +653,20 @@ const TOURS = {
           ex: "straightArmPD",
           sets: "4 × 12",
           rir: "2",
-          note: "Bras tendus → coude NON sollicité ✅"
+          note: "Bras tendus → coude non sollicité "
         }, {
           ex: "hollow",
           sets: "4 × 35s",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }, {
           ex: "deadbug",
           sets: "4 × 10/côté",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }]
       },
       T2: {
         id: "T2",
-        label: "T2t — Scapulaires + Core bas + Lombaires",
+        label: "T2t · Scapulaires + Gainage bas + Lombaires",
         color: C.secondary,
         sessions: "S1 + S2",
         rationale: "Développé incliné suspendu (coude en poussée). Scapulaires sans flexion de coude.",
@@ -674,24 +674,24 @@ const TOURS = {
         exercises: [{
           ex: "reverseFly",
           sets: "3 × 15",
-          note: "Sur coussins → zéro charge coudes ✅"
+          note: "Sur coussins → zéro charge coudes "
         }, {
           ex: "retractScap",
           sets: "3 × 15",
-          note: "Mouvement 5–10 cm. ✅ Coude droit."
+          note: "Mouvement 5–10 cm. Coude droit."
         }, {
           ex: "legRaiseHip",
           sets: "4 × 10",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }, {
           ex: "superman",
           sets: "4 × 5 (10s)",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }]
       },
       T3: {
         id: "T3",
-        label: "T3t — Jambes volume max + Obliques",
+        label: "T3t · Jambes volume max + Obliques",
         color: C.accent,
         sessions: "S2 + S3",
         rationale: "Tirage horiz. suspendu (coude). Jambes en volume maximum.",
@@ -699,19 +699,19 @@ const TOURS = {
         exercises: [{
           ex: "legExtIso",
           sets: "4 × 6 (6s)",
-          note: "VMO + SFP ✅"
+          note: "VMO + SFP "
         }, {
           ex: "legCurl",
           sets: "4 × 6",
-          note: "Ischio ✅"
+          note: "Ischio "
         }, {
           ex: "reverseLunge",
           sets: "3 × 10/jambe",
-          note: "Fonctionnel ✅"
+          note: "Fonctionnel "
         }, {
           ex: "lateralBand",
           sets: "3 × 1 A/R",
-          note: "SFP ✅"
+          note: "SFP "
         }, {
           ex: "windshieldWiper",
           sets: "2 × 8/côté",
@@ -723,12 +723,12 @@ const TOURS = {
         }, {
           ex: "sidecrunch",
           sets: "2 × 12/côté",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }]
       },
       T4: {
         id: "T4",
-        label: "T4t — Épaules latérales uniquement (épaule ménagée)",
+        label: "T4t · Épaules latérales uniquement (épaule ménagée)",
         color: C.t4,
         sessions: "S1 + S2 + S3",
         rationale: "Triceps extension suspendu (coude). Uniquement élévation latérale très légère.",
@@ -736,7 +736,7 @@ const TOURS = {
         exercises: [{
           ex: "lateralRaise",
           sets: "2 × 12",
-          note: "1 kg MAXIMUM. ⚠️ Surveiller toute sensation au coude. Stop si douleur > 2/10."
+          note: "1 kg maximum. Surveiller toute sensation au coude. Stop si douleur > 2/10."
         }]
       }
     }
@@ -745,7 +745,7 @@ const TOURS = {
     normal: {
       T1: {
         id: "T1",
-        label: "T1 — Dos (rowing) + Core profond",
+        label: "Bloc 1 · Dos (rowing) + Gainage profond",
         color: C.t1,
         sessions: "S1 + S3",
         rationale: "Dos récupère pendant hollow + dead bug.",
@@ -758,16 +758,16 @@ const TOURS = {
         }, {
           ex: "hollow",
           sets: "4 × 35s",
-          note: "✅ Dos au repos"
+          note: "Dos au repos"
         }, {
           ex: "deadbug",
           sets: "4 × 10/côté",
-          note: "✅ Dos au repos"
+          note: "Dos au repos"
         }]
       },
       T2: {
         id: "T2",
-        label: "T2 — Pompes inclinées + Core bas + Lombaires",
+        label: "Bloc 2 · Pompes inclinées + Gainage bas + Lombaires",
         color: C.t2,
         sessions: "S1 + S2",
         rationale: "Pectoraux récupèrent pendant relevé jambes + superman.",
@@ -780,16 +780,16 @@ const TOURS = {
         }, {
           ex: "legRaiseHip",
           sets: "4 × 10",
-          note: "✅ Pectoraux au repos"
+          note: "Pectoraux au repos"
         }, {
           ex: "superman",
           sets: "4 × 5 (10s)",
-          note: "✅ Pectoraux au repos"
+          note: "Pectoraux au repos"
         }]
       },
       T3: {
         id: "T3",
-        label: "T3 — Jambes + Obliques",
+        label: "Bloc 3 · Jambes + Obliques",
         color: C.t3,
         sessions: "S2 + S3",
         rationale: "Pas de rowing ici (biceps récupérés). Planche latérale après T1/T2 uniquement.",
@@ -797,11 +797,11 @@ const TOURS = {
         exercises: [{
           ex: "stepUp",
           sets: "3 × 10/jambe",
-          note: "⚠️ Genou dans l'axe"
+          note: "Genou dans l'axe"
         }, {
           ex: "gluteBridge",
           sets: "3 × 15",
-          note: "✅ Bras non sollicités"
+          note: "Bras non sollicités"
         }, {
           ex: "reverseLunge",
           sets: "3 × 10/jambe",
@@ -809,7 +809,7 @@ const TOURS = {
         }, {
           ex: "lateralBand",
           sets: "2 × 1 A/R",
-          note: "SFP ✅"
+          note: "SFP "
         }, {
           ex: "windshieldWiper",
           sets: "2 × 8/côté",
@@ -821,12 +821,12 @@ const TOURS = {
         }, {
           ex: "sidecrunch",
           sets: "2 × 12/côté",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }]
       },
       T4: {
         id: "T4",
-        label: "T4 — Compléments calisténie (chaque séance)",
+        label: "Bloc 4 · Compléments calisténie (chaque séance)",
         color: C.t4,
         sessions: "S1 + S2 + S3",
         rationale: "Épaules latérales + triceps directs + avant-bras (sangles). ~12 min. Toujours en dernier.",
@@ -834,7 +834,7 @@ const TOURS = {
         exercises: [{
           ex: "lateralRaiseDB",
           sets: "2 × 12",
-          note: "Bouteille 1–2 L. ⚠️ Surveiller coude gauche."
+          note: "Bouteille 1–2 L. Surveiller coude gauche."
         }, {
           ex: "tricepsDip",
           sets: "2 × 8",
@@ -845,10 +845,10 @@ const TOURS = {
     tendinite: {
       T1: {
         id: "T1",
-        label: "T1t — Jambes + Core profond",
+        label: "T1t · Jambes + Gainage profond",
         color: C.purple,
         sessions: "S1 + S3",
-        rationale: "Rowing suspendu (poignet + coude). Tout sur jambes + core.",
+        rationale: "Rowing suspendu (poignet + coude). Tout sur jambes + gainage.",
         duration: "~15 min · 4 tours",
         exercises: [{
           ex: "stepUp",
@@ -857,37 +857,37 @@ const TOURS = {
         }, {
           ex: "hollow",
           sets: "4 × 35s",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }, {
           ex: "deadbug",
           sets: "4 × 10/côté",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }]
       },
       T2: {
         id: "T2",
-        label: "T2t — Core bas + Lombaires + Fessiers",
+        label: "T2t · Gainage bas + Lombaires + Fessiers",
         color: C.secondary,
         sessions: "S1 + S2",
-        rationale: "Pompes suspendues. Core bas, lombaires, fessiers.",
+        rationale: "Pompes suspendues. Gainage bas, lombaires, fessiers.",
         duration: "~15 min · 4 tours",
         exercises: [{
           ex: "gluteBridge",
           sets: "4 × 15",
-          note: "✅ Bras non sollicités"
+          note: "Bras non sollicités"
         }, {
           ex: "legRaiseHip",
           sets: "4 × 10",
-          note: "✅ Mains sous fessiers"
+          note: "Mains sous fessiers"
         }, {
           ex: "superman",
           sets: "4 × 5 (10s)",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }]
       },
       T3: {
         id: "T3",
-        label: "T3t — Jambes fonctionnel + Obliques",
+        label: "T3t · Jambes fonctionnel + Obliques",
         color: C.accent,
         sessions: "S2 + S3",
         rationale: "Volume jambes maximum + obliques sans appui coude.",
@@ -895,11 +895,11 @@ const TOURS = {
         exercises: [{
           ex: "reverseLunge",
           sets: "3 × 10/jambe",
-          note: "⚠️ Genou dans l'axe"
+          note: "Genou dans l'axe"
         }, {
           ex: "lateralBand",
           sets: "3 × 1 A/R",
-          note: "SFP ✅"
+          note: "SFP "
         }, {
           ex: "russianTwist",
           sets: "3 × 8/côté",
@@ -907,16 +907,16 @@ const TOURS = {
         }, {
           ex: "sidecrunch",
           sets: "3 × 12/côté",
-          note: "✅ Aucun appui coude"
+          note: "Aucun appui coude"
         }, {
           ex: "plankElbow",
           sets: "2 × 1 min",
-          note: "✅ Appui COUDES uniquement"
+          note: "Appui coudes uniquement"
         }]
       },
       T4: {
         id: "T4",
-        label: "T4t — Épaules latérales uniquement (épaule ménagée)",
+        label: "T4t · Épaules latérales uniquement (épaule ménagée)",
         color: C.t4,
         sessions: "S1 + S2 + S3",
         rationale: "Triceps suspendu (coude). Uniquement élévation latérale très légère.",
@@ -924,7 +924,7 @@ const TOURS = {
         exercises: [{
           ex: "lateralRaiseDB",
           sets: "2 × 12",
-          note: "Bouteille 0,5 L MAXIMUM. ⚠️ Stop si douleur coude > 2/10."
+          note: "Bouteille 0,5 L maximum. Stop si douleur coude > 2/10."
         }]
       }
     }
@@ -959,37 +959,37 @@ const CARDIO_SESSIONS = {
 // advice: { ok, warn, note } per session per cardio type
 const CARDIO_ADVICE = {
   elliptique: {
-    global: "Zéro impact genou + zéro sollicitation coude. RPE 5–6/10.",
-    S1: { ok: true,  warn: false, note: "✅ Idéal après S1 (jambes + dos). Vélo ne sollicite pas les mêmes muscles." },
-    S2: { ok: true,  warn: false, note: "✅ Parfait après S2 (poitrine + core). Vélo totalement complémentaire." },
-    S3: { ok: true,  warn: false, note: "✅ Bon choix après S3. Jambes légèrement sollicitées au vélo — rester sous RPE 6/10." },
+    global: "Zéro impact genou + zéro sollicitation coude. effort 5–6/10.",
+    S1: { ok: true,  warn: false, note: "Idéal après S1 (jambes + dos). Vélo ne sollicite pas les mêmes muscles." },
+    S2: { ok: true,  warn: false, note: "Parfait après S2 (poitrine + gainage). Vélo totalement complémentaire." },
+    S3: { ok: true,  warn: false, note: "Bon choix après S3. Jambes légèrement sollicitées au vélo, rester sous effort 6/10." },
   },
   rameur: {
     global: "Tibias verticaux au catch (genou). 10' à 5/10 + 10' à 6/10. RPE max 6/10.",
-    S1: { ok: true,  warn: true,  note: "⚠️ S1 contient T1 (lat pulldown = dos + biceps). Le rameur sollicite les mêmes muscles. Réduire à RPE 5/10 max et rester à 10–15 min." },
-    S2: { ok: true,  warn: false, note: "✅ S2 = poitrine + core. Rameur idéal après S2 : travaille le dos non sollicité dans la séance." },
-    S3: { ok: true,  warn: true,  note: "⚠️ S3 contient T1 + T3 (deux tirages = dos + biceps fortement sollicités). Rameur possible mais léger : RPE 5/10 maximum, 15 min seulement." },
+    S1: { ok: true,  warn: true,  note: "S1 contient T1 (lat pulldown = dos + biceps). Le rameur sollicite les mêmes muscles. Réduire à effort 5/10 max et rester à 10–15 min." },
+    S2: { ok: true,  warn: false, note: "S2 = poitrine + gainage. Rameur idéal après S2 : travaille le dos non sollicité dans la séance." },
+    S3: { ok: true,  warn: true,  note: "S3 contient T1 + T3 (deux tirages = dos + biceps fortement sollicités). Rameur possible mais léger : effort 5/10 maximum, 15 min seulement." },
   },
   course: {
-    global: "Format 4×5 min + 1 min repos. Jamais > RPE 6/10.",
-    S1: { ok: true,  warn: true,  note: "⚠️ S1 contient leg extension + leg curl + fentes. Jambes déjà travaillées. Course possible si genou indolore, mais réduire à 3×5 min avec 2 min de repos entre." },
-    S2: { ok: false, warn: true,  note: "🔴 Déconseillé après S2 salle. S2 contient leg extension + leg curl + fentes. Double charge sur les genoux et quadriceps. Préférer le vélo elliptique." },
-    S3: { ok: true,  warn: true,  note: "⚠️ S3 contient leg extension + leg curl + fentes. Même problème qu'en S2. Si vous tenez à courir : attendre 30 min, rester à 2×5 min maximum, surveiller la douleur rotulienne." },
+    global: "Format 4×5 min + 1 min repos. Jamais > effort 6/10.",
+    S1: { ok: true,  warn: true,  note: "S1 contient leg extension + leg curl + fentes. Jambes déjà travaillées. Course possible si genou indolore, mais réduire à 3×5 min avec 2 min de repos entre." },
+    S2: { ok: false, warn: true,  note: "Déconseillé après S2 salle. S2 contient leg extension + leg curl + fentes. Double charge sur les genoux et quadriceps. Préférer le vélo elliptique." },
+    S3: { ok: true,  warn: true,  note: "S3 contient leg extension + leg curl + fentes. Même problème qu'en S2. Si vous tenez à courir : attendre 30 min, rester à 2×5 min maximum, surveiller la douleur rotulienne." },
   },
 };
 
 const CARDIO_CHOICES = [{
   id: "elliptique",
-  label: "🚴 Vélo elliptique",
-  note: "Zéro impact genou + zéro coude. RPE 5–6/10. ✅ Recommandé toutes séances."
+  label: "Vélo elliptique",
+  note: "Zéro impact genou + zéro coude. effort 5–6/10. Recommandé toutes séances."
 }, {
   id: "rameur",
-  label: "🚣 Rameur",
-  note: "Tibias verticaux au catch. 10' à 5/10 + 10' à 6/10. ⚠️ Surveiller après S1 et S3."
+  label: "Rameur",
+  note: "Tibias verticaux au catch. 10' à 5/10 + 10' à 6/10. Surveiller après S1 et S3."
 }, {
   id: "course",
-  label: "🏃 Course douce",
-  note: "Format 4×5 min + 1 min repos. ⚠️ Déconseillé après S2 (jambes). Genou à surveiller."
+  label: "Course douce",
+  note: "Format 4×5 min + 1 min repos. Déconseillé après S2 (jambes). Genou à surveiller."
 }];
 
 // Structure : { cardio, mobilite, activation, suspension? }
@@ -1000,38 +1000,38 @@ const RUN_PRIORITY = {
   description: "Adapte la séance pour préparer les genoux à la course. Charge réduite sur les quadriceps, ajout des exercices spécifiques prévention SFP.",
   removedExercises: ["legExtIso"],
   modifiedExercises: {
-    stepUp: { sets: "2 × 8/jambe", note: "VERSION COURSE : poids du corps uniquement. Amplitude réduite. Objectif : activation VMO sans fatiguer." },
-    reverseLunge: { sets: "2 × 8/jambe", note: "VERSION COURSE : poids du corps uniquement. Lent et contrôlé. Prépare les fessiers pour la course." },
+    stepUp: { sets: "2 × 8/jambe", note: "Version course : poids du corps uniquement. Amplitude réduite. Objectif : activation VMO sans fatiguer." },
+    reverseLunge: { sets: "2 × 8/jambe", note: "Version course : poids du corps uniquement. Lent et contrôlé. Prépare les fessiers pour la course." },
   },
   addedExercises: [
-    { name: "Élévation mollets (calf raise)", sets: "2 × 15", note: "Debout sur une marche ou sol. Monter sur la pointe des pieds. Descente LENTE 3s. ✅ Essentiel prévention douleur genou à la course." },
-    { name: "Excentrique quadriceps (descente sur 1 jambe)", sets: "2 × 10", note: "Descendre lentement sur 1 jambe depuis position debout jusqu'à 45° de flexion. 4s de descente. Remonter avec les 2 jambes. ✅ Renforce précisément la zone SFP sous la rotule." },
-    { name: "Clamshell (abduction hanche allongé)", sets: "2 × 15/côté", note: "Allongé sur le côté, genoux fléchis à 90°. Ouvrir le genou supérieur comme une palourde. Stabilisateurs de hanche = protection genou en course. ✅ Aucune charge sur rotule." },
-    { name: "Pont fessier unilatéral (1 jambe)", sets: "2 × 10/côté", note: "Allongé sur le dos. Soulever le bassin en poussant sur UNE seule jambe. L'autre jambe tendue. Travail fessier ++ = contrôle rotule en appui monopodal." },
+    { name: "Élévation mollets (calf raise)", sets: "2 × 15", note: "Debout sur une marche ou sol. Monter sur la pointe des pieds. Descente lente 3s. Essentiel prévention douleur genou à la course." },
+    { name: "Excentrique quadriceps (descente sur 1 jambe)", sets: "2 × 10", note: "Descendre lentement sur 1 jambe depuis position debout jusqu'à 45° de flexion. 4s de descente. Remonter avec les 2 jambes. Renforce précisément la zone SFP sous la rotule." },
+    { name: "Clamshell (abduction hanche allongé)", sets: "2 × 15/côté", note: "Allongé sur le côté, genoux fléchis à 90°. Ouvrir le genou supérieur comme une palourde. Stabilisateurs de hanche = protection genou en course. Aucune charge sur rotule." },
+    { name: "Pont fessier unilatéral (1 jambe)", sets: "2 × 10/côté", note: "Allongé sur le dos. Soulever le bassin en poussant sur une seule jambe. L'autre jambe tendue. Travail fessier ++ = contrôle rotule en appui monopodal." },
   ],
-  courseNote: "✅ Course possible APRÈS cette séance. Format recommandé : 4×5 min + 1 min de repos entre. RPE max 6/10. Surveiller douleur rotulienne dans les 24h.",
+  courseNote: "Course possible après cette séance. Format recommandé : 4×5 min + 1 min de repos entre. RPE max 6/10. Surveiller douleur rotulienne dans les 24h.",
 };
 
 const COMPLEMENT_MAP = {
   S1: {
     rec: "S1",
-    gymHad: ["Lat pulldown (dos vertical)", "Hollow hold + dead bug (core profond)", "Développé incliné (pectoraux)", "Relevé jambes + superman (core bas + lombaires)"],
+    gymHad: ["Lat pulldown (dos vertical)", "Hollow hold + dead bug (gainage profond)", "Développé incliné (pectoraux)", "Relevé jambes + superman (gainage bas + lombaires)"],
     homeCovers: ["Rowing sac → remplace lat pulldown (même pattern dos vertical)", "Hollow hold + dead bug → identique", "Pompes inclinées → remplace développé incliné (même muscles)", "Relevé jambes + superman → identique"],
-    diff: ["Rowing sac moins lourd que 45 kg de poulie — progresser avec sac bien lesté", "Pompes inclinées = moins de charge isolée que la machine — compenser avec plus de reps"],
+    diff: ["Rowing sac moins lourd que 45 kg de poulie, progresser avec sac bien lesté", "Pompes inclinées = moins de charge isolée que la machine, compenser avec plus de reps"],
     note: "S1 maison est le miroir direct de S1 salle. Rowing = lat pulldown, pompes inclinées = développé incliné. Même structure de tours."
   },
   S2: {
     rec: "S2",
-    gymHad: ["Développé incliné (pectoraux)", "Relevé jambes + superman (core bas)", "Tirage horizontal (dos horiz.)", "Jambes (leg ext + curl + fentes)", "Obliques + avant-bras"],
+    gymHad: ["Développé incliné (pectoraux)", "Relevé jambes + superman (gainage bas)", "Tirage horizontal (dos horiz.)", "Jambes (leg ext + curl + fentes)", "Obliques + avant-bras"],
     homeCovers: ["Pompes inclinées → remplace développé incliné", "Relevé jambes + superman → identique", "Jambes (step-up + pont + fentes) → équivalent", "Obliques (russian twist + planche lat + crunch lat) → équivalent"],
-    diff: ["PAS de tirage horizontal à la maison — rowing sac compense partiellement (dos vertical plutôt qu'horizontal)", "Pas d'avant-bras (sangles) — exercice spécifique à la salle"],
+    diff: ["Pas de tirage horizontal à la maison, rowing sac compense partiellement (dos vertical plutôt qu'horizontal)", "Pas d'avant-bras (sangles) · exercice spécifique à la salle"],
     note: "S2 maison couvre bien les pectoraux et jambes. Manque : tirage horizontal précis et avant-bras. Ajouter des reps de rowing sac pour compenser."
   },
   S3: {
     rec: "S3",
-    gymHad: ["Lat pulldown (dos vertical)", "Tirage horizontal (dos horiz.)", "Jambes (leg ext + curl + fentes)", "Obliques + avant-bras", "Core profond"],
-    homeCovers: ["Rowing sac → remplace les deux tirages (volume dos maintenu)", "Jambes (step-up + fentes + pont) → équivalent fonctionnel", "Obliques + core profond → identique"],
-    diff: ["Rowing sac remplace 2 exercices de dos (lat pulldown + tirage horiz.) — augmenter les séries de rowing à 5 tours au lieu de 4", "Leg extension isométrique absent — step-up + fente arrière compensent pour le VMO"],
+    gymHad: ["Lat pulldown (dos vertical)", "Tirage horizontal (dos horiz.)", "Jambes (leg ext + curl + fentes)", "Obliques + avant-bras", "Gainage profond"],
+    homeCovers: ["Rowing sac → remplace les deux tirages (volume dos maintenu)", "Jambes (step-up + fentes + pont) → équivalent fonctionnel", "Obliques + gainage profond → identique"],
+    diff: ["Rowing sac remplace 2 exercices de dos (lat pulldown + tirage horiz.), augmenter les séries de rowing à 5 tours au lieu de 4", "Leg extension isométrique absent, step-up + fente arrière compensent pour le VMO"],
     note: "S3 maison couvre bien le dos et les jambes. Compenser l'absence des deux machines de tirage en faisant 5 tours de rowing au lieu de 4."
   },
   none: null
@@ -1048,9 +1048,9 @@ const WARMUP = {
         duration: "6 min",
         color: C.secondary,
         steps: [{
-          txt: "Vélo elliptique RPE 3/10",
+          txt: "Vélo elliptique effort 3/10",
           time: "6 min",
-          detail: "Pédalage doux. EN PARALLÈLE : rotations d'épaules en grands cercles (bras tendus, 5 cercles avant/arrière). Puis rotations coudes et poignets 30s chacun."
+          detail: "Pédalage doux. En parallèle : rotations d'épaules en grands cercles (bras tendus, 5 cercles avant/arrière). Puis rotations coudes et poignets 30s chacun."
         }]
       }, {
         type: "mobilite",
@@ -1062,7 +1062,7 @@ const WARMUP = {
           time: "20s",
           detail: "Sans forcer. Juste le poids de la tête. Relâcher les trapèzes."
         }, {
-          txt: "Cross-body arm swings — balancer les bras croisés devant la poitrine",
+          txt: "Balancer les bras croisés devant la poitrine",
           time: "30s",
           detail: "Bras tendus. Croiser les bras devant soi puis ouvrir en grand. Déblocage de l'articulation gléno-humérale."
         }, {
@@ -1070,27 +1070,27 @@ const WARMUP = {
           time: "30s",
           detail: "Mains sur les hanches. Cercles dans les deux sens. Prépare les fentes et le leg extension."
         }, {
-          txt: "Mobilisation chevilles — cercles et flex/extension",
+          txt: "Mobilisation chevilles · cercles et flex/extension",
           time: "30s",
           detail: "Assis ou debout, un pied décollé. Cercles complets des deux côtés."
         }]
       }, {
         type: "activation",
-        label: "Activation spécifique — Dos + Épaules (S1 = T1 + T2)",
+        label: "Activation spécifique · Dos + Épaules (S1 = T1 + T2)",
         duration: "3 min",
         color: C.t1,
         steps: [{
-          txt: "Band pull-apart ou bras écartés avec élastique — 2 × 15",
+          txt: "Écarter l'élastique bras tendus · 2 × 15",
           time: "60s",
           detail: "Bras tendus devant, écarter horizontalement jusqu'aux épaules. Active rhomboïdes + arrière épaules avant le tirage. Si pas d'élastique : mimer le mouvement avec résistance imaginaire."
         }, {
-          txt: "Scapular squeeze — 2 × 10 × 3s",
+          txt: "Serrer les omoplates · 2 × 10 × 3 s",
           time: "60s",
           detail: "Assis ou debout. Serrer les omoplates vers la colonne vertébrale, maintenir 3s, relâcher. Réveille les muscles qui initient le lat pulldown. C'est le premier millimètre d'une traction."
         }, {
-          txt: "Rotation externe épaule — 2 × 10/côté",
+          txt: "Rotation externe épaule · 2 × 10/côté",
           time: "40s",
-          detail: "Coude contre le flanc à 90°. Tourner la main vers l'extérieur sans bouger le coude. Protège la coiffe des rotateurs. ⚠️ Coude gauche : version très légère, surveiller douleur."
+          detail: "Coude contre le flanc à 90°. Tourner la main vers l'extérieur sans bouger le coude. Protège la coiffe des rotateurs. Coude gauche : version très légère, surveiller douleur."
         }]
       }, {
         type: "suspension",
@@ -1100,7 +1100,7 @@ const WARMUP = {
         steps: [{
           txt: "Série 1 : suspension passive 15–35s (selon phase)",
           time: "15–35s",
-          detail: "PASSIVE : se suspendre bras tendus, laisser les épaules remonter naturellement. La gravité étire doucement. Préhension ferme mais pas maximale."
+          detail: "Passive : se suspendre bras tendus, laisser les épaules remonter naturellement. La gravité étire doucement. Préhension ferme mais pas maximale."
         }, {
           txt: "Repos actif 1 : rotation libre des épaules bras ballants",
           time: "60s",
@@ -1108,7 +1108,7 @@ const WARMUP = {
         }, {
           txt: "Série 2 : suspension passive → 5s actives à la fin",
           time: "20–40s",
-          detail: "Commencer passif. Les 5 dernières secondes : 'mettre les omoplates dans les poches' — les abaisser et légèrement les serrer sans fléchir les coudes. Le corps monte de 3–5 cm."
+          detail: "Commencer passif. Les 5 dernières secondes : 'mettre les omoplates dans les poches', les abaisser et légèrement les serrer sans fléchir les coudes. Le corps monte de 3–5 cm."
         }, {
           txt: "Repos actif 2 : mobilité hanches (fente basse ou rotations)",
           time: "60s",
@@ -1116,11 +1116,11 @@ const WARMUP = {
         }, {
           txt: "Série 3 : suspension active 10–20s",
           time: "10–20s",
-          detail: "ACTIVE : dès le début, omoplates abaissées et serrées. Corps légèrement soulevé. C'est la position de départ d'une vraie traction. Tenir cette position sans fléchir les coudes."
+          detail: "Active : dès le début, omoplates abaissées et serrées. Corps légèrement soulevé. C'est la position de départ d'une vraie traction. Tenir cette position sans fléchir les coudes."
         }, {
           txt: "→ Enchaîner immédiatement T1 (lat pulldown)",
           time: "—",
-          detail: "Le système nerveux est potentialisé — les stabilisateurs sont 'éveillés'. La première série de lat pulldown bénéficiera d'un meilleur recrutement du grand dorsal."
+          detail: "Le système nerveux est potentialisé, les stabilisateurs sont 'éveillés'. La première série de lat pulldown bénéficiera d'un meilleur recrutement du grand dorsal."
         }]
       }]
     },
@@ -1133,9 +1133,9 @@ const WARMUP = {
         duration: "5 min",
         color: C.secondary,
         steps: [{
-          txt: "Vélo elliptique RPE 3/10",
+          txt: "Vélo elliptique effort 3/10",
           time: "5 min",
-          detail: "EN PARALLÈLE : rotations d'épaules puis coudes puis poignets. Insister sur les poignets : flex/extension lente, puis cercles."
+          detail: "En parallèle : rotations d'épaules puis coudes puis poignets. Insister sur les poignets : flex/extension lente, puis cercles."
         }]
       }, {
         type: "mobilite",
@@ -1143,29 +1143,29 @@ const WARMUP = {
         duration: "2 min",
         color: C.orange,
         steps: [{
-          txt: "Étirement pectoraux au mur — 30s/côté",
+          txt: "Étirement pectoraux au mur · 30s/côté",
           time: "60s",
           detail: "Bras tendu contre le mur à 90°. Pivoter le corps de l'autre côté. Ouvre les pectoraux avant le développé incliné."
         }, {
-          txt: "Cercles de bras larges — 10/sens",
+          txt: "Cercles de bras larges · 10/sens",
           time: "30s",
           detail: "Bras tendus, grands cercles complets. Mobilise l'épaule dans toute son amplitude."
         }, {
           txt: "Rotations poignets et coudes doucement",
           time: "30s",
-          detail: "⚠️ Spécifique à vos antécédents. Toujours avant tout appui. Flex/extension poignet puis supination/pronation lente."
+          detail: "Spécifique à vos antécédents. Toujours avant tout appui. Flex/extension poignet puis supination/pronation lente."
         }]
       }, {
         type: "activation",
-        label: "Activation spécifique — Poitrine + Triceps (S2 = T2 + T3)",
+        label: "Activation spécifique · Poitrine + Triceps (S2 = T2 + T3)",
         duration: "2 min",
         color: C.t2,
         steps: [{
-          txt: "Pompes sur mur — 2 × 10",
+          txt: "Pompes sur mur · 2 × 10",
           time: "60s",
-          detail: "Mains à hauteur des épaules contre le mur. Très facile. Réveille pectoraux + triceps avec du sang. ⚠️ Poignets : vérifier qu'il n'y a pas de douleur avant de passer aux pompes inclinées."
+          detail: "Mains à hauteur des épaules contre le mur. Très facile. Réveille pectoraux + triceps avec du sang. Poignets : vérifier qu'il n'y a pas de douleur avant de passer aux pompes inclinées."
         }, {
-          txt: "Scapular squeeze — 1 × 10 × 3s",
+          txt: "Serrer les omoplates · 1 × 10 × 3 s",
           time: "40s",
           detail: "Même que S1. Rapide. Prépare les stabilisateurs pour le tirage horizontal (T3 de S2)."
         }]
@@ -1180,9 +1180,9 @@ const WARMUP = {
         duration: "6 min",
         color: C.secondary,
         steps: [{
-          txt: "Vélo elliptique RPE 3/10",
+          txt: "Vélo elliptique effort 3/10",
           time: "6 min",
-          detail: "EN PARALLÈLE : rotations épaules, coudes, poignets. Insister sur la mobilité thoracique en pédalant — se tenir droit, ouvrir la poitrine."
+          detail: "En parallèle : rotations épaules, coudes, poignets. Insister sur la mobilité thoracique en pédalant, se tenir droit, ouvrir la poitrine."
         }]
       }, {
         type: "mobilite",
@@ -1190,7 +1190,7 @@ const WARMUP = {
         duration: "2 min",
         color: C.orange,
         steps: [{
-          txt: "Cross-body arm swings",
+          txt: "Balancer les bras croisés",
           time: "30s",
           detail: "Bras croisés devant → ouvrir en grand. Articulation gléno-humérale."
         }, {
@@ -1204,19 +1204,19 @@ const WARMUP = {
         }]
       }, {
         type: "activation",
-        label: "Activation spécifique — Dos + Jambes (S3 = T3 + T1)",
+        label: "Activation spécifique · Dos + Jambes (S3 = T3 + T1)",
         duration: "3 min",
         color: C.t1,
         steps: [{
-          txt: "Band pull-apart — 2 × 15",
+          txt: "Band pull-apart · 2 × 15",
           time: "60s",
           detail: "Identique à S1. Active rhomboïdes + arrière épaules avant T1 (lat pulldown) et T3 (tirage horizontal)."
         }, {
-          txt: "Mini-squat isométrique mur — 2 × 20s",
+          txt: "Mini-squat isométrique mur · 2 × 20s",
           time: "60s",
           detail: "Dos contre le mur, cuisses parallèles. Maintenir 20s. Active le VMO (quadriceps interne) avant le leg extension isométrique. Excellent pour le SFP."
         }, {
-          txt: "Scapular squeeze — 2 × 8 × 3s",
+          txt: "Scapular squeeze · 2 × 8 × 3s",
           time: "40s",
           detail: "Rapid version. Prépare les deux tours de tirage de S3."
         }]
@@ -1228,7 +1228,7 @@ const WARMUP = {
         steps: [{
           txt: "Série 1 : suspension passive 15–35s (selon phase)",
           time: "15–35s",
-          detail: "PASSIVE : se suspendre bras tendus, épaules remontées naturellement. Respirer normalement. Décompression vertébrale."
+          detail: "Passive : se suspendre bras tendus, épaules remontées naturellement. Respirer normalement. Décompression vertébrale."
         }, {
           txt: "Repos actif 1 : balancer les bras + secouer les mains",
           time: "60s",
@@ -1244,7 +1244,7 @@ const WARMUP = {
         }, {
           txt: "Série 3 : suspension active 10–20s",
           time: "10–20s",
-          detail: "ACTIVE dès le départ. Omoplates abaissées et serrées. Tenir sans fléchir les coudes. Sentir le grand dorsal travailler."
+          detail: "Active dès le départ. Omoplates abaissées et serrées. Tenir sans fléchir les coudes. Sentir le grand dorsal travailler."
         }, {
           txt: "→ Enchaîner immédiatement T3 puis T1",
           time: "—",
@@ -1265,7 +1265,7 @@ const WARMUP = {
         steps: [{
           txt: "Marche rapide ou montée d'escalier 5 min",
           time: "5 min",
-          detail: "Rythme soutenu mais confortable. EN PARALLÈLE : rotations d'épaules en marchant. Élever la température musculaire globale."
+          detail: "Rythme soutenu mais confortable. En parallèle : rotations d'épaules en marchant. Élever la température musculaire globale."
         }]
       }, {
         type: "mobilite",
@@ -1273,47 +1273,47 @@ const WARMUP = {
         duration: "3 min",
         color: C.orange,
         steps: [{
-          txt: "Rotations d'épaules et cervicales — 30s",
+          txt: "Rotations d'épaules et cervicales · 30s",
           time: "30s",
           detail: "Grands cercles bras tendus, puis rotations cervicales douces."
         }, {
-          txt: "Cross-body arm swings — 20 reps",
+          txt: "Cross-body arm swings · 20 reps",
           time: "30s",
           detail: "Bras croisés devant → ouvrir en grand. Mobilise l'épaule."
         }, {
-          txt: "Rotations de hanches et mobilité chevilles — 60s",
+          txt: "Rotations de hanches et mobilité chevilles · 60s",
           time: "60s",
-          detail: "Cercles de hanches dans les deux sens. Flex/extension chevilles. Prépare jambes + fessiers (T1 maison = rowing + core)."
+          detail: "Cercles de hanches dans les deux sens. Flex/extension chevilles. Prépare jambes + fessiers (T1 maison = rowing + gainage)."
         }, {
-          txt: "Rotations poignets et coudes — 30s",
+          txt: "Rotations poignets et coudes · 30s",
           time: "30s",
-          detail: "⚠️ Toujours en priorité. Flex/extension lente puis cercles complets."
+          detail: "Toujours en priorité. Flex/extension lente puis cercles complets."
         }, {
-          txt: "Chat/vache (sol) — 10 reps",
+          txt: "Chat/vache (sol) · 10 reps",
           time: "30s",
           detail: "À 4 pattes. Arrondir le dos au max puis creuser. Mobilise la colonne thoracique et lombaire."
         }]
       }, {
         type: "activation",
-        label: "Activation spécifique — Dos + Core (S1 = T1 + T2)",
+        label: "Activation spécifique · Dos + Gainage (S1 = T1 + T2)",
         duration: "4 min",
         color: C.t1,
         steps: [{
-          txt: "Superman léger — 2 × 5 × 5s",
+          txt: "Superman léger · 2 × 5 × 5s",
           time: "60s",
           detail: "Position allongée ventre. Soulever légèrement bras + jambes. Maintien 5s. Active les érecteurs avant le rowing sac."
         }, {
-          txt: "Superman léger — 2 × 6 × 5s",
+          txt: "Superman léger · 2 × 6 × 5s",
           time: "60s",
-          detail: "Allongé sur le ventre. Soulever bras + jambes. Maintien 5s. Active les érecteurs + stabilisateurs du dos. ✅ Aucun appui poignet."
+          detail: "Allongé sur le ventre. Soulever bras + jambes. Maintien 5s. Active les érecteurs + stabilisateurs du dos. Aucun appui poignet."
         }, {
-          txt: "Pompes sur mur — 2 × 10",
+          txt: "Pompes sur mur · 2 × 10",
           time: "60s",
-          detail: "Pour réveiller les pectoraux de T2 (pompes inclinées). Très facile, juste du sang dans les muscles. ⚠️ Poignets : vérifier la tolérance."
+          detail: "Pour réveiller les pectoraux de T2 (pompes inclinées). Très facile, juste du sang dans les muscles. Poignets : vérifier la tolérance."
         }, {
-          txt: "Glute bridge léger — 1 × 10",
+          txt: "Glute bridge léger · 1 × 10",
           time: "30s",
-          detail: "Activation fessiers. Utile même si jambes sont dans T3 — les fessiers stabilisent le rowing."
+          detail: "Activation fessiers. Utile même si jambes sont dans T3, les fessiers stabilisent le rowing."
         }]
       }]
     },
@@ -1328,7 +1328,7 @@ const WARMUP = {
         steps: [{
           txt: "Marche dynamique ou escalier 5 min",
           time: "5 min",
-          detail: "Rythme progressif. EN PARALLÈLE : balancer les bras en marchant puis rotations d'épaules."
+          detail: "Rythme progressif. En parallèle : balancer les bras en marchant puis rotations d'épaules."
         }]
       }, {
         type: "mobilite",
@@ -1336,7 +1336,7 @@ const WARMUP = {
         duration: "2 min",
         color: C.orange,
         steps: [{
-          txt: "Étirement pectoraux au mur — 30s/côté",
+          txt: "Étirement pectoraux au mur · 30s/côté",
           time: "60s",
           detail: "Bras tendu à 90° contre le mur, pivoter le corps. Ouvre les pectoraux avant les pompes inclinées."
         }, {
@@ -1346,19 +1346,19 @@ const WARMUP = {
         }]
       }, {
         type: "activation",
-        label: "Activation spécifique — Pompes + Jambes (S2 = T2 + T3)",
+        label: "Activation spécifique · Pompes + Jambes (S2 = T2 + T3)",
         duration: "3 min",
         color: C.t2,
         steps: [{
-          txt: "Pompes sur mur — 2 × 12",
+          txt: "Pompes sur mur · 2 × 12",
           time: "60s",
-          detail: "Réveille pectoraux + triceps. Légèrement plus de reps qu'en S1 car la séance est centrée sur les pompes. ⚠️ Poignets : surveiller."
+          detail: "Réveille pectoraux + triceps. Légèrement plus de reps qu'en S1 car la séance est centrée sur les pompes. Poignets : surveiller."
         }, {
-          txt: "Mini-squat isométrique mur — 2 × 20s",
+          txt: "Mini-squat isométrique mur · 2 × 20s",
           time: "60s",
           detail: "Dos au mur, cuisses parallèles. Active VMO avant step-up et fentes. Spécifique SFP."
         }, {
-          txt: "Hip circles debout — 10/côté",
+          txt: "Hip circles debout · 10/côté",
           time: "40s",
           detail: "Debout, monter le genou puis dessiner un grand cercle vers l'extérieur. Ouvre les hanches avant les fentes arrière."
         }]
@@ -1375,7 +1375,7 @@ const WARMUP = {
         steps: [{
           txt: "Marche rapide ou escalier 5 min",
           time: "5 min",
-          detail: "EN PARALLÈLE : rotations d'épaules et balancement des bras. S3 maison = T3 (jambes) + T1 (rowing) — préparer les deux."
+          detail: "En parallèle : rotations d'épaules et balancement des bras. S3 maison = T3 (jambes) + T1 (rowing), préparer les deux."
         }]
       }, {
         type: "mobilite",
@@ -1383,11 +1383,11 @@ const WARMUP = {
         duration: "3 min",
         color: C.orange,
         steps: [{
-          txt: "Cross-body arm swings — 20 reps",
+          txt: "Cross-body arm swings · 20 reps",
           time: "30s",
           detail: "Prépare les épaules pour le rowing de T1."
         }, {
-          txt: "Fente basse + rotation thoracique — 5/côté",
+          txt: "Fente basse + rotation thoracique · 5/côté",
           time: "60s",
           detail: "Fente basse, genou arrière au sol. Rotation du buste vers le genou avant. Ouvre hanches + thorax simultanément."
         }, {
@@ -1397,29 +1397,29 @@ const WARMUP = {
         }, {
           txt: "Rotations poignets et coudes",
           time: "30s",
-          detail: "⚠️ Toujours en priorité."
+          detail: "Toujours en priorité."
         }]
       }, {
         type: "activation",
-        label: "Activation spécifique — Jambes + Dos (S3 = T3 + T1)",
+        label: "Activation spécifique · Jambes + Dos (S3 = T3 + T1)",
         duration: "4 min",
         color: C.t3,
         steps: [{
-          txt: "Mini-squat isométrique mur — 2 × 20s",
+          txt: "Mini-squat isométrique mur · 2 × 20s",
           time: "60s",
           detail: "VMO activation. S3 contient step-up + fentes + pont fessier. Essentiel SFP."
         }, {
-          txt: "Hip thrust léger — 2 × 10",
+          txt: "Hip thrust léger · 2 × 10",
           time: "60s",
           detail: "Fessiers activés avant le pont fessier complet. Légèrement au sol, juste pour la connexion neuro-musculaire."
         }, {
-          txt: "Superman léger — 2 × 5 × 5s",
+          txt: "Superman léger · 2 × 5 × 5s",
           time: "60s",
           detail: "Active les érecteurs et les fessiers. Prépare le rowing sac (stabilisation du dos)."
         }, {
-          txt: "Dead bug unilatéral — 1 × 5/côté",
+          txt: "Dead bug unilatéral · 1 × 5/côté",
           time: "40s",
-          detail: "Sur le dos. Tendre UN bras + jambe opposée, maintenir 3s. Bas du dos collé au sol. Connexion core + dos. ✅ Aucun appui poignet."
+          detail: "Sur le dos. Tendre un bras + jambe opposée, maintenir 3s. Bas du dos collé au sol. Connexion gainage + dos. Aucun appui poignet."
         }]
       }]
     }
@@ -1429,21 +1429,21 @@ const WARMUP = {
 // ─── LACUNES DATA ─────────────────────────────────────────────────
 const LACUNES = [{
   group: "Épaules latérales (deltoïdes latéraux)",
-  priority: "🔴 Prioritaire",
+  priority: "Prioritaire",
   priorityColor: C.red,
-  situation: "Pratiquement absents du programme. T1 travaille le deltoïde POSTÉRIEUR, pas le LATÉRAL.",
+  situation: "Pratiquement absents du programme. T1 travaille le deltoïde postérieur, pas le latéral.",
   importance: "Fondamental pour le front lever, le muscle-up et la planche horizontale. Sans ce muscle, la progression calisténie sera bloquée à partir de l'intermédiaire.",
   exercises: [{
     name: "Élévation latérale",
     sets: "2 × 12",
     when: "Maintenant, dans T4",
     load: "1–2 kg max",
-    note: "⚠️ Légère flexion de coude autorisée mais surveiller la douleur. Augmenter très progressivement."
+    note: "Légère flexion de coude autorisée mais surveiller la douleur. Augmenter très progressivement."
   }],
   timing: "Intégré dans T4 dès maintenant."
 }, {
   group: "Triceps (travail direct)",
-  priority: "🔴 Prioritaire",
+  priority: "Prioritaire",
   priorityColor: C.red,
   situation: "Uniquement indirect via le développé incliné/pompes. Insuffisant pour les dips et le muscle-up qui nécessitent une forte extension de coude sous charge.",
   importance: "Les dips et la phase de poussée du muscle-up sont 80% triceps. Sans travail direct, la progression sera limitée au-delà des pompes.",
@@ -1452,18 +1452,18 @@ const LACUNES = [{
     sets: "2 × 10",
     when: "Maintenant, dans T4",
     load: "Léger, prise neutre",
-    note: "⚠️ Prise neutre = moins de stress sur l'épicondyle que la barre droite. Surveiller le coude."
+    note: "Prise neutre = moins de stress sur l'épicondyle que la barre droite. Surveiller le coude."
   }, {
     name: "Dips sur chaise (maison)",
     sets: "2 × 8",
     when: "Maintenant, dans T4",
     load: "Poids du corps, amplitude réduite",
-    note: "⚠️ Amplitude réduite au début. Stop si douleur coude > 2/10."
+    note: "Amplitude réduite au début. Stop si douleur coude > 2/10."
   }],
   timing: "Intégré dans T4 dès maintenant."
 }, {
   group: "Biceps (travail direct)",
-  priority: "🟡 Secondaire",
+  priority: "Secondaire",
   priorityColor: C.accent,
   situation: "Travail indirect suffisant pour les tractions débutantes. Mais à partir de 5–8 tractions consécutives, le biceps devient le facteur limitant.",
   importance: "Curl prise marteau = moins de stress tendineux que la supination classique. Brachioradial renforcé = stabilité accrue au coude.",
@@ -1477,7 +1477,7 @@ const LACUNES = [{
   timing: "À ajouter en T3 dans 3–4 mois, quand les coudes sont pleinement consolidés."
 }, {
   group: "Dentelé antérieur",
-  priority: "🟡 Secondaire",
+  priority: "Secondaire",
   priorityColor: C.accent,
   situation: "Impossible à isoler directement avec vos contraintes actuelles. Travaillé indirectement par les pompes et le straight arm pulldown.",
   importance: "Fondamental pour la stabilité de l'omoplate en traction et en planche. Sa faiblesse est la cause n°1 de « winging scapula » (omoplate décollée).",
@@ -1497,7 +1497,7 @@ const LACUNES = [{
   timing: "À introduire à partir du mois 4–5, en option dans T4."
 }, {
   group: "Épaules postérieures + rotateurs externes",
-  priority: "🟢 Couvert",
+  priority: "Couvert",
   priorityColor: C.primary,
   situation: "Bien couvert par le lat pulldown (T1) et le tirage horizontal (T3). Le face pull de l'ancien programme couvrait cela également.",
   importance: "Équilibre important pour éviter les blessures d'épaule. Votre programme actuel le couvre suffisamment.",
@@ -1508,10 +1508,10 @@ const LACUNES = [{
     load: "Léger, corde haute",
     note: "Tirer vers le front, coudes hauts. Excellent complément si vous avez une poulie."
   }],
-  timing: "Optionnel — votre programme actuel couvre déjà ce groupe."
+  timing: "Optionnel · votre programme actuel couvre déjà ce groupe."
 }, {
   group: "Mollets",
-  priority: "🟢 Pas urgent",
+  priority: "Pas urgent",
   priorityColor: C.dim,
   situation: "Absents du programme. Non prioritaires pour la calisténie à votre stade actuel.",
   importance: "Deviendront utiles pour le pistol squat et les sauts gymniques à partir du niveau intermédiaire-avancé.",
@@ -1531,10 +1531,10 @@ const PROGRESSIONS = [{
   goal: "Revenir progressivement aux séries lourdes après une pause de l'épaule",
   context: "Plus de répétitions et des charges basses d'abord, puis on remonte. Une phase dure ~2 semaines minimum. Règle : douleur d'épaule ≤ 2/10 pendant l'effort et disparue en moins de 24 h, sinon on reste sur la phase.",
   steps: [
-    { num: 1, label: "15 reps · ≈ 50 % des charges d'avant", format: "3–4 × 15 · RIR 4", crit: "2 semaines sans douleur > 2/10", detail: "Exemple : lat pulldown ≈ 22,5 kg (avant 45 kg).\nEn pause : élévation latérale, dips sur chaise, suspensions, tractions négatives." },
-    { num: 2, label: "12 reps · ≈ 60–65 %", format: "3–4 × 12 · RIR 3", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 27,5 kg.\nRetour : élévation latérale 1 kg, suspensions passives 10–15 s." },
-    { num: 3, label: "10 reps · ≈ 75 %", format: "3–4 × 10 · RIR 2", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 32,5 kg.\nRetour : dips sur chaise (amplitude réduite), suspensions actives." },
-    { num: 4, label: "8 reps · ≈ 85–90 %", format: "3–4 × 8 · RIR 2", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 40 kg.\nRetour : tractions négatives (3 × 3, descente 5 s)." },
+    { num: 1, label: "15 reps · ≈ 50 % des charges d'avant", format: "3–4 × 15 · 4 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Exemple : lat pulldown ≈ 22,5 kg (avant 45 kg).\nEn pause : élévation latérale, dips sur chaise, suspensions, tractions négatives." },
+    { num: 2, label: "12 reps · ≈ 60–65 %", format: "3–4 × 12 · 3 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 27,5 kg.\nRetour : élévation latérale 1 kg, suspensions passives 10–15 s." },
+    { num: 3, label: "10 reps · ≈ 75 %", format: "3–4 × 10 · 2 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 32,5 kg.\nRetour : dips sur chaise (amplitude réduite), suspensions actives." },
+    { num: 4, label: "8 reps · ≈ 85–90 %", format: "3–4 × 8 · 2 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 40 kg.\nRetour : tractions négatives (3 × 3, descente 5 s)." },
     { num: 5, label: "Retour aux séries de 6", format: "Programme normal", crit: "Désactiver le mode reprise", detail: "Reprendre la progression « Lat pulldown → Tractions » à 45 kg × 6.\nGarder la règle de douleur pendant encore quelques semaines." }
   ]
 }, {
@@ -1548,7 +1548,7 @@ const PROGRESSIONS = [{
     label: "Passive 3 × 15s + repos actifs",
     format: "3 séries · repos actif 60s entre",
     crit: "3 × 15s sans douleur épaule ni coude",
-    detail: "PASSIVE : se suspendre bras tendus. Laisser les épaules remonter vers les oreilles. La gravité fait le travail. Préhension ferme mais pas maximale.\n\nREPOS ACTIF entre séries (pas de repos passif) :\n• Série 1 → bras ballants, secouer les mains 60s\n• Série 2 → fente basse + rotation thoracique 60s\n• Série 3 → enchaîner T1 immédiatement"
+    detail: "Passive : se suspendre bras tendus. Laisser les épaules remonter vers les oreilles. La gravité fait le travail. Préhension ferme mais pas maximale.\n\nREPOS actif entre séries (pas de repos passif) :\n• Série 1 → bras ballants, secouer les mains 60s\n• Série 2 → fente basse + rotation thoracique 60s\n• Série 3 → enchaîner T1 immédiatement"
   }, {
     num: 2,
     label: "Passive 3 × 25s",
@@ -1563,66 +1563,66 @@ const PROGRESSIONS = [{
     detail: "Base solide atteinte. Stabilisateurs de l'épaule (coiffe des rotateurs, dentelé) bien renforcés.\n\nÀ ce stade, une vraie traction commence à être accessible."
   }, {
     num: 4,
-    label: "Passive + 5s active en fin — 3 × 30s",
+    label: "Passive + 5s active en fin · 3 × 30s",
     format: "3 séries · repos actif 60s",
     crit: "Transition passive/active fluide",
-    detail: "PASSIVE les 25 premières secondes. Les 5 dernières : mettre les omoplates dans les poches arrière du pantalon → elles s'abaissent et se rapprochent → le corps monte de 3–5 cm SANS fléchir les coudes.\n\nMuscles recrutés : grand dorsal, trapèze inférieur, dentelé antérieur. C'est précisément le premier mouvement d'une traction."
+    detail: "Passive les 25 premières secondes. Les 5 dernières : mettre les omoplates dans les poches arrière du pantalon → elles s'abaissent et se rapprochent → le corps monte de 3–5 cm sans fléchir les coudes.\n\nMuscles recrutés : grand dorsal, trapèze inférieur, dentelé antérieur. C'est précisément le premier mouvement d'une traction."
   }, {
     num: 5,
-    label: "Suspension active complète — 3 × 20s",
+    label: "Suspension active complète · 3 × 20s",
     format: "3 séries · repos actif 60s",
     crit: "20s actives sans relâchement",
-    detail: "ACTIVE dès le début. Omoplates abaissées et serrées tout le long. Corps légèrement soulevé. Tenir sans fléchir les coudes.\n\n→ Scapular pulls : depuis la position active, tirer 2–3 cm supplémentaires avec uniquement les omoplates. Premier centimètre d'une vraie traction."
+    detail: "Active dès le début. Omoplates abaissées et serrées tout le long. Corps légèrement soulevé. Tenir sans fléchir les coudes.\n\n→ Scapular pulls : depuis la position active, tirer 2–3 cm supplémentaires avec uniquement les omoplates. Premier centimètre d'une vraie traction."
   }]
 }, {
   id: "lsit",
   name: "Tuck hang → L-sit",
   icon: "🔲",
-  goal: "Gainage suspendu — fondamental L-sit, front lever, muscle-up",
+  goal: "Gainage suspendu · fondamental L-sit, front lever, muscle-up",
   context: "À introduire quand 3 × 30s de suspension active sont acquis. Placer après les suspensions en échauffement de S1 et S3. Le gainage suspendu est supérieur à tous les exercices au sol pour la calisténie.",
   steps: [{
     num: 1,
-    label: "Tuck hang — genoux repliés 10–15s",
+    label: "Tuck hang · genoux repliés 10–15s",
     format: "3 × 10–15s · repos actif 60s",
     crit: "3 × 15s sans balancement ni relâchement des épaules",
-    detail: "Depuis la suspension active (omoplates abaissées), ramener les deux genoux vers la poitrine. Maintenir cette position. Les épaules restent actives — ne pas laisser remonter. C'est la base du L-sit et du front lever tucked.\n\nRépartition du travail :\n• Hip flexors (psoas) → maintiennent les genoux\n• Transverse + droit abdomen → stabilisent le bassin\n• Stabilisateurs épaule → maintiennent la suspension active\n\nREPOS ACTIF : bras ballants 60s entre séries."
+    detail: "Depuis la suspension active (omoplates abaissées), ramener les deux genoux vers la poitrine. Maintenir cette position. Les épaules restent actives, ne pas laisser remonter. C'est la base du L-sit et du front lever tucked.\n\nRépartition du travail :\n• Hip flexors (psoas) → maintiennent les genoux\n• Transverse + droit abdomen → stabilisent le bassin\n• Stabilisateurs épaule → maintiennent la suspension active\n\nREPOS actif : bras ballants 60s entre séries."
   }, {
     num: 2,
-    label: "Tuck hang — genoux repliés 20–25s",
+    label: "Tuck hang · genoux repliés 20–25s",
     format: "3 × 20–25s · repos actif 60s",
     crit: "3 × 25s stables, omoplates maintenues basses",
-    detail: "Allonger progressivement la durée. La difficulté principale : maintenir les omoplates abaissées (suspension active) pendant que les hip flexors fatiguent. Quand les hip flexors lâchent, les épaules remontent — c'est le signal d'arrêt."
+    detail: "Allonger progressivement la durée. La difficulté principale : maintenir les omoplates abaissées (suspension active) pendant que les hip flexors fatiguent. Quand les hip flexors lâchent, les épaules remontent, c'est le signal d'arrêt."
   }, {
     num: 3,
-    label: "Tuck hang asymétrique — un genou tendu",
+    label: "Tuck hang asymétrique · un genou tendu",
     format: "3 × 10s/côté · repos actif 60s",
     crit: "10s propres sans rotation du bassin",
-    detail: "Un genou replié, l'autre jambe tendue vers l'avant à ~45°. Le bassin doit rester parfaitement horizontal — ne pas laisser tourner du côté de la jambe tendue.\n\nC'est le pont entre le tuck hang et le L-sit partiel. Force le gainage anti-rotation en suspension."
+    detail: "Un genou replié, l'autre jambe tendue vers l'avant à ~45°. Le bassin doit rester parfaitement horizontal, ne pas laisser tourner du côté de la jambe tendue.\n\nC'est le pont entre le tuck hang et le L-sit partiel. Force le gainage anti-rotation en suspension."
   }, {
     num: 4,
-    label: "L-sit partiel — jambes à 45°",
+    label: "L-sit partiel · jambes à 45°",
     format: "3 × 5–10s · repos actif 90s",
     crit: "5s propres, jambes à 45° minimum",
-    detail: "Les deux jambes tendues, inclinées à 45° devant (pas encore horizontales). C'est la position la plus difficile de la progression — les hip flexors sont en contraction maximale, les épaules supportent le poids du corps entier sans aide des jambes.\n\nSi impossible : alterner 3s de L-sit partiel + 3s de tuck = L-sit intervalles.\n\nIndicateur : quand vous pouvez tenir 10s, les premières tractions libres sont généralement accessibles simultanément."
+    detail: "Les deux jambes tendues, inclinées à 45° devant (pas encore horizontales). C'est la position la plus difficile de la progression, les hip flexors sont en contraction maximale, les épaules supportent le poids du corps entier sans aide des jambes.\n\nSi impossible : alterner 3s de L-sit partiel + 3s de tuck = L-sit intervalles.\n\nIndicateur : quand vous pouvez tenir 10s, les premières tractions libres sont généralement accessibles simultanément."
   }, {
     num: 5,
-    label: "L-sit complet — jambes horizontales",
+    label: "L-sit complet · jambes horizontales",
     format: "3 × 5–10s · repos actif 90s",
     crit: "10s = base calisténie intermédiaire atteinte",
-    detail: "Jambes parfaitement horizontales, parallèles au sol. Corps en L. Épaules actives, omoplates abaissées.\n\n10s de L-sit complet = seuil d'entrée dans la calisténie intermédiaire :\n• Front lever tucked accessible\n• Muscle-up en cours d'apprentissage\n• Dips en anneaux accessibles\n\nProgression suivante : L-sit avec jambes légèrement au-dessus de l'horizontal (V-sit) — objectif avancé."
+    detail: "Jambes parfaitement horizontales, parallèles au sol. Corps en L. Épaules actives, omoplates abaissées.\n\n10s de L-sit complet = seuil d'entrée dans la calisténie intermédiaire :\n• Front lever tucked accessible\n• Muscle-up en cours d'apprentissage\n• Dips en anneaux accessibles\n\nProgression suivante : L-sit avec jambes légèrement au-dessus de l'horizontal (V-sit), objectif avancé."
   }]
 }, {
   id: "russianTwist",
-  name: "Russian twist",
+  name: "Rotation du buste assis (russian twist)",
   icon: "🔄",
-  goal: "Obliques — rotation dynamique",
+  goal: "Obliques · rotation dynamique",
   context: "Actuellement difficile à 8 reps sans poids → commencer Étape 1.",
   steps: [{
     num: 1,
     label: "Pieds au sol, buste 45°",
     format: "3 × 8/côté",
     crit: "3 × 12 sans douleur lombaire",
-    detail: "Pieds POSÉS au sol. Genoux à 90°. Buste à 45°. Toucher le sol de chaque côté avec les 2 mains."
+    detail: "Pieds posés au sol. Genoux à 90°. Buste à 45°. Toucher le sol de chaque côté avec les 2 mains."
   }, {
     num: 2,
     label: "Pieds au sol, buste plus incliné",
@@ -1652,7 +1652,7 @@ const PROGRESSIONS = [{
   id: "pushups",
   name: "Pompes",
   icon: "💪",
-  goal: "Pectoraux + triceps + stabilisateurs — fondamental calisténie",
+  goal: "Pectoraux + triceps + stabilisateurs · fondamental calisténie",
   context: "Faiblesse coudes en position basse. 5 étapes vers les pompes complètes.",
   steps: [{
     num: 1,
@@ -1689,12 +1689,12 @@ const PROGRESSIONS = [{
   id: "tractions",
   name: "Lat pulldown → Tractions",
   icon: "⬆️",
-  goal: "Traction complète — objectif calisténie 6 mois",
+  goal: "Traction complète · objectif calisténie 6 mois",
   context: "Actuellement 45 kg × 6 reps. Objectif : 70 kg (poids de corps). +2,5 kg toutes les 2–3 semaines.",
   steps: [{
     num: 1,
     label: "45–52 kg × 6 reps (après la reprise)",
-    format: "4 × 6 · RIR 1–2",
+    format: "4 × 6 · 1–2 en réserve",
     crit: "+2,5 kg / 2–3 sem.",
     detail: "Double progression : 6 reps propres × 4 séries → +2,5 kg → reprendre à 5 reps."
   }, {
@@ -1702,7 +1702,7 @@ const PROGRESSIONS = [{
     label: "52–60 kg × 6 reps",
     format: "4 × 6",
     crit: "60 kg × 6 × 4 séries",
-    detail: "Mois 2–3. Introduire tractions NÉGATIVES (descente 5s) en début de S1 ou S3."
+    detail: "Mois 2–3. Introduire tractions négatives (descente 5s) en début de S1 ou S3."
   }, {
     num: 3,
     label: "60–65 kg + négatives",
@@ -1726,7 +1726,7 @@ const PROGRESSIONS = [{
   id: "superman",
   name: "Superman",
   icon: "🦸",
-  goal: "Érecteurs rachis — endurance posturale calisténie",
+  goal: "Érecteurs rachis · endurance posturale calisténie",
   context: "Fibres lentes = maintien > reps rapides. Format 5 × 10s bien calibré.",
   steps: [{
     num: 1,
@@ -1763,7 +1763,7 @@ const PROGRESSIONS = [{
 const REHAB = [{
   name: "Extension excentrique poignet",
   sets: "3 × 10–15",
-  detail: "Avant-bras sur table, paume bas. MONTER avec l'autre main, DESCENDRE 3–4s avec la main gauche seule. 1,5 kg. Douleur ≤ 3/10."
+  detail: "Avant-bras sur table, paume bas. Monter avec l'autre main, descendre 3–4s avec la main gauche seule. 1,5 kg. Douleur ≤ 3/10."
 }, {
   name: "Même exercice paume vers le haut",
   sets: "3 × 10–15",
@@ -1810,13 +1810,13 @@ function adaptTour(t, id, rp) {
         sets = sets.replace(/^(\d+)\s*×\s*\d+(–\d+)?$/, "$1 × " + ph.reps);
         rir = ph.rir;
         var old = OLD_LOADS[e.ex];
-        var charge = old ? ("≈ " + (Math.round(old * ph.pct / 2.5) * 2.5) + " kg (avant : " + old + " kg)") : ("charge ≈ " + Math.round(ph.pct * 100) + " % de ta charge d'avant");
+        var charge = old ? ("≈ " + (Math.round(old * ph.pct / 2.5) * 2.5) + " kg (avant : " + old + " kg)") : ("charge ≈ " + Math.round(ph.pct * 100) + " % de votre charge d'avant");
         note = "Reprise " + ph.label + " : " + charge + ". " + (note || "");
       }
       return Object.assign({}, e, { sets: sets, rir: rir, note: note });
     });
   var dur = cap ? (t.duration || "").replace(/\d+ tours/, cap + " tours") : t.duration;
-  var rat = rp >= 0 ? ("Reprise " + REPRISE_PHASES[rp].label + " — " + t.rationale) : t.rationale;
+  var rat = rp >= 0 ? ("Reprise " + REPRISE_PHASES[rp].label + " · " + t.rationale) : t.rationale;
   return Object.assign({}, t, { exercises: exs, duration: dur, rationale: rat });
 }
 function adaptWarmup(w, rp) {
@@ -1824,7 +1824,7 @@ function adaptWarmup(w, rp) {
   if (rp === 0) return Object.assign({}, w, { blocks: w.blocks.filter(function(b){ return b.type !== "suspension"; }) });
   return Object.assign({}, w, { blocks: w.blocks.map(function(b){
     return b.type !== "suspension" ? b : Object.assign({}, b, { steps: [
-      { txt: "Suspension PASSIVE 3 × 10–15 s seulement (reprise phase 2)", time: "2 min", detail: "Bras tendus, aucune traction. Repos actif 60 s entre les séries (bras ballants). Stopper si douleur > 2/10." },
+      { txt: "Suspension passive 3 × 10–15 s seulement (reprise phase 2)", time: "2 min", detail: "Bras tendus, aucune traction. Repos actif 60 s entre les séries (bras ballants). Stopper si douleur > 2/10." },
       { txt: "→ Enchaîner T1", time: "—", detail: "La potentialisation reste utile même avec des suspensions courtes." }] });
   }) });
 }
@@ -1847,7 +1847,7 @@ function volCell(row, key, ids, showT4) {
 }
 function KineCard() {
   return React.createElement("div", { style: { padding: "1rem", background: C.purple + "10", border: "1.5px solid " + C.purple, borderRadius: 12, marginBottom: "0.65rem" } },
-    React.createElement("div", { style: { fontWeight: 800, color: C.purple, fontSize: "0.95rem", marginBottom: 4 } }, "🩺 Séance kiné"),
+    React.createElement("div", { style: { fontWeight: 800, color: C.purple, fontSize: "0.95rem", marginBottom: 4 } }, "Séance kiné"),
     React.createElement("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.6 } }, "Exercices du kiné, à lancer en séance guidée. Cette séance remplace un entraînement de la semaine."),
     React.createElement("div", { style: { fontSize: "0.92rem", color: C.dim, marginTop: 6 } }, "Rééducation des poignets : toujours quotidienne (onglet Rééducation)."));
 }
@@ -1855,11 +1855,11 @@ function ReprisePanel(p) {
   var btn = function(active, color) { return { flex: 1, padding: "0.42rem 0.2rem", borderRadius: 8, textAlign: "center", border: active ? "1.5px solid " + color : "1px solid " + C.border, background: active ? color + "18" : "transparent", color: active ? color : C.dim, fontSize: "0.92rem", fontWeight: active ? 800 : 500, cursor: "pointer" }; };
   var ph = REPRISE_PHASES[p.phase];
   return React.createElement("div", { style: { padding: "0.7rem 0.85rem", background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: "0.65rem" } },
-    React.createElement("div", { style: { fontSize: "0.84rem", color: C.purple, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.4rem" } }, "🩺 Séances kiné dans la semaine"),
+    React.createElement("div", { style: { fontSize: "0.84rem", color: C.purple, fontWeight: 700, marginBottom: "0.4rem" } }, "Séances kiné dans la semaine"),
     React.createElement("div", { style: { display: "flex", gap: "0.3rem", marginBottom: "0.7rem" } },
       [0,1,2].map(function(n){ return React.createElement("button", { key: n, onClick: function(){ p.setKine(n); }, style: btn(p.kine === n, C.purple) }, n + " kiné", React.createElement("div", { style: { fontSize: "0.78rem", fontWeight: 500 } }, (3 - n) + " entraîn.")); })),
     React.createElement("button", { onClick: function(){ p.setReprise(!p.reprise); }, style: Object.assign(btn(p.reprise, C.orange), { width: "100%", display: "flex", justifyContent: "space-between", padding: "0.55rem 0.75rem", fontSize: "0.92rem" }) },
-      React.createElement("span", null, p.reprise ? "Mode reprise épaule — ON" : "Mode reprise épaule"),
+      React.createElement("span", null, p.reprise ? "Mode reprise épaule · ON" : "Mode reprise épaule"),
       React.createElement("span", null, p.reprise ? "▼" : "▶")),
     p.reprise && React.createElement("div", { style: { marginTop: "0.5rem" } },
       React.createElement("div", { style: { display: "flex", gap: "0.3rem", marginBottom: "0.45rem" } },
@@ -1885,8 +1885,6 @@ function Tag({
       border: `1px solid ${color}`,
       padding: small ? "1px 5px" : "2px 7px",
       borderRadius: 999,
-      letterSpacing: "0.04em",
-      textTransform: "uppercase",
       whiteSpace: "nowrap"
     }
   }, children);
@@ -2058,7 +2056,7 @@ function TourBlock({
         },
           /*#__PURE__*/React.createElement("div", {
             style: { padding: "0.35rem 0.65rem", background: tour.color + "0f", fontSize: "0.92rem", fontWeight: 700, color: tour.color }
-          }, "Tour " + (ti + 1) + " — " + tourExercises.length + " exercice" + (tourExercises.length > 1 ? "s" : "")),
+          }, "Tour " + (ti + 1) + " · " + tourExercises.length + " exercice" + (tourExercises.length > 1 ? "s" : "")),
           /*#__PURE__*/React.createElement("div", { style: { padding: "0.35rem 0.5rem" } },
             tourExercises.map(function(e, ei) {
               return /*#__PURE__*/React.createElement(ExCard, { key: ei, id: e.ex, sets: "1 × " + (e.sets || "").replace(/^\d+\s*[x×]\s*/, ""), rir: e.rir, note: e.note });
@@ -2215,7 +2213,7 @@ function ProgressionCard({
     style: {
       fontSize: "1.1rem"
     }
-  }, prog.icon), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, null), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 700,
       color: C.text,
@@ -2629,7 +2627,7 @@ function SoundTest(p) {
     }, 400);
   };
   return React.createElement("div", { style: p.style },
-    React.createElement("button", { onClick: test, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.3rem 0" } }, "🔔 Tester le bip"),
+    React.createElement("button", { onClick: test, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.3rem 0" } }, "Tester le bip"),
     msg ? React.createElement("div", { "data-soundmsg": "1", style: { fontSize: "0.85rem", color: C.muted, lineHeight: 1.4 } }, msg) : null);
 }
 
@@ -2680,7 +2678,7 @@ function StepTimer(p) {
     React.createElement("div", { style: { height: 6, background: C.border, borderRadius: 3, margin: "0.7rem 0 0.9rem", overflow: "hidden" } },
       React.createElement("div", { style: { width: pct + "%", height: "100%", background: p.color, transition: "width 0.2s linear" } })),
     React.createElement("div", { style: { display: "flex", gap: "0.5rem" } },
-      running ? btn("Pause", pause, true) : btn(done ? "↻ Relancer" : (left < total ? "▶ Reprendre" : "▶ Démarrer le minuteur"), start, true),
+      running ? btn("Pause", pause, true) : btn(done ? "↻ Relancer" : (left < total ? "Reprendre" : "Démarrer le minuteur"), start, true),
       !done && (running || left < total) ? btn("↺", reset) : null));
 }
 
@@ -2688,13 +2686,14 @@ function StepView(p) {
   var s = p.step;
   var _a = useState(false), showTech = _a[0], setShowTech = _a[1];
   return React.createElement("div", null,
-    React.createElement("div", { style: { fontSize: "0.8rem", color: s.color, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" } }, s.group),
+    React.createElement("div", { style: { fontSize: "0.8rem", color: s.color, fontWeight: 700 } }, s.group),
     s.pos ? React.createElement("div", { style: { fontSize: "0.9rem", color: C.muted, marginTop: 2 } }, s.pos) : null,
     React.createElement("div", { style: { fontSize: "1.8rem", fontWeight: 800, lineHeight: 1.2, marginTop: "0.6rem" } }, s.title),
-    s.sub ? React.createElement("div", { style: { fontSize: "1.5rem", fontWeight: 700, color: s.color, marginTop: "0.3rem" } }, s.sub, s.rir ? React.createElement("span", { style: { fontSize: "0.95rem", color: C.muted, fontWeight: 500 } }, "  · RIR " + s.rir) : null) : null,
+    s.sub ? React.createElement("div", { style: { fontSize: "1.5rem", fontWeight: 700, color: s.color, marginTop: "0.3rem" } }, s.sub, s.rir ? React.createElement("span", { style: { fontSize: "0.95rem", color: C.muted, fontWeight: 500 } }, " · " + s.rir + " en réserve") : null) : null,
     s.muscle ? React.createElement("div", { style: { fontSize: "0.9rem", color: C.muted, marginTop: "0.2rem" } }, s.muscle) : null,
     s.fig ? React.createElement(Schema, { id: s.fig, h: 120, style: { justifyContent: "center", marginTop: "0.9rem" } }) : null,
     s.dur > 0 ? React.createElement(StepTimer, { dur: s.dur, auto: s.kind === "rest" || !!s.autoStart, color: s.color, onDone: s.chain ? p.onDone : null }) : null,
+    React.createElement(SetInputs, { step: s, val: p.val, onChange: p.onVal, info: p.info, reprise: p.reprise }),
     s.note ? React.createElement("div", { style: { fontSize: "1rem", lineHeight: 1.5, marginTop: "1.2rem", color: C.text } }, s.note) : null,
     s.tech ? React.createElement("div", { style: { marginTop: "1rem" } },
       React.createElement("button", { onClick: function () { setShowTech(!showTech); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.3rem 0" } }, showTech ? "Masquer la technique" : "Voir la technique"),
@@ -2710,11 +2709,12 @@ function SessionRunner(p) {
   var _a = useState(saved ? Math.min(saved.idx, steps.length) : 0), idx = _a[0], setIdx = _a[1];
   var _b = useState(saved ? saved.status : {}), status = _b[0], setStatus = _b[1];
   var _c = useState(false), list = _c[0], setList = _c[1];
+  var _v = useState(saved && saved.vals ? saved.vals : {}), vals = _v[0], setVals = _v[1];
   var end = idx >= steps.length;
   useWakeLock(!end);
   React.useEffect(function () {
-    try { localStorage.setItem("sport-run", JSON.stringify({ sig: p.sig, idx: idx, status: status })); } catch (e) {}
-  }, [idx, status]);
+    try { localStorage.setItem("sport-run", JSON.stringify({ sig: p.sig, idx: idx, status: status, vals: vals })); } catch (e) {}
+  }, [idx, status, vals]);
   React.useEffect(function () {
     var o = document.body.style.overflow; document.body.style.overflow = "hidden";
     return function () { document.body.style.overflow = o; };
@@ -2722,11 +2722,12 @@ function SessionRunner(p) {
   var go = function (i, mark) {
     Sound.init();
     if (mark) setStatus(function (s) { var n = Object.assign({}, s); n[idx] = mark; return n; });
+    if (mark === "fait" && (hasLoad(steps[idx]) || hasReps(steps[idx])) && !vals[idx]) { var dv = defaultVals(steps, vals, idx, p.hist, p.rules, p.reprise); setVals(function (v) { var n = Object.assign({}, v); n[idx] = dv; return n; }); }
     setIdx(Math.max(0, Math.min(steps.length, i)));
     setList(false);
   };
   var quit = function (finished) {
-    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) p.onFinish({ done: nDone, skip: nSkip, ex: detail() }); }
+    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) { var log = buildLog(steps, status, vals, p.hist, p.rules, p.reprise); p.onFinish({ done: nDone, skip: nSkip, ex: summarize(log), log: log }); } }
     p.onClose();
   };
   // Correction manuelle depuis la liste : ○ → ✓ fait → – passé → ○
@@ -2752,7 +2753,7 @@ function SessionRunner(p) {
     React.createElement("button", { onClick: function () { quit(false); }, style: { background: "none", border: "none", fontSize: "1rem", color: C.secondary, fontWeight: 600, padding: "0.4rem 0" } }, "Quitter"),
     React.createElement("div", { style: { flex: 1, height: 6, background: C.border, borderRadius: 3, overflow: "hidden" } },
       React.createElement("div", { style: { width: (idx / steps.length * 100) + "%", height: "100%", background: C.primary } })),
-    React.createElement("button", { "aria-label": "Tester le bip", onClick: function () { Sound.init(); Sound.fin(); }, style: { background: "none", border: "none", fontSize: "1.1rem", padding: "0.4rem 0.2rem" } }, "🔔"),
+    React.createElement("button", { "aria-label": "Tester le bip", onClick: function () { Sound.init(); Sound.fin(); }, style: { background: "none", border: "none", padding: "0.4rem 0.2rem", display: "flex" } }, React.createElement("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: C.secondary, strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("path", { d: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" }))),
     React.createElement("button", { onClick: function () { setList(!list); }, style: { background: "none", border: "none", fontSize: "0.95rem", color: C.secondary, fontWeight: 600, padding: "0.4rem 0", fontVariantNumeric: "tabular-nums" } }, list ? "Fermer" : Math.min(idx + 1, steps.length) + "/" + steps.length + " ☰"));
   var body;
   if (list) {
@@ -2771,7 +2772,10 @@ function SessionRunner(p) {
       React.createElement("div", { style: { fontSize: "1.8rem", fontWeight: 800, marginTop: "0.5rem" } }, "Séance terminée"),
       React.createElement("div", { style: { fontSize: "1.05rem", color: C.muted, marginTop: "0.6rem" } }, nDone + " étape" + (nDone > 1 ? "s" : "") + " faite" + (nDone > 1 ? "s" : "") + (nSkip ? " · " + nSkip + " passée" + (nSkip > 1 ? "s" : "") : "")));
   } else {
-    body = React.createElement(StepView, { key: idx, step: steps[idx], onDone: function () { go(idx + 1, "fait"); } });
+    body = React.createElement(StepView, { key: idx, step: steps[idx], onDone: function () { go(idx + 1, "fait"); },
+      val: vals[idx] || defaultVals(steps, vals, idx, p.hist, p.rules, p.reprise), reprise: p.reprise,
+      onVal: function (v) { setVals(function (o) { var n = Object.assign({}, o); n[idx] = v; return n; }); },
+      info: hasLoad(steps[idx]) ? progInfo(p.hist, steps[idx].fig, p.rules) : null });
   }
   var foot = list ? null : end
     ? React.createElement("div", { style: { display: "flex", gap: "0.5rem" } }, bar("◀ Retour", function () { go(steps.length - 1); }), bar("Fermer", function () { quit(true); }, { main: true, flex: 2 }))
@@ -2794,7 +2798,7 @@ function StartSession(p) {
   var restOpts = [0, 60, 90, 120];
   return React.createElement("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 16, padding: "1rem", margin: "0.2rem 0 1rem" } },
     React.createElement("button", { onClick: function () { Sound.init(); p.onStart(); }, style: { width: "100%", minHeight: 56, borderRadius: 14, border: "none", background: C.primary, color: "#fff", fontSize: "1.15rem", fontWeight: 800 } },
-      saved && saved.idx < p.count && (saved.idx > 0 || Object.keys(saved.status || {}).length > 0) ? "▶ Reprendre la séance (" + (saved.idx + 1) + "/" + p.count + ")" : "▶ Lancer la séance"),
+      saved && saved.idx < p.count && (saved.idx > 0 || Object.keys(saved.status || {}).length > 0) ? "Reprendre la séance (" + (saved.idx + 1) + "/" + p.count + ")" : "Lancer la séance"),
     !p.kine && React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.4rem", marginTop: "0.75rem", flexWrap: "wrap" } },
       React.createElement("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: "0.2rem" } }, "Ordre"),
       [[true, "Circuit"], [false, "Série par série"]].map(function (o) {
@@ -2941,7 +2945,7 @@ function AppHeader(p) {
   };
   return E("div", { style: { padding: "calc(env(safe-area-inset-top) + 0.9rem) 1.1rem 0.6rem" } },
     E("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
-      E("div", { style: { fontSize: "1.9rem", fontWeight: 800, letterSpacing: "-0.02em" } }, TAB_TITLES[t] || ""),
+      E("div", { style: { fontSize: "1.9rem", fontWeight: 800 } }, TAB_TITLES[t] || ""),
       t === "seances" ? E("button", { onClick: function () { p.setTab("reglages"); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 600, padding: "0.4rem 0" } }, "Réglages")
         : t === "reglages" ? E("button", { onClick: function () { p.setTab("seances"); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 700, padding: "0.4rem 0" } }, "OK") : null),
     t === "seances" ? seg([{ label: "Salle", on: p.mode === "salle", go: function () { p.setMode("salle"); } }, { label: "Maison", on: p.mode === "maison", go: function () { p.setMode("maison"); } }]) : null,
@@ -2982,40 +2986,276 @@ function DoneMark(p) {
   return E("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", padding: "0.7rem 1rem", margin: "0 0 0.8rem", borderRadius: 14, border: "1px solid " + C.border, background: C.card, fontSize: "0.95rem" } },
     done ? E("span", { style: { color: C.primary, fontWeight: 700 } }, "✓ Faite " + fmtDay(done.d) + (done.done ? " · " + done.done + " étapes" + (done.skip ? ", " + done.skip + " passées" : "") : ""))
       : E("span", { style: { color: C.muted } }, "Pas encore faite cette semaine"),
-    E("button", { onClick: done ? p.onUnmark : p.onMark, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, done ? "Annuler" : "Marquer comme faite"));
+    E("span", { style: { display: "flex", gap: "0.9rem" } },
+      done && p.onEdit ? E("button", { onClick: p.onEdit, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, "Modifier") : null,
+      E("button", { onClick: done ? p.onUnmark : p.onMark, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, done ? "Annuler" : "Marquer comme faite")));
 }
 // ─── SUIVI DES EXERCICES FAITS (onglet Analyse › Suivi) ───
 // Lit sport-hist : ex = [[nom, séries faites, séries prévues]] enregistré en fin de séance guidée.
 function Suivi(p) {
   var E = React.createElement, w = weekStartStr();
   var d0 = new Date(); d0.setDate(d0.getDate() - 27); var lim = dayStr(d0);
-  var recent = liveHist(p.hist).filter(function (x) { return x.d >= lim; }).slice().reverse();
-  var line = function (r, key) {
+  var all = (p.hist || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return !o.x.rep && !o.x.off && o.x.d >= lim; }).reverse();
+  var line = function (r, key, kg) {
     var full = r[1] >= r[2], none = r[1] === 0;
-    return E("div", { key: key, style: { display: "flex", justifyContent: "space-between", padding: "0.3rem 0", fontSize: "0.95rem", borderTop: "1px solid " + C.border } },
-      E("span", { style: { color: r[0] === "Échauffement" ? C.muted : C.text } }, r[0]),
-      E("span", { style: { fontWeight: 700, color: full ? C.primary : none ? C.red : C.accent, fontVariantNumeric: "tabular-nums" } }, r[1] + "/" + r[2] + (full ? " ✓" : none ? " ✗" : "")));
+    return E("div", { key: key, style: { display: "flex", justifyContent: "space-between", gap: "0.5rem", padding: "0.3rem 0", fontSize: "0.95rem", borderTop: "1px solid " + C.border } },
+      E("span", { style: { color: r[0] === "Échauffement" ? C.muted : C.text } }, r[0], kg ? E("span", { style: { color: C.muted } }, " · " + fmtKg(kg) + " kg") : null),
+      E("span", { style: { fontWeight: 700, color: full ? C.primary : none ? C.red : C.accent, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" } }, r[1] + "/" + r[2] + (full ? " ✓" : none ? " ✗" : "")));
   };
-  var card = function (x, i) {
-    var exs = x.ex || [], tot = exs.filter(function (r) { return r[0] !== "Échauffement"; }).reduce(function (a, r) { return [a[0] + r[1], a[1] + r[2]]; }, [0, 0]);
-    return E("div", { key: i, "data-suivi": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.7rem" } },
+  var card = function (o) {
+    var x = o.x, exs = x.log ? summarize(x.log) : (x.ex || []), kg = {};
+    (x.log || []).forEach(function (l) { var v = numOf(l.w); if (l.ok && v !== null) kg[l.n] = Math.max(kg[l.n] || 0, v); });
+    var tot = exs.filter(function (r) { return r[0] !== "Échauffement"; }).reduce(function (a, r) { return [a[0] + r[1], a[1] + r[2]]; }, [0, 0]);
+    return E("div", { key: o.i, "data-suivi": "1", role: "button", onClick: function () { p.onEdit(o.i); }, style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.7rem", cursor: "pointer" } },
       E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", marginBottom: exs.length ? "0.4rem" : 0 } },
-        E("span", { style: { fontWeight: 800, fontSize: "1.05rem" } }, (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d) + (x.m === "maison" ? " · Maison" : x.m === "salle" ? " · Salle" : "")),
+        E("span", { style: { fontWeight: 700, fontSize: "1.05rem" } }, (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d) + (x.m === "maison" ? " · Maison" : x.m === "salle" ? " · Salle" : "")),
         E("span", { style: { fontSize: "0.9rem", color: C.muted, whiteSpace: "nowrap" } }, exs.length ? tot[0] + "/" + tot[1] + " séries" : "cochée à la main")),
-      exs.map(line));
+      exs.map(function (r, k) { return line(r, k, kg[r[0]]); }),
+      E("div", { style: { fontSize: "0.88rem", color: C.secondary, marginTop: "0.4rem" } }, x.ed ? "Corrigée · modifier" : "Corriger"));
   };
   var agg = {};
-  recent.forEach(function (x) { (x.ex || []).forEach(function (r) { if (r[0] === "Échauffement") return; var a = agg[r[0]] || (agg[r[0]] = [r[0], 0, 0]); a[1] += r[1]; a[2] += r[2]; }); });
+  all.forEach(function (o) { var x = o.x; (x.log ? summarize(x.log) : (x.ex || [])).forEach(function (r) { if (r[0] === "Échauffement") return; var a = agg[r[0]] || (agg[r[0]] = [r[0], 0, 0]); a[1] += r[1]; a[2] += r[2]; }); });
   var often = Object.keys(agg).map(function (k) { return agg[k]; }).filter(function (a) { return a[1] < a[2]; }).sort(function (a, b) { return a[1] / a[2] - b[1] / b[2]; });
-  var h = function (t) { return E("div", { style: { fontSize: "0.8rem", fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: "0.04em", margin: "1rem 0 0.5rem" } }, t); };
-  var thisW = recent.filter(function (x) { return x.d >= w; }), before = recent.filter(function (x) { return x.d < w; });
-  if (!recent.length) return E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5, padding: "1rem 0" } }, "Aucune séance ces 4 dernières semaines. Le détail des exercices s'enregistre quand vous touchez « Fermer » à la fin d'une séance guidée : « Fait » compte, « Passer » ne compte pas.");
+  var h = function (t) { return E("div", { style: { fontSize: "1.05rem", fontWeight: 700, margin: "1.3rem 0 0.5rem" } }, t); };
+  var thisW = all.filter(function (o) { return o.x.d >= w; }), before = all.filter(function (o) { return o.x.d < w; });
   return E("div", null,
-    h("Cette semaine"), thisW.length ? thisW.map(card) : E("div", { style: { color: C.muted, fontSize: "0.95rem" } }, "Aucune séance cette semaine."),
-    often.length ? h("4 dernières semaines · souvent non faits") : null,
+    h("Cette semaine"), thisW.length ? thisW.map(card) : E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5 } }, all.length ? "Aucune séance cette semaine." : "Aucune séance ces 4 dernières semaines. Le détail s'enregistre quand vous touchez « Fermer » à la fin d'une séance guidée : « Fait » compte, « Passer » ne compte pas."),
+    h("Charges"), E(LoadsPanel, { hist: p.hist, rules: p.rules, setRules: p.setRules, reprise: p.reprise }),
+    often.length ? h("Souvent non faits · 4 semaines") : null,
     often.length ? E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.5rem 1rem" } }, often.map(function (r, i) { return line(r, i); })) : null,
     before.length ? h("Semaines précédentes") : null, before.map(card));
 }
+// ─── CHARGES, RÉPÉTITIONS, PROGRESSION ───────────────────────────
+// Pas d'augmentation par défaut (kg) : dépend de la machine, réglable dans Analyse › Suivi › Charges (sport-prog).
+var LOADED = { latPull: 2.5, inclinePress: 2.5, rowMachine: 2.5, legCurl: 2.5, legExtIso: 2.5, tricepsCable: 2.5, straightArmPD: 2.5, reverseFly: 2.5,
+  lateralRaise: 1, lateralRaiseDB: 0.5, reverseLunge: 1, rowBag: 1, hammerCurl: 1, wristRopes: 0.5 };
+// Délai minimum entre deux hausses (semaines). Lat pulldown : « +2,5 kg toutes les 2–3 semaines » (programme). Défaut : 2.
+var PROG_SEM = { latPull: 2 };
+function numOf(v) { if (v === null || v === undefined || v === "") return null; var n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; }
+function fmtKg(n) { var x = numOf(n); return x === null ? "" : String(Math.round(x * 100) / 100).replace(".", ","); }
+function targetReps(sub) { var m = /^(\d+)/.exec(String(sub || "")); return m ? +m[1] : null; }
+function hasLoad(s) { return !!(s && s.kind === "ex" && s.fig && LOADED[s.fig] !== undefined); }
+function hasReps(s) { return !!(s && s.kind === "ex" && !(s.dur > 0) && targetReps(s.sub) !== null); }
+function addDays(ds, n) { var p = ds.split("-"), d = new Date(+p[0], p[1] - 1, +p[2] + n); return dayStr(d); }
+function exName(id) { return (EX[id] || {}).name || id; }
+// Charges d'un exercice, séance par séance : [{ d, w, ok }] ; ok = toutes les séries faites aux répétitions prévues.
+function loadHistory(hist, id) {
+  var out = [];
+  liveHist(hist).forEach(function (x) {
+    var sets = (x.log || []).filter(function (l) { return l.id === id && l.k === "ex"; });
+    var ws = sets.filter(function (l) { return l.ok && numOf(l.w) !== null; }).map(function (l) { return numOf(l.w); });
+    if (!ws.length) return;
+    var ok = sets.every(function (l) { return l.ok && (l.tr == null || numOf(l.r) === null || numOf(l.r) >= l.tr); });
+    out.push({ d: x.d, w: Math.max.apply(null, ws), ok: ok });
+  });
+  return out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+}
+// Règle : + pas kg au plus tôt « sem » semaines après la dernière hausse, si la dernière séance est complète (double progression).
+function progInfo(hist, id, rules) {
+  var h = loadHistory(hist, id); if (!h.length) return null;
+  var r = (rules || {})[id] || {}, pas = r.pas || LOADED[id] || 2.5, sem = r.sem || PROG_SEM[id] || 2;
+  var last = h[h.length - 1], cur = last.w, since = last.d;
+  for (var i = h.length - 1; i >= 0 && h[i].w === cur; i--) since = h[i].d;
+  var from = addDays(since, sem * 7), today = dayStr(new Date());
+  return { cur: cur, since: since, next: Math.round((cur + pas) * 100) / 100, from: from, ok: last.ok, due: last.ok && today >= from, pas: pas, sem: sem, n: h.length };
+}
+// Valeurs proposées pour l'étape i : charge déjà utilisée dans la séance, sinon celle de la règle ; répétitions prévues.
+function defaultVals(steps, vals, i, hist, rules, reprise) {
+  var s = steps[i], v = {};
+  if (hasReps(s)) v.r = targetReps(s.sub);
+  if (hasLoad(s)) {
+    for (var j = i - 1; j >= 0; j--) if (steps[j].fig === s.fig && vals[j] && numOf(vals[j].w) !== null) { v.w = numOf(vals[j].w); return v; }
+    var pi = progInfo(hist, s.fig, rules);
+    if (pi) v.w = pi.due && !reprise ? pi.next : pi.cur;
+  }
+  return v;
+}
+// Journal d'une séance : une ligne par étape (hors repos).
+function buildLog(steps, status, vals, hist, rules, reprise) {
+  var out = [];
+  steps.forEach(function (s, i) {
+    if (s.kind === "rest") return;
+    var ok = status[i] === "fait", v = vals[i] || (ok ? defaultVals(steps, vals, i, hist, rules, reprise) : {});
+    out.push({ id: s.fig || null, n: s.kind === "warmup" ? "Échauffement" : s.title, k: s.kind, p: s.pos || "", ok: ok ? 1 : 0,
+      w: hasLoad(s) ? numOf(v.w) : null, r: hasReps(s) ? numOf(v.r) : null, tr: hasReps(s) ? targetReps(s.sub) : null });
+  });
+  return out;
+}
+// Résumé [[nom, faites, prévues]] (échauffement regroupé)
+function summarize(log) {
+  var m = {}, order = [];
+  (log || []).forEach(function (l) { if (!m[l.n]) { m[l.n] = [l.n, 0, 0]; order.push(l.n); } m[l.n][2]++; if (l.ok) m[l.n][1]++; });
+  return order.map(function (k) { return m[k]; });
+}
+
+// Champ numérique avec − / + (texte libre accepté : « 47,5 »)
+function NumField(p) {
+  var E = React.createElement, step = p.step || 1;
+  var b = function (t, d) {
+    return E("button", { "aria-label": t === "+" ? "Plus" : "Moins", onClick: function () { var n = numOf(p.value); n = Math.max(0, Math.round(((n === null ? 0 : n) + d) * 100) / 100); p.onChange(n); },
+      style: { width: 44, height: 44, borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: "1.3rem", lineHeight: 1, color: C.text } }, t === "+" ? "+" : "−");
+  };
+  return E("div", { "data-field": p.name, style: { display: "flex", alignItems: "center", gap: "0.45rem" } },
+    E("span", { style: { flex: 1, fontSize: "1rem", color: C.muted } }, p.label),
+    b("−", -step),
+    E("input", { value: p.value === null || p.value === undefined ? "" : typeof p.value === "number" ? fmtKg(p.value) : p.value, inputMode: "decimal", placeholder: "–",
+      onChange: function (e) { var t = e.target.value.replace(/[^\d.,]/g, ""); p.onChange(t === "" ? null : t); },
+      style: { width: 70, height: 44, textAlign: "center", fontSize: "1.2rem", fontWeight: 700, color: C.text, border: "1px solid " + C.border, borderRadius: 12, background: C.card } }),
+    E("span", { style: { width: 22, fontSize: "0.95rem", color: C.muted } }, p.unit || ""),
+    b("+", step));
+}
+// Saisie charge / répétitions d'une série, avec le rappel de la règle de progression
+function SetInputs(p) {
+  var s = p.step, v = p.val || {}, E = React.createElement, pi = p.info;
+  if (!hasLoad(s) && !hasReps(s)) return null;
+  var set = function (k) { return function (x) { var n = Object.assign({}, v); n[k] = x; p.onChange(n); }; };
+  var hint = !hasLoad(s) ? null : !pi ? "Première fois : notez la charge utilisée."
+    : p.reprise ? "Mode reprise : la charge suit la phase. Dernière : " + fmtKg(pi.cur) + " kg."
+    : pi.due ? "Hausse prévue : " + fmtKg(pi.next) + " kg (dernière : " + fmtKg(pi.cur) + " kg)."
+    : "Dernière : " + fmtKg(pi.cur) + " kg. " + (pi.ok ? "Hausse à " + fmtKg(pi.next) + " kg à partir du " + fmtDay(pi.from) + "." : "Hausse quand toutes les séries sont faites.");
+  return E("div", { "data-setinputs": "1", style: { marginTop: "1rem", padding: "0.8rem", background: C.card, border: "1px solid " + C.border, borderRadius: 14, display: "grid", gap: "0.6rem" } },
+    hasLoad(s) ? E(NumField, { name: "w", label: "Charge", unit: "kg", step: (pi && pi.pas) || LOADED[s.fig], value: v.w, onChange: set("w") }) : null,
+    hasReps(s) ? E(NumField, { name: "r", label: "Répétitions", step: 1, value: v.r, onChange: set("r") }) : null,
+    hint ? E("div", { style: { fontSize: "0.85rem", color: C.muted, lineHeight: 1.4 } }, hint) : null);
+}
+
+// Correction d'une séance après coup : fait / non fait, charge, répétitions
+function SessionEditor(p) {
+  var E = React.createElement, x = p.entry;
+  var _a = useState(function () { return x.log ? x.log.map(function (l) { return Object.assign({}, l); }) : p.plan ? buildLog(p.plan, {}, {}, p.hist, p.rules, true) : null; }), log = _a[0], setLog = _a[1];
+  var upd = function (i, k, val) { setLog(function (L) { return L.map(function (l, j) { if (j !== i) return l; var n = Object.assign({}, l); n[k] = val; return n; }); }); };
+  var small = { width: 58, height: 38, textAlign: "center", fontSize: "1rem", fontWeight: 600, border: "1px solid " + C.border, borderRadius: 10, background: C.card, color: C.text };
+  var title = (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d);
+  var body = !log ? E("div", { style: { color: C.muted, lineHeight: 1.5, padding: "1rem 0" } }, "Cette séance a été cochée à la main. Pour en saisir le détail, choisissez d'abord " + (x.s === "K" ? "la séance kiné" : "la séance " + (x.slot + 1)) + (x.m === "maison" ? " (Maison)" : " (Salle)") + " dans l'onglet Séance, puis revenez ici.")
+    : E("div", null, log.map(function (l, i) {
+      var first = i === 0 || log[i - 1].n !== l.n;
+      return E("div", { key: i },
+        first ? E("div", { style: { fontWeight: 700, fontSize: "1rem", margin: i ? "1rem 0 0.3rem" : "0 0 0.3rem" } }, l.n) : null,
+        E("div", { "data-edit-row": i, style: { display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0", borderTop: "1px solid " + C.border } },
+          E("button", { "data-edit-ok": i, onClick: function () { upd(i, "ok", l.ok ? 0 : 1); }, style: { width: 40, height: 38, border: "none", background: "none", fontSize: "1.15rem", fontWeight: 700, color: l.ok ? C.primary : C.dim } }, l.ok ? "✓" : "○"),
+          E("span", { style: { flex: 1, fontSize: "0.92rem", color: C.muted } }, l.k === "warmup" ? "" : (l.p || "Série")),
+          l.k === "ex" && l.id && LOADED[l.id] !== undefined ? E("input", { "data-edit-w": i, value: l.w === null || l.w === undefined ? "" : typeof l.w === "number" ? fmtKg(l.w) : l.w, inputMode: "decimal", placeholder: "kg", onChange: function (e) { upd(i, "w", e.target.value.replace(/[^\d.,]/g, "") || null); }, style: small }) : null,
+          l.k === "ex" && l.id && LOADED[l.id] !== undefined ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "kg") : null,
+          l.tr != null ? E("input", { "data-edit-r": i, value: l.r === null || l.r === undefined ? "" : l.r, inputMode: "numeric", placeholder: String(l.tr), onChange: function (e) { upd(i, "r", e.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
+          l.tr != null ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "rép.") : null));
+    }));
+  var save = function () {
+    var clean = log.map(function (l) { var n = Object.assign({}, l); n.w = numOf(l.w); n.r = numOf(l.r); return n; });
+    p.onSave(clean);
+  };
+  return E("div", { "data-editor": "1", style: { position: "fixed", inset: 0, zIndex: 60, background: C.bg, color: C.text, display: "flex", flexDirection: "column", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" } },
+    E("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.7rem 1rem", borderBottom: "1px solid " + C.border, background: C.card } },
+      E("button", { onClick: p.onClose, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", padding: "0.3rem 0" } }, "Annuler"),
+      E("div", { style: { fontWeight: 700 } }, title),
+      log ? E("button", { onClick: save, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 700, padding: "0.3rem 0" } }, "Enregistrer") : E("span", { style: { width: 60 } })),
+    E("div", { style: { flex: 1, overflowY: "auto", padding: "1rem 1.2rem" } },
+      log ? E("div", { style: { fontSize: "0.85rem", color: C.muted, marginBottom: "0.8rem", lineHeight: 1.4 } }, "Touchez le rond pour marquer une série faite ou non faite. Corrigez la charge et les répétitions réellement faites.") : null,
+      body));
+}
+
+// Fiche « Charges » : charge actuelle, prochaine hausse, règle réglable (pas selon la machine, délai)
+function LoadsPanel(p) {
+  var E = React.createElement;
+  var _a = useState(null), open = _a[0], setOpen = _a[1];
+  var ids = Object.keys(LOADED).filter(function (id) { return loadHistory(p.hist, id).length; });
+  var chip = function (on, label, f) { return E("button", { key: label, onClick: f, style: { padding: "0.35rem 0.65rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, label); };
+  var setRule = function (id, k, v) { p.setRules(function (r) { var n = Object.assign({}, r || {}); n[id] = Object.assign({}, n[id] || {}); n[id][k] = v; return n; }); };
+  if (!ids.length) return E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5 } }, "Les charges apparaîtront ici dès que vous les aurez saisies pendant une séance.");
+  return E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.2rem 1rem" } }, ids.map(function (id, k) {
+    var pi = progInfo(p.hist, id, p.rules);
+    var line = p.reprise ? "Mode reprise : la charge suit la phase." : pi.due ? "Hausse à " + fmtKg(pi.next) + " kg à la prochaine séance" : pi.ok ? "Hausse à " + fmtKg(pi.next) + " kg à partir du " + fmtDay(pi.from) : "Rester à " + fmtKg(pi.cur) + " kg : finir toutes les séries d'abord";
+    return E("div", { key: id, "data-load": id, style: { padding: "0.7rem 0", borderTop: k ? "1px solid " + C.border : "none" } },
+      E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" } },
+        E("span", { style: { fontWeight: 700 } }, exName(id)),
+        E("span", { style: { fontWeight: 700, fontVariantNumeric: "tabular-nums" } }, fmtKg(pi.cur) + " kg")),
+      E("div", { style: { fontSize: "0.88rem", color: pi.due && !p.reprise ? C.primary : C.muted, marginTop: 2 } }, line),
+      E("button", { onClick: function () { setOpen(open === id ? null : id); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.88rem", padding: "0.3rem 0 0" } },
+        "+" + fmtKg(pi.pas) + " kg toutes les " + pi.sem + " semaines minimum · " + (open === id ? "Fermer" : "Régler")),
+      open === id ? E("div", { "data-rule": id, style: { marginTop: "0.5rem", display: "grid", gap: "0.5rem" } },
+        E("div", { style: { display: "flex", gap: "0.35rem", flexWrap: "wrap", alignItems: "center" } }, E("span", { style: { fontSize: "0.85rem", color: C.muted, width: 70 } }, "Pas"),
+          [0.5, 1, 1.25, 2, 2.5, 5].map(function (v) { return chip(pi.pas === v, fmtKg(v) + " kg", function () { setRule(id, "pas", v); }); })),
+        E("div", { style: { display: "flex", gap: "0.35rem", flexWrap: "wrap", alignItems: "center" } }, E("span", { style: { fontSize: "0.85rem", color: C.muted, width: 70 } }, "Délai"),
+          [1, 2, 3, 4].map(function (v) { return chip(pi.sem === v, v + " sem.", function () { setRule(id, "sem", v); }); })),
+        E("div", { style: { fontSize: "0.8rem", color: C.dim, lineHeight: 1.4 } }, "Le pas dépend de la machine (plus petite plaque disponible).")) : null);
+  }));
+}
+
+// ─── SAUVEGARDE ET RÉCUPÉRATION DES DONNÉES ──────────────────────
+// Rien n'est jamais effacé : l'import ajoute les séances absentes et ne remplace aucun réglage existant.
+function collectData() {
+  var data = {};
+  for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("sport-") === 0 && k !== "sport-run") data[k] = localStorage.getItem(k); }
+  return { app: "sport", v: 1, date: new Date().toISOString(), data: data };
+}
+function exportData() {
+  var json = JSON.stringify(collectData()), name = "sport-sauvegarde-" + dayStr(new Date()) + ".json";
+  try {
+    var file = new File([json], name, { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: name }).then(function () { return true; }, function () { return false; });
+  } catch (e) {}
+  try {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json], { type: "application/json" })); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  } catch (e) { return Promise.resolve(false); }
+  return Promise.resolve(true);
+}
+function histKey(x) { return x.t ? "t" + x.t : [x.d, x.slot, x.s, x.m, x.done, x.skip].join("|"); }
+function mergeBackup(obj) {
+  if (!obj || obj.app !== "sport" || !obj.data) throw new Error("Ce fichier n'est pas une sauvegarde de l'appli.");
+  var d = obj.data, added = 0, keys = 0;
+  try { localStorage.setItem("sport-avant-import", JSON.stringify(collectData())); } catch (e) {}
+  Object.keys(d).forEach(function (k) {
+    if (k.indexOf("sport-") !== 0 || k === "sport-avant-import") return;
+    var cur = localStorage.getItem(k);
+    if (k === "sport-hist") {
+      var mine = []; try { mine = JSON.parse(cur || "[]") || []; } catch (e) {}
+      var theirs = []; try { theirs = JSON.parse(d[k]) || []; } catch (e) {}
+      var seen = {}; mine.forEach(function (x) { seen[histKey(x)] = 1; });
+      theirs.forEach(function (x) { if (!seen[histKey(x)]) { mine.push(x); seen[histKey(x)] = 1; added++; } });
+      mine.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : (a.t || 0) - (b.t || 0); });
+      localStorage.setItem(k, JSON.stringify(mine));
+    } else if (k === "sport-prog") {
+      var a = {}, b = {}; try { a = JSON.parse(cur || "{}") || {}; } catch (e) {} try { b = JSON.parse(d[k]) || {}; } catch (e) {}
+      Object.keys(b).forEach(function (id) { if (!a[id]) a[id] = b[id]; });
+      localStorage.setItem(k, JSON.stringify(a));
+    } else if (cur === null) { localStorage.setItem(k, d[k]); keys++; }
+  });
+  return { added: added, keys: keys };
+}
+function daysSince(ds) { if (!ds) return null; var p = ds.split("-"); return Math.round((new Date().setHours(0, 0, 0, 0) - new Date(+p[0], p[1] - 1, +p[2]).getTime()) / 864e5); }
+function DataPanel(p) {
+  var E = React.createElement;
+  var _a = useState(""), msg = _a[0], setMsg = _a[1];
+  var n = daysSince(p.backupAt), count = liveHist(p.hist).length;
+  var save = function () { exportData().then(function (ok) { if (ok) { p.setBackupAt(dayStr(new Date())); setMsg("Sauvegarde créée. Gardez le fichier dans Fichiers ou iCloud Drive."); } }); };
+  var load = function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var res = mergeBackup(JSON.parse(r.result)); setMsg(res.added + " séance" + (res.added > 1 ? "s" : "") + " récupérée" + (res.added > 1 ? "s" : "") + ". Rechargement…"); setTimeout(function () { location.reload(); }, 900); }
+      catch (err) { setMsg(err.message || "Fichier illisible."); }
+    };
+    r.readAsText(f);
+  };
+  var btn = { display: "block", width: "100%", textAlign: "left", padding: "0.85rem 0", background: "none", border: "none", borderTop: "1px solid " + C.border, color: C.secondary, fontSize: "1rem" };
+  return E("div", { "data-datapanel": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem 0.2rem", margin: "1rem 0" } },
+    E("div", { style: { fontWeight: 700, fontSize: "1.05rem" } }, "Données"),
+    E("div", { style: { fontSize: "0.88rem", color: C.muted, margin: "0.25rem 0 0.6rem", lineHeight: 1.45 } },
+      count + " séance" + (count > 1 ? "s" : "") + " enregistrée" + (count > 1 ? "s" : "") + " sur ce téléphone. Dernière sauvegarde : " + (n === null ? "jamais" : n === 0 ? "aujourd'hui" : "il y a " + n + " jour" + (n > 1 ? "s" : "")) + ". Supprimer l'appli de l'écran d'accueil efface ses données : seul un fichier de sauvegarde permet de les récupérer."),
+    E("button", { onClick: save, style: btn }, "Sauvegarder mes données"),
+    E("label", { style: Object.assign({}, btn, { cursor: "pointer" }) }, "Restaurer une sauvegarde",
+      E("input", { "data-import": "1", type: "file", accept: ".json,application/json", onChange: load, style: { display: "none" } })),
+    msg ? E("div", { "data-datamsg": "1", style: { fontSize: "0.88rem", color: C.muted, padding: "0 0 0.7rem", lineHeight: 1.4 } }, msg) : null);
+}
+// Rappel discret après les séances si la dernière sauvegarde a plus de 7 jours
+function BackupReminder(p) {
+  var n = daysSince(p.backupAt);
+  if (!liveHist(p.hist).length || (n !== null && n < 7)) return null;
+  return React.createElement("div", { "data-backup-reminder": "1", style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", padding: "0.7rem 1rem", margin: "0 0 0.8rem", borderRadius: 14, border: "1px solid " + C.border, background: C.card, fontSize: "0.92rem", color: C.muted } },
+    React.createElement("span", null, n === null ? "Aucune sauvegarde de vos séances." : "Dernière sauvegarde il y a " + n + " jours."),
+    React.createElement("button", { onClick: function () { exportData().then(function (ok) { if (ok) p.setBackupAt(dayStr(new Date())); }); }, style: { background: "none", border: "none", color: C.secondary, fontWeight: 600, fontSize: "0.95rem", whiteSpace: "nowrap", padding: "0.2rem 0" } }, "Sauvegarder"));
+}
+
 // Réglages gardés entre deux ouvertures (localStorage, clés "sport-…")
 function usePersist(key, def) {
   const [v, setV] = useState(function () {
@@ -3074,7 +3314,7 @@ function App() {
     let t = tourSet[tid];
     if (!t) return null;
     if (latS2Active && tid === "T3" && t.s2exercises) {
-      t = { ...t, label: "T3 — Dos vertical + horizontal + Jambes (mode +lat pulldown)", exercises: t.s2exercises };
+      t = { ...t, label: "Bloc 3 · Dos vertical + horizontal + Jambes (mode +lat pulldown)", exercises: t.s2exercises };
     }
     // Run priority: reduce leg load at home
     if (isMaison && runPriority) {
@@ -3085,21 +3325,29 @@ function App() {
           return mod ? { ...e, ...mod } : e;
         });
       return { ...t, exercises: modEx,
-        label: t.label.replace(" ★ mode course","") + " ★ mode course",
-        rationale: "★ Charge réduite — séance optimisée pour la course à pied après." };
+        label: t.label.replace(" mode course","") + " mode course",
+        rationale: "Charge réduite · séance optimisée pour la course à pied après." };
     }
     return t;
   }).filter(Boolean).map(t => adaptTour(t, seance, rp));
   const t4 = showT4 && seance !== "K" ? adaptTour(tourSet["T4"], seance, rp) : null;
   const [restSec, setRestSec] = usePersist("restSec", 0);
   const [circuit, setCircuit] = usePersist("circuit", true);
+  const [rules, setRules] = usePersist("prog", {});
+  const [backupAt, setBackupAt] = usePersist("backupAt", null);
+  const [editIdx, setEditIdx] = useState(null);
   const [running, setRunning] = useState(false);
   const [hist, setHist] = usePersist("hist", []);
   const markDone = function (st) {
     var d = dayStr(new Date()), w = weekStartStr();
-    setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { rep: 1 }) : x; }).concat([{ d: d, t: Date.now(), slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null }]); });
+    setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { rep: 1 }) : x; }).concat([{ d: d, t: Date.now(), slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null, log: st && st.log ? st.log : null }]); });
   };
   const unmarkDone = function () { var w = weekStartStr(); setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { off: 1 }) : x; }); }); };
+  const saveEdit = function (log) {
+    var i = editIdx;
+    setHist(function (h) { return (h || []).map(function (x, j) { return j !== i ? x : Object.assign({}, x, { log: log, ex: summarize(log), done: log.filter(function (l) { return l.ok; }).length, ed: Date.now(), prev: x.prev || { log: x.log || null, ex: x.ex || null, done: x.done } }); }); });
+    setEditIdx(null);
+  };
   const [showDetail, setShowDetail] = usePersist("detail", false);
   const runCardio = hasCardio && cardioInfo ? { label: cardioInfo.label.replace(/^\S+\s/, ""), note: (cardioAdvice && cardioAdvice.note) || cardioInfo.note } : null;
   const runSteps = seance === "K" ? kineSteps() : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec, circuit);
@@ -3109,7 +3357,7 @@ function App() {
       minHeight: "100vh",
       background: C.bg,
       color: C.text,
-      fontFamily: "'DM Sans','Segoe UI',sans-serif",
+      fontFamily: "-apple-system, 'sf Pro Text', system-ui, 'Segoe UI', sans-serif",
       paddingBottom: "calc(5.5rem + env(safe-area-inset-bottom))"
     }
   }, React.createElement(AppHeader, { tab: tab, setTab: setTab, mode: mode, setMode: function (m) { setMode(m); setSlotIdx(0); } }), null, tab === "reglages" && ( isMaison && /*#__PURE__*/React.createElement("div", {
@@ -3119,7 +3367,7 @@ function App() {
       style: { padding: "0.6rem 0.85rem", background: C.card, border: "1px solid " + C.border, borderRadius: 12 }
     },
       /*#__PURE__*/React.createElement("div", {
-        style: { fontSize: "0.84rem", color: C.dim, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.45rem" }
+        style: { fontSize: "0.84rem", color: C.dim, fontWeight: 600, marginBottom: "0.45rem" }
       }, "Remplacer une séance salle par cette séance maison"),
       /*#__PURE__*/React.createElement("div", {
         style: { display: "flex", gap: "0.3rem" }
@@ -3164,13 +3412,13 @@ function App() {
         ),
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } },
           /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 120 } },
-            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.red, fontWeight: 700, marginBottom: 3 } }, "✅ CE QUE LA SALLE AVAIT"),
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.red, fontWeight: 700, marginBottom: 3 } }, "Ce que la salle avait"),
             complement.gymHad.map(function(m, i) {
               return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.84rem", color: C.muted } }, "• " + m);
             })
           ),
           /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 120 } },
-            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.primary, fontWeight: 700, marginBottom: 3 } }, "ÉQUIVALENT À LA MAISON"),
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.primary, fontWeight: 700, marginBottom: 3 } }, "Équivalent À la maison"),
             complement.homeCovers.map(function(m, i) {
               return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.84rem", color: C.muted } }, "• " + m);
             })
@@ -3179,7 +3427,7 @@ function App() {
         complement.diff && complement.diff.length > 0 && /*#__PURE__*/React.createElement("div", {
           style: { marginTop: "0.4rem", padding: "0.45rem 0.65rem", background: C.accent + "12", border: "1px solid " + C.accent + "40", borderRadius: 7 }
         },
-          /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.accent, fontWeight: 700, marginBottom: 3 } }, "⚠️ DIFFÉRENCES À COMPENSER"),
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.accent, fontWeight: 700, marginBottom: 3 } }, "Différences À compenser"),
           complement.diff.map(function(d, i) {
             return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.84rem", color: C.dim } }, "• " + d);
           })
@@ -3202,7 +3450,7 @@ function App() {
       }
     },
       /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("div", null, runPriority ? "Priorité course — séance adaptée" : "Priorité : course à pied ou renforcement ?"),
+        /*#__PURE__*/React.createElement("div", null, runPriority ? "Priorité course · séance adaptée" : "Priorité : course à pied ou renforcement ?"),
         /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: runPriority ? C.orange : C.dim, marginTop: 2 } },
           runPriority
             ? "Charge jambes réduite + exercices SFP ajoutés. Course possible après."
@@ -3283,7 +3531,7 @@ function App() {
     }
   },
     /*#__PURE__*/React.createElement("span", null,
-      latS2Active ? "+Lat pulldown S2 — activé" : "+Lat pulldown en S2 (si temps)"
+      latS2Active ? "+Lat pulldown S2 · activé" : "+Lat pulldown en S2 (si temps)"
     ),
     /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.84rem", color: isS2Salle ? (latS2Active ? C.t1 : C.dim) : C.dim } },
       isS2Salle ? (latS2Active ? "ON ▼" : "OFF ▶") : "S2 salle uniquement"
@@ -3301,8 +3549,6 @@ function App() {
       fontSize: "0.84rem",
       color: C.secondary,
       fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: "0.07em",
       marginBottom: "0.45rem"
     }
   }, "S\xE9ances cardio / semaine (20 min)"), /*#__PURE__*/React.createElement("div", {
@@ -3421,12 +3667,12 @@ function App() {
     }, SESSION_CONFIG[s].desc, showT4 && s !== "K" ? "+T4" : ""),
     isMaison && gymDone !== "none" && COMPLEMENT_MAP[gymDone] && COMPLEMENT_MAP[gymDone].rec === s && /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", color: C.primary, fontWeight: 700, marginTop: 1 }
-    }, "★ à faire"),
+    }, "à faire"),
     doneThisWeek(hist, si) && React.createElement("div", { style: { fontSize: "0.78rem", color: C.primary, fontWeight: 700, marginTop: 1 } }, "✓ faite " + fmtDay(doneThisWeek(hist, si).d)),
     /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", opacity: 0.7 }
-    }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? " 🏃" : ""));
-  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), runSteps.length > 0 && React.createElement(StartSession, { kine: seance === "K", sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
+    }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? "🏃" : ""));
+  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), runSteps.length > 0 && React.createElement(StartSession, { kine: seance === "K", sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone, onEdit: function () { setEditIdx(hist.indexOf(doneThisWeek(hist, slotIdx))); } }), React.createElement(BackupReminder, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
   })), (showDetail || seance === "K") && ( /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3448,7 +3694,7 @@ function App() {
   }))), (showDetail || seance === "K") && ( isMaison && runPriority && seance !== "K" && /*#__PURE__*/React.createElement("div", {
       style: { padding: "0.65rem 0.85rem", background: C.orange + "10", border: "1.5px solid " + C.orange, borderRadius: 12, marginBottom: "0.65rem" }
     },
-      /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.orange, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.5rem" } }, "Exercices ajoutés — Mode course (en fin de séance)"),
+      /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.orange, fontWeight: 700, marginBottom: "0.5rem" } }, "Exercices ajoutés · Mode course (en fin de séance)"),
       RUN_PRIORITY.addedExercises.map(function(ex, i) {
         return /*#__PURE__*/React.createElement("div", { key: i,
           style: { padding: "0.5rem 0.65rem", background: "#ffffff", border: "1px solid " + C.border, borderRadius: 8, marginBottom: "0.35rem" }
@@ -3494,7 +3740,7 @@ function App() {
       fontWeight: 700,
       color: C.text
     }
-  }, "Cardio — ", cardioInfo.label), /*#__PURE__*/React.createElement(Tag, {
+  }, "Cardio · ", cardioInfo.label), /*#__PURE__*/React.createElement(Tag, {
     color: cardioAdvice && !cardioAdvice.ok ? C.red : cardioAdvice && cardioAdvice.warn ? C.accent : C.secondary,
     small: true
   }, "20 min")),
@@ -3530,7 +3776,7 @@ function App() {
       fontWeight: 700,
       marginBottom: 2
     }
-  }, "Ce soir + TOUS les autres jours"), /*#__PURE__*/React.createElement("div", {
+  }, "Ce soir + tous les autres jours"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: "0.84rem",
       color: C.muted
@@ -3649,7 +3895,7 @@ function App() {
       fontWeight: progId === p.id ? 700 : 400,
       cursor: "pointer"
     }
-  }, p.icon, " ", p.name))), currentProg && /*#__PURE__*/React.createElement(ProgressionCard, {
+  }, p.name))), currentProg && /*#__PURE__*/React.createElement(ProgressionCard, {
     prog: currentProg
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3663,8 +3909,6 @@ function App() {
       fontSize: "0.84rem",
       color: C.primary,
       fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: "0.08em",
       marginBottom: "0.42rem"
     }
   }, "R\xE8gle universelle \u2014 S\xE9ries de 6 reps (force)"), /*#__PURE__*/React.createElement("div", {
@@ -3769,7 +4013,7 @@ function App() {
       fontSize: "0.84rem"
     }
   }, h)))), /*#__PURE__*/React.createElement("tbody", null, [{
-    g: "Lat pulldown",
+    g: "Tirage vertical (lat pulldown)",
     t1: 4,
     t2: 0,
     t3: 0,
@@ -3801,7 +4045,7 @@ function App() {
     ideal: "12–20",
     cali: "★★★★★"
   }, {
-    g: "Core bas + sup.",
+    g: "Gainage bas + sup.",
     t1: 0,
     t2: 8,
     t3: 0,
@@ -3954,11 +4198,9 @@ function App() {
       fontSize: "0.84rem",
       color: C.purple,
       fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: "0.08em",
       marginBottom: 3
     }
-  }, "TOUS LES JOURS \u2014 pas seulement les jours de sport"), /*#__PURE__*/React.createElement("div", {
+  }, "Tous les jours \u2014 pas seulement les jours de sport"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: "0.92rem",
       color: C.text,
@@ -3969,7 +4211,7 @@ function App() {
       fontSize: "0.84rem",
       color: C.muted
     }
-  }, "R\xE8gle d'or : douleur \u2264 3/10 ET dispara\xEEt en <24h apr\xE8s.")), REHAB.map((r, i) => /*#__PURE__*/React.createElement("div", {
+  }, "R\xE8gle d'or : douleur \u2264 3/10 et dispara\xEEt en <24h apr\xE8s.")), REHAB.map((r, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
       padding: "0.65rem",
@@ -4029,7 +4271,7 @@ function App() {
       textAlign: "center",
       lineHeight: 1.5
     }
-  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "suivi" && React.createElement(Suivi, { hist: hist }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
+  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "suivi" && React.createElement(Suivi, { hist: hist, rules: rules, setRules: setRules, reprise: reprise, onEdit: setEditIdx }), tab === "reglages" && React.createElement(DataPanel, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), editIdx !== null && hist[editIdx] && React.createElement(SessionEditor, { key: editIdx, entry: hist[editIdx], plan: hist[editIdx].slot === slotIdx && hist[editIdx].m === mode ? runSteps : null, hist: hist, rules: rules, onClose: function () { setEditIdx(null); }, onSave: saveEdit }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
 }
 const container = document.getElementById('root');
 const root = ReactDOM.createRoot(container);
