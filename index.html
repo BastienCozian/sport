@@ -2568,28 +2568,63 @@ function buildSteps(warmup, tours, cardio, restSec) {
 }
 
 // Bips : Web Audio en session « ambient » (Safari ≥ 16.4) pour se mélanger à la musique sans la couper.
+// Contrainte iOS : la session « ambient » est muette en mode silencieux (une page web ne peut pas mélanger ET ignorer le mode silencieux).
+// Déverrouillage : iOS n'active le son qu'après un son joué pendant un toucher → son inaudible à chaque toucher ;
+// le contexte peut passer « interrupted » (autre app audio, verrouillage) → relance au toucher et au retour à l'écran.
 var Sound = {
   ctx: null,
+  hooked: false,
+  wake: function (c) { try { var pr = c.resume(); if (pr && pr.catch) pr.catch(function () {}); return pr; } catch (e) { return null; } },
   init: function () {
-    try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+    try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {}
     try {
-      if (!this.ctx) { var A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); }
-      if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      var A = window.AudioContext || window.webkitAudioContext;
+      if (this.ctx && this.ctx.state === "closed") this.ctx = null;
+      if (!this.ctx && A) this.ctx = new A();
+      var c = this.ctx; if (!c) return;
+      if (c.state !== "running") this.wake(c);
+      var s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0);
     } catch (e) {}
+    if (!this.hooked) {
+      this.hooked = true;
+      var self = this, again = function () { if (self.ctx && self.ctx.state !== "running") self.init(); };
+      document.addEventListener("touchend", again, true); document.addEventListener("click", again, true);
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && self.ctx && self.ctx.state !== "running") self.wake(self.ctx); });
+    }
   },
+  ok: function () { return !!(this.ctx && this.ctx.state === "running"); },
   bip: function (freq, dur, delay) {
     var c = this.ctx; if (!c) return;
-    try {
-      var t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
-      o.type = "sine"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
-    } catch (e) {}
+    var play = function () {
+      try {
+        var t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+      } catch (e) {}
+    };
+    if (c.state === "running") play();
+    else { var pr = this.wake(c); if (pr && pr.then) pr.then(play, function () {}); else play(); }
   },
   tick: function () { this.bip(660, 0.12); },
   fin: function () { this.bip(990, 0.25, 0); this.bip(990, 0.25, 0.35); this.bip(1320, 0.5, 0.7); }
 };
+
+// Bouton « Tester le bip » : joue le bip de fin et rappelle la contrainte du mode silencieux.
+function SoundTest(p) {
+  var _a = useState(null), msg = _a[0], setMsg = _a[1];
+  var test = function () {
+    Sound.init(); Sound.fin();
+    setTimeout(function () {
+      setMsg(Sound.ctx && !Sound.ok() ? "Son bloqué par l'iPhone : touchez à nouveau « Tester le bip »."
+        : "Pas de bip ? Désactivez le mode silencieux (cloche barrée) et montez le volume.");
+    }, 400);
+  };
+  return React.createElement("div", { style: p.style },
+    React.createElement("button", { onClick: test, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.3rem 0" } }, "🔔 Tester le bip"),
+    msg ? React.createElement("div", { "data-soundmsg": "1", style: { fontSize: "0.85rem", color: C.muted, lineHeight: 1.4 } }, msg) : null);
+}
 
 function useWakeLock(on) {
   React.useEffect(function () {
@@ -2697,6 +2732,7 @@ function SessionRunner(p) {
     React.createElement("button", { onClick: function () { quit(false); }, style: { background: "none", border: "none", fontSize: "1rem", color: C.secondary, fontWeight: 600, padding: "0.4rem 0" } }, "Quitter"),
     React.createElement("div", { style: { flex: 1, height: 6, background: C.border, borderRadius: 3, overflow: "hidden" } },
       React.createElement("div", { style: { width: (idx / steps.length * 100) + "%", height: "100%", background: C.primary } })),
+    React.createElement("button", { "aria-label": "Tester le bip", onClick: function () { Sound.init(); Sound.fin(); }, style: { background: "none", border: "none", fontSize: "1.1rem", padding: "0.4rem 0.2rem" } }, "🔔"),
     React.createElement("button", { onClick: function () { setList(!list); }, style: { background: "none", border: "none", fontSize: "0.95rem", color: C.secondary, fontWeight: 600, padding: "0.4rem 0", fontVariantNumeric: "tabular-nums" } }, list ? "Fermer" : Math.min(idx + 1, steps.length) + "/" + steps.length + " ☰"));
   var body;
   if (list) {
@@ -2741,7 +2777,8 @@ function StartSession(p) {
         var on = p.rest === r;
         return React.createElement("button", { key: r, onClick: function () { p.setRest(r); }, style: { padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, r ? r + " s" : "aucun");
       })),
-    React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, p.count + " étapes · garder l'écran allumé pour entendre les bips (ils se mêlent à la musique ; bouton silencieux coupé)"));
+    React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, p.count + " étapes · pour entendre les bips (mêlés à la musique) : écran allumé et mode silencieux désactivé"),
+    React.createElement(SoundTest, { style: { marginTop: "0.4rem" } }));
 }
 
 // ─── SCHÉMAS D'EXERCICES ──────────────────────────────────────────
