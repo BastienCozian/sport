@@ -1938,7 +1938,7 @@ function ExCard({
       padding: "0.6rem 0.8rem",
       marginBottom: "0.35rem"
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, React.createElement(Schema, { id: id, h: 46, style: { float: "right", marginLeft: 8 } }), /*#__PURE__*/React.createElement("div", {
     onClick: () => setOpen(!open),
     style: {
       cursor: "pointer"
@@ -2558,7 +2558,7 @@ function buildSteps(warmup, tours, cardio, restSec) {
         var reps = String(e.sets || "").replace(/^\d+\s*[x×]\s*/, "");
         if (/^\d+([–-]\d+)?$/.test(reps)) reps += " rép.";
         var info = EX[e.ex] || {};
-        steps.push({ kind: "ex", group: t.label, pos: "Tour " + r + "/" + n, title: info.name || e.ex, muscle: info.muscle, sub: reps, rir: e.rir, note: e.note, tech: info.note, dur: parseDur(reps), color: t.color || C.primary });
+        steps.push({ kind: "ex", group: t.label, pos: "Tour " + r + "/" + n, title: info.name || e.ex, muscle: info.muscle, fig: e.ex, sub: reps, rir: e.rir, note: e.note, tech: info.note, dur: parseDur(reps), color: t.color || C.primary });
       });
       if (r < n && restSec > 0) steps.push({ kind: "rest", group: t.label, title: "Repos", sub: "avant le tour " + (r + 1) + "/" + n, dur: restSec, color: C.dim });
     }
@@ -2651,6 +2651,7 @@ function StepView(p) {
     React.createElement("div", { style: { fontSize: "1.8rem", fontWeight: 800, lineHeight: 1.2, marginTop: "0.6rem" } }, s.title),
     s.sub ? React.createElement("div", { style: { fontSize: "1.5rem", fontWeight: 700, color: s.color, marginTop: "0.3rem" } }, s.sub, s.rir ? React.createElement("span", { style: { fontSize: "0.95rem", color: C.muted, fontWeight: 500 } }, "  · RIR " + s.rir) : null) : null,
     s.muscle ? React.createElement("div", { style: { fontSize: "0.9rem", color: C.muted, marginTop: "0.2rem" } }, s.muscle) : null,
+    s.fig ? React.createElement(Schema, { id: s.fig, h: 120, style: { justifyContent: "center", marginTop: "0.9rem" } }) : null,
     s.dur > 0 ? React.createElement(StepTimer, { dur: s.dur, auto: s.kind === "rest", color: s.color }) : null,
     s.note ? React.createElement("div", { style: { fontSize: "1rem", lineHeight: 1.5, marginTop: "1.2rem", color: C.text } }, s.note) : null,
     s.tech ? React.createElement("div", { style: { marginTop: "1rem" } },
@@ -2743,6 +2744,164 @@ function StartSession(p) {
     React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, p.count + " étapes · garder l'écran allumé pour entendre les bips (ils se mêlent à la musique ; bouton silencieux coupé)"));
 }
 
+// ─── SCHÉMAS D'EXERCICES ──────────────────────────────────────────
+// Silhouettes simples, vue de profil (tournée vers la droite) sauf mention. Repère 100 × 82 (y de -6 à 76), sol y = 72.
+// Une figure = 1 ou 2 positions (départ → arrivée). Position : h tête [x,y] ; b membres (polylignes) ;
+// g matériel (polylignes grises) ; r rectangles [x,y,l,h] ; c cercles [x,y,r] ; d haltères [x,y] ; a flèches (polylignes) ; f sol.
+var STAND = { legs: ["50,42 51,57 50,72", "50,42 49,57 48,72"] };
+var FRONT = function (arms) {
+  return { h: [50, 12], b: ["43,22 57,22", "50,22 50,42", "45,42 55,42", "46,42 45,57 45,72", "54,42 55,57 55,72"].concat(arms), f: 1 };
+};
+var SEATED_LEG = { g: ["38,51 64,51", "38,52 36,24", "50,51 50,72"], h: [44, 18], torso: "46,48 44,27", arm: "44,27 47,37 54,45" };
+var FIG = {
+  latPull: [
+    { h: [55, 17], b: ["52,47 54,26", "52,47 67,47 68,66", "54,26 61,16 67,6"], g: ["38,50 62,50", "48,50 48,72", "62,43 74,43", "50,6 84,6", "67,6 67,-6"] },
+    { h: [55, 17], b: ["52,47 54,26", "52,47 67,47 68,66", "54,26 48,36 58,28"], g: ["38,50 62,50", "48,50 48,72", "62,43 74,43", "44,28 74,28", "67,28 67,-6"] }],
+  inclinePress: [
+    { h: [39, 28], b: ["60,56 44,36", "60,56 74,54 76,72", "44,36 40,46 51,38"], g: ["62,62 36,30", "54,62 54,72"], d: [[51, 37]] },
+    { h: [39, 28], b: ["60,56 44,36", "60,56 74,54 76,72", "44,36 53,29 61,22"], g: ["62,62 36,30", "54,62 54,72"], d: [[61, 21]] }],
+  rowMachine: [
+    { h: [43, 28], b: ["40,58 42,36", "40,58 56,53 70,58", "42,36 54,40 66,44"], g: ["28,62 52,62", "73,48 73,66", "66,44 86,44"], c: [[88, 44, 3]] },
+    { h: [43, 28], b: ["40,58 42,36", "40,58 56,53 70,58", "42,36 31,42 44,47"], g: ["28,62 52,62", "73,48 73,66", "44,47 86,44"], c: [[88, 44, 3]] }],
+  hollow: [
+    { h: [31, 56], b: ["56,66 38,59", "56,66 72,62 88,57", "38,59 28,52 18,47"], f: 1 }],
+  deadbug: [
+    { h: [30, 65], b: ["56,67 38,67", "38,67 39,55 40,43", "56,67 56,52 70,52"], f: 1 },
+    { h: [30, 65], b: ["56,67 38,67", "38,67 39,55 40,43", "38,67 27,65 16,63", "56,67 56,52 70,52", "56,67 71,66 86,65"], f: 1 }],
+  legRaiseHip: [
+    { h: [24, 66], b: ["50,67 32,67", "32,67 42,68 52,69", "50,67 52,52 54,37"], f: 1 },
+    { h: [24, 66], b: ["48,61 32,67", "32,67 42,68 52,69", "48,61 46,45 44,29"], f: 1 }],
+  superman: [
+    { h: [29, 66], b: ["56,68 36,68", "36,68 24,68 12,68", "56,68 71,68 86,68"], f: 1 },
+    { h: [29, 61], b: ["56,68 36,65", "36,65 25,61 14,57", "56,68 71,66 86,62"], f: 1 }],
+  legExtIso: [
+    { h: SEATED_LEG.h, b: [SEATED_LEG.torso, "46,48 62,48 72,61", SEATED_LEG.arm], g: SEATED_LEG.g, c: [[74, 63, 3]] }],
+  legCurl: [
+    { h: SEATED_LEG.h, b: [SEATED_LEG.torso, "46,48 62,48 77,49", SEATED_LEG.arm], g: SEATED_LEG.g.concat(["56,44 68,44"]), c: [[76, 53, 3]] },
+    { h: SEATED_LEG.h, b: [SEATED_LEG.torso, "46,48 62,48 58,63", SEATED_LEG.arm], g: SEATED_LEG.g.concat(["56,44 68,44"]), c: [[55, 65, 3]] }],
+  reverseLunge: [
+    { h: [50, 13], b: ["50,42 50,22", "50,22 50,33 51,43"].concat(STAND.legs), d: [[51, 44]], f: 1 },
+    { h: [47, 27], b: ["47,56 47,36", "47,36 47,47 48,57", "47,56 62,56 62,71", "47,56 38,68 24,71"], d: [[48, 58]], f: 1 }],
+  lateralBand: [
+    FRONT(["43,22 41,33 42,42", "57,22 59,33 58,42"]),
+    { h: [50, 14], b: ["43,24 57,24", "50,24 50,44", "45,44 55,44", "45,44 38,58 34,72", "55,44 62,58 66,72", "43,24 41,35 42,44", "57,24 59,35 58,44"], f: 1, g: ["39,61 61,61"] }],
+  windshieldWiper: [ // vue de dessus : allongé sur le dos, bras en croix
+    { h: [50, 10], b: ["38,20 62,20", "50,20 50,42", "38,20 24,20 10,20", "62,20 76,20 90,20", "50,42 50,47"], c: [[50, 50, 4]] },
+    { h: [50, 10], b: ["38,20 62,20", "50,20 50,42", "38,20 24,20 10,20", "62,20 76,20 90,20", "50,42 66,52 80,60"], a: ["58,40 70,46"] }],
+  russianTwist: [
+    { h: [36, 42], b: ["50,68 40,50", "50,68 64,56 76,64", "40,50 48,57 58,55"], f: 1, a: ["44,47 52,43 61,47"] }],
+  wristRopes: [
+    { h: [36, 21], b: ["52,46 40,28", "52,46 57,59 62,72", "40,28 51,30 62,30"], g: ["62,30 92,-4"], f: 1, a: ["66,36 68,30 66,24"] }],
+  plankElbow: [
+    { h: [23, 56], b: ["30,59 52,62", "30,59 30,70 41,70", "52,62 67,66 82,70"], f: 1 },
+    { h: [23, 56], b: ["30,59 52,62", "30,59 30,70 41,70", "52,62 67,66 82,70", "52,62 40,62 50,70"], f: 1 }],
+  lateralRaise: [
+    FRONT(["43,22 41,33 40,43", "57,22 59,33 60,43"]),
+    FRONT(["43,22 33,23 22,24", "57,22 67,23 78,24"])],
+  tricepsCable: [
+    { h: [46, 13], b: ["48,42 46,22", "46,22 47,33 56,27"].concat(STAND.legs), g: ["64,-2 56,27"], c: [[64, -3, 3]], f: 1 },
+    { h: [46, 13], b: ["48,42 46,22", "46,22 47,33 50,44"].concat(STAND.legs), g: ["64,-2 50,44"], c: [[64, -3, 3]], f: 1 }],
+  tricepsDip: [
+    { h: [41, 15], b: ["40,24 42,46", "40,24 38,34 36,44", "42,46 56,56 57,72"], g: ["18,44 36,44", "20,44 20,72", "34,44 34,72"], f: 1 },
+    { h: [41, 25], b: ["40,34 42,56", "40,34 29,35 36,44", "42,56 56,58 57,72"], g: ["18,44 36,44", "20,44 20,72", "34,44 34,72"], f: 1 }],
+  straightArmPD: [
+    { h: [55, 15], b: ["44,42 52,23", "52,23 62,16 72,10", "44,42 45,57 44,72", "44,42 43,57 42,72"], g: ["72,10 88,2"], c: [[90, 1, 3]], f: 1 },
+    { h: [55, 15], b: ["44,42 52,23", "52,23 51,34 50,45", "44,42 45,57 44,72", "44,42 43,57 42,72"], g: ["50,45 88,2"], c: [[90, 1, 3]], f: 1 }],
+  retractScap: [
+    { h: [52, 13], b: ["50,42 50,22", "50,22 60,30 70,37"].concat(STAND.legs), g: ["70,37 90,68"], c: [[91, 69, 3]], f: 1, a: ["46,27 39,27"] }],
+  reverseFly: [ // vue de dessus : assis face au dossier
+    { h: [50, 46], b: ["38,48 62,48", "50,48 50,68", "38,48 38,36 42,24", "62,48 62,36 58,24"], g: ["42,40 58,40"] },
+    { h: [50, 46], b: ["38,48 62,48", "50,48 50,68", "38,48 26,48 14,48", "62,48 74,48 86,48"], g: ["42,40 58,40"] }],
+  rowBag: [
+    { h: [63, 25], b: ["40,42 56,30", "40,42 46,56 42,72", "56,30 56,41 56,52"], r: [[52, 52, 9, 8]], f: 1 },
+    { h: [63, 25], b: ["40,42 56,30", "40,42 46,56 42,72", "56,30 45,32 50,41"], r: [[46, 41, 9, 8]], f: 1 }],
+  pushupIncl: [
+    { h: [74, 21], b: ["68,26 53,40", "53,40 36,56 18,72", "68,26 70,36 72,46"], r: [[70, 46, 18, 26]], f: 1 },
+    { h: [70, 33], b: ["64,38 48,50", "48,50 33,61 18,72", "64,38 60,46 72,46"], r: [[70, 46, 18, 26]], f: 1 }],
+  stepUp: [
+    { h: [51, 17], b: ["48,46 50,26", "50,26 50,37 50,47", "48,46 60,49 64,62", "48,46 47,59 46,72"], r: [[56, 62, 28, 10]], f: 1 },
+    { h: [64, 3], b: ["64,32 64,12", "64,12 64,23 64,33", "64,32 65,47 66,62", "64,32 62,47 63,62"], r: [[56, 62, 28, 10]], f: 1 }],
+  gluteBridge: [
+    { h: [20, 66], b: ["46,67 28,67", "28,67 38,69 48,69", "46,67 60,56 66,70"], f: 1 },
+    { h: [20, 66], b: ["46,54 28,66", "28,67 38,69 48,69", "46,54 60,54 66,70"], f: 1 }],
+  sidecrunch: [
+    { h: [20, 64], b: ["48,68 28,68", "48,68 66,68 86,68", "28,68 26,60 20,58"], f: 1 },
+    { h: [24, 52], b: ["48,68 31,58", "48,68 66,68 86,68", "31,58 30,50 24,48"], f: 1 }]
+};
+FIG.lateralRaiseDB = FIG.lateralRaise;
+
+function figSvg(f, k, h) {
+  var E = React.createElement, kids = [];
+  var pl = function (pts, stroke, w, key) { return E("polyline", { key: key, points: pts, fill: "none", stroke: stroke, strokeWidth: w, strokeLinecap: "round", strokeLinejoin: "round" }); };
+  if (f.f) kids.push(E("line", { key: "f", x1: 4, y1: 73.5, x2: 96, y2: 73.5, stroke: "#d1d5db", strokeWidth: 1.5 }));
+  (f.r || []).forEach(function (r, i) { kids.push(E("rect", { key: "r" + i, x: r[0], y: r[1], width: r[2], height: r[3], rx: 1.5, fill: "#e5e7eb", stroke: "#9ca3af", strokeWidth: 1.5 })); });
+  (f.g || []).forEach(function (g, i) { kids.push(pl(g, "#9ca3af", 2.5, "g" + i)); });
+  (f.c || []).forEach(function (c, i) { kids.push(E("circle", { key: "c" + i, cx: c[0], cy: c[1], r: c[2], fill: "#e5e7eb", stroke: "#9ca3af", strokeWidth: 1.5 })); });
+  (f.b || []).forEach(function (b, i) { kids.push(pl(b, C.text, 3.6, "b" + i)); });
+  if (f.h) kids.push(E("circle", { key: "h", cx: f.h[0], cy: f.h[1], r: 5.5, fill: C.text }));
+  (f.d || []).forEach(function (d, i) { kids.push(E("rect", { key: "d" + i, x: d[0] - 4, y: d[1] - 2, width: 8, height: 4, rx: 1, fill: C.secondary })); });
+  (f.a || []).forEach(function (a, i) {
+    var p = a.split(" ").map(function (q) { return q.split(",").map(Number); });
+    var B = p[p.length - 1], A = p[p.length - 2], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / L, uy = dy / L, hx = B[0] - ux * 4, hy = B[1] - uy * 4;
+    kids.push(pl(a, C.accent, 2, "a" + i));
+    kids.push(E("polygon", { key: "ah" + i, points: B[0] + "," + B[1] + " " + (hx - uy * 3) + "," + (hy + ux * 3) + " " + (hx + uy * 3) + "," + (hy - ux * 3), fill: C.accent }));
+  });
+  return E("svg", { key: k, viewBox: "0 -6 100 82", style: { height: h, width: h * 100 / 82, display: "block" } }, kids);
+}
+// Schéma d'un exercice : départ → arrivée (ou une seule position pour un maintien).
+function Schema(p) {
+  var fr = FIG[p.id];
+  if (!fr) return null;
+  var kids = [figSvg(fr[0], "a", p.h)];
+  if (fr[1]) {
+    kids.push(React.createElement("span", { key: "x", style: { color: C.dim, fontSize: p.h > 60 ? "1.3rem" : "0.8rem" } }, "→"));
+    kids.push(figSvg(fr[1], "b", p.h));
+  }
+  return React.createElement("div", { "data-schema": p.id, "aria-hidden": "true", style: Object.assign({ display: "flex", alignItems: "center", gap: p.h > 60 ? 6 : 2 }, p.style || {}) }, kids);
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────
+var TAB_TITLES = { seances: "Séance", reglages: "Réglages", progression: "Progressions", rehab: "Rééducation", volume: "Analyse", lacunes: "Analyse" };
+function AppHeader(p) {
+  var E = React.createElement, t = p.tab;
+  var seg = function (items) {
+    return E("div", { style: { display: "flex", background: "#e5e7eb", borderRadius: 10, padding: 2, marginTop: "0.7rem" } }, items.map(function (it) {
+      var on = it.on;
+      return E("button", { key: it.label, onClick: it.go, style: { flex: 1, padding: "0.5rem", borderRadius: 8, border: "none", background: on ? C.card : "transparent", boxShadow: on ? "0 1px 3px rgba(0,0,0,0.12)" : "none", color: C.text, fontSize: "0.95rem", fontWeight: on ? 700 : 500 } }, it.label);
+    }));
+  };
+  return E("div", { style: { padding: "calc(env(safe-area-inset-top) + 0.9rem) 1.1rem 0.6rem" } },
+    E("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+      E("div", { style: { fontSize: "1.9rem", fontWeight: 800, letterSpacing: "-0.02em" } }, TAB_TITLES[t] || ""),
+      t === "seances" ? E("button", { onClick: function () { p.setTab("reglages"); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 600, padding: "0.4rem 0" } }, "Réglages")
+        : t === "reglages" ? E("button", { onClick: function () { p.setTab("seances"); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 700, padding: "0.4rem 0" } }, "OK") : null),
+    t === "seances" ? seg([{ label: "Salle", on: p.mode === "salle", go: function () { p.setMode("salle"); } }, { label: "Maison", on: p.mode === "maison", go: function () { p.setMode("maison"); } }]) : null,
+    t === "volume" || t === "lacunes" ? seg([{ label: "Volume", on: t === "volume", go: function () { p.setTab("volume"); } }, { label: "Groupes lacunaires", on: t === "lacunes", go: function () { p.setTab("lacunes"); } }]) : null);
+}
+var TAB_ICONS = {
+  seances: "M3 12h18M6 8v8M18 8v8M3 10v4M21 10v4",
+  progression: "M4 19h16M5 15l4-4 4 3 6-7M15 7h4v4",
+  rehab: "M7 21v-7l-2-3V5a1.5 1.5 0 0 1 3 0v5M8 9V3.5a1.5 1.5 0 0 1 3 0V9M11 9V4.5a1.5 1.5 0 0 1 3 0V10M14 10V6.5a1.5 1.5 0 0 1 3 0V15l-2 6",
+  volume: "M5 20V11M10 20V5M15 20v-7M20 20V9"
+};
+function BottomBar(p) {
+  var E = React.createElement;
+  var items = [["seances", "Séance"], ["progression", "Progressions"], ["rehab", "Rééducation"], ["volume", "Analyse"]];
+  var cur = p.tab === "reglages" ? "seances" : p.tab === "lacunes" ? "volume" : p.tab;
+  return E("nav", { style: { position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", background: "rgba(255,255,255,0.96)", borderTop: "1px solid " + C.border, paddingBottom: "env(safe-area-inset-bottom)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)" } },
+    items.map(function (it) {
+      var on = cur === it[0];
+      return E("button", { key: it[0], "data-tab": it[0], onClick: function () { p.setTab(it[0]); window.scrollTo(0, 0); }, style: { flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "0.45rem 0 0.4rem", border: "none", background: "none", color: on ? C.primary : C.muted, fontSize: "0.72rem", fontWeight: on ? 700 : 500 } },
+        E("svg", { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" }, E("path", { d: TAB_ICONS[it[0]] })),
+        it[1]);
+    }));
+}
+function DetailToggle(p) {
+  return React.createElement("button", { onClick: function () { p.setOpen(!p.open); }, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.85rem 1rem", margin: "0 0 0.8rem", borderRadius: 14, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: "1rem", fontWeight: 600 } },
+    p.open ? "Masquer le détail de la séance" : "Voir le détail de la séance", React.createElement("span", { style: { color: C.dim } }, p.open ? "▴" : "▾"));
+}
+
 // Réglages gardés entre deux ouvertures (localStorage, clés "sport-…")
 function usePersist(key, def) {
   const [v, setV] = useState(function () {
@@ -2820,6 +2979,7 @@ function App() {
   const t4 = showT4 && seance !== "K" ? adaptTour(tourSet["T4"], seance, rp) : null;
   const [restSec, setRestSec] = usePersist("restSec", 0);
   const [running, setRunning] = useState(false);
+  const [showDetail, setShowDetail] = usePersist("detail", false);
   const runCardio = hasCardio && cardioInfo ? { label: cardioInfo.label.replace(/^\S+\s/, ""), note: (cardioAdvice && cardioAdvice.note) || cardioInfo.note } : null;
   const runSteps = seance === "K" ? [] : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec);
   const runSig = [mode, seance, rp, tendinite ? 1 : 0, runSteps.length, runSteps.map(function (x) { return x.title; }).join("|").length].join("-");
@@ -2829,61 +2989,9 @@ function App() {
       background: C.bg,
       color: C.text,
       fontFamily: "'DM Sans','Segoe UI',sans-serif",
-      paddingBottom: "2rem"
+      paddingBottom: "calc(5.5rem + env(safe-area-inset-bottom))"
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "1.1rem 1.12rem 0.4rem"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: "0.64rem",
-      letterSpacing: "0.15em",
-      color: C.primary,
-      textTransform: "uppercase",
-      marginBottom: 3
-    }
-  }, "Programme entra\xEEnement"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: "1.12rem",
-      fontWeight: 800
-    }
-  }, "Force & Calist\xE9nie \u2014 3\xD7/semaine"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: "0.68rem",
-      color: C.dim,
-      marginTop: 2
-    }
-  }, "Syst\xE8me de 3 tours rotatifs + T4 compl\xE9ments \xB7 Objectif tractions en 6 mois")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: "0.42rem",
-      padding: "0.62rem 1.12rem"
-    }
-  }, [{
-    id: "salle",
-    label: "🏋️ Salle"
-  }, {
-    id: "maison",
-    label: "🏠 Maison"
-  }].map(m => /*#__PURE__*/React.createElement("button", {
-    key: m.id,
-    onClick: () => {
-      setMode(m.id);
-      setSeance("S1");
-    },
-    style: {
-      flex: 1,
-      padding: "0.56rem",
-      borderRadius: 11,
-      border: mode === m.id ? `1.5px solid ${C.primary}` : `1px solid ${C.border}`,
-      background: mode === m.id ? "rgba(5,150,105,0.15)" : "transparent",
-      color: mode === m.id ? C.primary : C.muted,
-      fontSize: "0.8rem",
-      fontWeight: mode === m.id ? 700 : 500,
-      cursor: "pointer"
-    }
-  }, m.label))), isMaison && /*#__PURE__*/React.createElement("div", {
+  }, React.createElement(AppHeader, { tab: tab, setTab: setTab, mode: mode, setMode: function (m) { setMode(m); setSlotIdx(0); } }), null, tab === "reglages" && ( isMaison && /*#__PURE__*/React.createElement("div", {
     style: { padding: "0 1.12rem 0.5rem" }
   },
     /*#__PURE__*/React.createElement("div", {
@@ -2957,7 +3065,7 @@ function App() {
         )
       )
     )
-  ),
+  )), tab === "reglages" && isMaison && (
   /*#__PURE__*/React.createElement("div", {
     style: { padding: "0 1.12rem 0.5rem" }
   },
@@ -2982,50 +3090,12 @@ function App() {
       ),
       /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.68rem" } }, runPriority ? "ON ▼" : "OFF ▶")
     )
-  ),
-  /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: "0.28rem",
-      padding: "0 1.12rem 0.58rem",
-      overflowX: "auto",
-      scrollbarWidth: "none"
-    }
-  }, [{
-    id: "seances",
-    label: "📋 Séances"
-  }, {
-    id: "lacunes",
-    label: "⚠️ Groupes lacunaires"
-  }, {
-    id: "progression",
-    label: "📈 Progressions"
-  }, {
-    id: "volume",
-    label: "📊 Volume"
-  }, {
-    id: "rehab",
-    label: "💊 Rééducation"
-  }].map(t => /*#__PURE__*/React.createElement("button", {
-    key: t.id,
-    onClick: () => setTab(t.id),
-    style: {
-      whiteSpace: "nowrap",
-      padding: "0.34rem 0.72rem",
-      borderRadius: 999,
-      border: tab === t.id ? `1.5px solid ${C.accent}` : `1px solid ${C.border}`,
-      background: tab === t.id ? "rgba(217,119,6,0.15)" : "transparent",
-      color: tab === t.id ? C.accent : C.muted,
-      fontSize: "0.68rem",
-      fontWeight: tab === t.id ? 700 : 500,
-      cursor: "pointer"
-    }
-  }, t.label))), /*#__PURE__*/React.createElement("div", {
+  )), null, /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0 1.12rem",
       maxWidth: 720
     }
-  }, tab === "seances" && /*#__PURE__*/React.createElement(React.Fragment, null, React.createElement(ReprisePanel, { kine: kineN, setKine: function(n){ setKineN(n); setSlotIdx(0); }, reprise: reprise, setReprise: setReprise, phase: reprisePhase, setPhase: setReprisePhase }), /*#__PURE__*/React.createElement("div", {
+  }, (tab === "seances" || tab === "reglages") && /*#__PURE__*/React.createElement(React.Fragment, null, tab === "reglages" && ( React.createElement(ReprisePanel, { kine: kineN, setKine: function(n){ setKineN(n); setSlotIdx(0); }, reprise: reprise, setReprise: setReprise, phase: reprisePhase, setPhase: setReprisePhase })), tab === "reglages" && ( /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexDirection: "column",
@@ -3185,7 +3255,7 @@ function App() {
       color: cardioAdvice.warn ? (cardioAdvice.ok ? C.orange : C.red) : C.primary,
       fontWeight: 600
     }
-  }, "Pour " + seance + " : " + cardioAdvice.note)))), /*#__PURE__*/React.createElement("div", {
+  }, "Pour " + seance + " : " + cardioAdvice.note))))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: "0.35rem",
@@ -3234,9 +3304,9 @@ function App() {
     /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.55rem", opacity: 0.7 }
     }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? " 🏃" : ""));
-  })), /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); } }), warmup && /*#__PURE__*/React.createElement(WarmupSection, {
+  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); } }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
-  }), /*#__PURE__*/React.createElement("div", {
+  })), (showDetail || seance === "K") && ( /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.5rem 0.78rem",
       background: "rgba(5,150,105,0.06)",
@@ -3250,10 +3320,10 @@ function App() {
     style: {
       color: C.text
     }
-  }, "Tours :"), " encha\xEEner tous les exercices du tour sans pause entre eux \u2192 recommencer depuis le d\xE9but. Les muscles r\xE9cup\xE8rent pendant les exercices des autres groupes."), mainTours.map((tour, i) => /*#__PURE__*/React.createElement(TourBlock, {
+  }, "Tours :"), " encha\xEEner tous les exercices du tour sans pause entre eux \u2192 recommencer depuis le d\xE9but. Les muscles r\xE9cup\xE8rent pendant les exercices des autres groupes.")), (showDetail || seance === "K") && ( mainTours.map((tour, i) => /*#__PURE__*/React.createElement(TourBlock, {
     key: i,
     tour: tour
-  })), isMaison && runPriority && seance !== "K" && /*#__PURE__*/React.createElement("div", {
+  }))), (showDetail || seance === "K") && ( isMaison && runPriority && seance !== "K" && /*#__PURE__*/React.createElement("div", {
       style: { padding: "0.65rem 0.85rem", background: C.orange + "10", border: "1.5px solid " + C.orange, borderRadius: 11, marginBottom: "0.65rem" }
     },
       /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.68rem", color: C.orange, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.5rem" } }, "🏃 Exercices ajoutés — Mode course (en fin de séance)"),
@@ -3271,7 +3341,7 @@ function App() {
       /*#__PURE__*/React.createElement("div", {
         style: { marginTop: "0.5rem", padding: "0.5rem 0.65rem", background: C.primary + "10", border: "1px solid " + C.primary + "40", borderRadius: 7, fontSize: "0.7rem", color: C.primary, fontWeight: 600 }
       }, RUN_PRIORITY.courseNote)
-    ),
+    )), (showDetail || seance === "K") && (
     t4 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
       textAlign: "center",
@@ -3282,7 +3352,7 @@ function App() {
     }
   }, "\u2193 T4 \u2014 COMPL\xC9MENTS (toujours en dernier)"), /*#__PURE__*/React.createElement(TourBlock, {
     tour: t4
-  })), hasCardio && cardioInfo && /*#__PURE__*/React.createElement("div", {
+  }))), (showDetail || seance === "K") && ( hasCardio && cardioInfo && /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.75rem",
       background: "rgba(37,99,235,0.1)",
@@ -3323,7 +3393,7 @@ function App() {
   }, cardioInfo.note),
   /*#__PURE__*/React.createElement("div", {
     style: { fontSize: "0.66rem", color: C.secondary }
-  }, "RPE : 5/10 les 10 premières minutes → 6/10 les 10 dernières. Ne jamais dépasser 7/10 post-muscu.")), /*#__PURE__*/React.createElement("div", {
+  }, "RPE : 5/10 les 10 premières minutes → 6/10 les 10 dernières. Ne jamais dépasser 7/10 post-muscu."))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.55rem 0.82rem",
       background: "rgba(124,58,237,0.06)",
@@ -3343,7 +3413,7 @@ function App() {
       fontSize: "0.68rem",
       color: C.muted
     }
-  }, "4 exercices \xD7 3 s\xE9ries de r\xE9\xE9ducation poignets \u2192 onglet R\xE9\xE9ducation")))), tab === "lacunes" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, "4 exercices \xD7 3 s\xE9ries de r\xE9\xE9ducation poignets \u2192 onglet R\xE9\xE9ducation"))))), tab === "lacunes" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: "0.88rem"
     }
@@ -3837,7 +3907,7 @@ function App() {
       textAlign: "center",
       lineHeight: 1.5
     }
-  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"));
+  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
 }
 const container = document.getElementById('root');
 const root = ReactDOM.createRoot(container);
