@@ -2556,16 +2556,71 @@ function buildSteps(warmup, tours, cardio, restSec, circuit) {
 
 // Séance kiné : contenu réel communiqué par l'utilisateur (exercices épaule non détaillés).
 // Course : 5 × (1 min marche + 2 min course), minuteurs enchaînés (chain) qui démarrent seuls après le premier.
-function kineSteps() {
+// Progression de la course (validée par le kiné, approche progressive). Étape suivante après 2 séances avec douleur au genou ≤ 2/10
+// et lendemain matin comme d'habitude, la première au moins 7 jours avant ; 3–5/10 : refaire ; > 5/10 ou douleur qui dure : reculer.
+// Allure : modérée, où l'on peut parler ; cadence un peu plus élevée (pas courts et rapides) ; éviter les descentes
+// (Lenhart 2013, Hagen 2023, Doyle 2023, Van Hooren 2024).
+var COURSE = [{ n: 5, w: 1, r: 2 }, { n: 6, w: 1, r: 2 }, { n: 5, w: 1, r: 3 }, { n: 4, w: 1, r: 5 }, { n: 3, w: 1, r: 7 }, { c: 20 }, { c: 25 }, { c: 30 }];
+var COURSE_TIP = "Allure où vous pouvez encore parler, sans traîner. Pas courts et rapides, pied posé en douceur. Terrain plat, éviter les descentes.";
+function courseLabel(e) { var c = COURSE[e] || COURSE[0]; return c.c ? c.c + " min de course sans marcher" : c.n + " × (" + c.w + " min marche + " + c.r + " min course)"; }
+function daysBetween(a, b) { var p = a.split("-"), q = b.split("-"); return Math.round((new Date(+q[0], q[1] - 1, +q[2]) - new Date(+p[0], p[1] - 1, +p[2])) / 864e5); }
+function courseAdvice(hist, e) {
+  var runs = liveHist(hist).filter(function (x) { return x.ce === e && x.knee != null; }), last = runs[runs.length - 1], today = dayStr(new Date());
+  if (!last) return { act: 0, txt: "À la fin de la séance, notez la douleur au genou pendant la course." };
+  if (last.knee > 5 || last.kneeAM === 1) return { act: -1, txt: "Douleur trop forte ou qui a duré : revenir à l'étape précédente." };
+  if (last.knee >= 3) return { act: 0, txt: "Douleur de " + last.knee + "/10 : refaire cette étape." };
+  if (last.kneeAM == null) return { act: 0, txt: "Demain matin, indiquez si le genou est comme d'habitude." };
+  var two = runs.slice(-2);
+  if (two.length === 2 && two.every(function (x) { return x.knee <= 2 && x.kneeAM === 0; }) && daysBetween(two[0].d, today) >= 7) return { act: 1, txt: "Deux séances sans douleur : vous pouvez passer à l'étape suivante." };
+  return { act: 0, txt: "Séance réussie. Encore une comme celle-ci, au moins une semaine après la première, avant de progresser." };
+}
+// Séance de course de la veille (≤ 3 jours) sans réponse « genou ce matin »
+function kneePending(hist) {
+  var today = dayStr(new Date()), h = hist || [];
+  for (var i = h.length - 1; i >= 0; i--) { var x = h[i]; if (x.rep || x.off) continue; if (x.knee != null && x.kneeAM == null && x.d < today && daysBetween(x.d, today) <= 3) return i; }
+  return -1;
+}
+function CourseCard(p) {
+  var E = React.createElement, a = courseAdvice(p.hist, p.etape), max = COURSE.length - 1;
+  var sb = function (label, on, dis) { return E("button", { onClick: on, disabled: dis, style: { flex: 1, padding: "0.55rem 0.6rem", borderRadius: 10, border: "1px solid " + C.border, background: C.card, color: dis ? C.dim : C.secondary, fontSize: "0.92rem", fontWeight: 600 } }, label); };
+  return E("div", { "data-course": p.etape, style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.8rem" } },
+    E("div", { style: { fontWeight: 700, fontSize: "1.05rem" } }, "Course · étape " + (p.etape + 1) + " sur " + COURSE.length),
+    E("div", { style: { fontSize: "1rem", marginTop: 2 } }, courseLabel(p.etape)),
+    E("div", { style: { fontSize: "0.88rem", color: a.act > 0 ? C.primary : a.act < 0 ? C.red : C.muted, marginTop: "0.4rem", lineHeight: 1.4 } }, a.txt),
+    E("div", { style: { display: "flex", gap: "0.5rem", marginTop: "0.6rem" } },
+      sb("Étape précédente", function () { p.setEtape(Math.max(0, p.etape - 1)); }, p.etape === 0),
+      sb("Étape suivante", function () { p.setEtape(Math.min(max, p.etape + 1)); }, p.etape === max)));
+}
+function KneeAsk(p) {
+  var E = React.createElement;
+  return E("div", { "data-knee": "1", style: { marginTop: "2rem", textAlign: "left" } },
+    E("div", { style: { fontWeight: 700, fontSize: "1.05rem" } }, "Douleur au genou pendant la course ?"),
+    E("div", { style: { fontSize: "0.88rem", color: C.muted, margin: "0.2rem 0 0.6rem" } }, "0 = aucune, 10 = maximale"),
+    E("div", { style: { display: "flex", flexWrap: "wrap", gap: "0.4rem" } }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (v) {
+      var on = p.value === v;
+      return E("button", { key: v, onClick: function () { p.onChange(v); }, style: { width: 44, height: 44, borderRadius: 12, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "1rem", fontWeight: 600 } }, String(v));
+    })));
+}
+function KneeMorning(p) {
+  var E = React.createElement, x = p.hist[p.idx];
+  var b = function (label, v) { return E("button", { onClick: function () { p.onAnswer(v); }, style: { flex: 1, padding: "0.6rem", borderRadius: 10, border: "1px solid " + C.border, background: C.card, color: C.secondary, fontSize: "0.95rem", fontWeight: 600 } }, label); };
+  return E("div", { "data-knee-am": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.8rem" } },
+    E("div", { style: { fontWeight: 700 } }, "Genou ce matin"),
+    E("div", { style: { fontSize: "0.9rem", color: C.muted, margin: "0.2rem 0 0.6rem", lineHeight: 1.4 } }, "Après la course de " + fmtDay(x.d) + " (douleur " + x.knee + "/10), le genou est-il comme d'habitude ?"),
+    E("div", { style: { display: "flex", gap: "0.5rem" } }, b("Comme d'habitude", 0), b("Plus douloureux", 1)));
+}
+function kineSteps(etape) {
   var G = "Séance kiné", col = C.purple, st = [];
   var sets = function (title, n, reps, fig) { for (var r = 1; r <= n; r++) st.push({ kind: "ex", group: G, pos: "Série " + r + "/" + n, title: title, sub: reps, fig: fig, color: col }); };
   st.push({ kind: "warmup", group: G + " · Échauffement", title: "Vélo elliptique", sub: "5 min", dur: 300, color: C.secondary });
   st.push({ kind: "ex", group: G, title: "Déplacement latéral avec élastique", sub: "3 allers-retours", fig: "lateralBand", color: col });
   sets("Fentes, élastique fixé sur le côté", 3, "10 rép.");
   sets("Exercice épaule 1 (kiné)", 3, "10 rép.");
-  for (var i = 1; i <= 5; i++) {
-    st.push({ kind: "ex", group: G + " · Course", pos: "Bloc " + i + "/5", title: "Marche", sub: "1 min", dur: 60, chain: true, autoStart: i > 1, color: C.secondary });
-    st.push({ kind: "ex", group: G + " · Course", pos: "Bloc " + i + "/5", title: "Course", sub: "2 min", dur: 120, chain: true, autoStart: true, color: C.secondary });
+  var c = COURSE[etape || 0] || COURSE[0], G2 = G + " · Course";
+  if (c.c) st.push({ kind: "ex", group: G2, title: "Course", sub: c.c + " min", dur: c.c * 60, note: COURSE_TIP, color: C.secondary });
+  else for (var i = 1; i <= c.n; i++) {
+    st.push({ kind: "ex", group: G2, pos: "Bloc " + i + "/" + c.n, title: "Marche", sub: c.w + " min", dur: c.w * 60, chain: true, autoStart: i > 1, note: i === 1 ? COURSE_TIP : null, color: C.secondary });
+    st.push({ kind: "ex", group: G2, pos: "Bloc " + i + "/" + c.n, title: "Course", sub: c.r + " min", dur: c.r * 60, chain: true, autoStart: true, color: C.secondary });
   }
   sets("Exercice épaule 2 (kiné)", 3, "10 rép.");
   sets("Exercice épaule 3 (kiné)", 3, "10 rép.");
@@ -2710,6 +2765,7 @@ function SessionRunner(p) {
   var _b = useState(saved ? saved.status : {}), status = _b[0], setStatus = _b[1];
   var _c = useState(false), list = _c[0], setList = _c[1];
   var _v = useState(saved && saved.vals ? saved.vals : {}), vals = _v[0], setVals = _v[1];
+  var _k = useState(null), knee = _k[0], setKnee = _k[1];
   var end = idx >= steps.length;
   useWakeLock(!end);
   React.useEffect(function () {
@@ -2727,7 +2783,7 @@ function SessionRunner(p) {
     setList(false);
   };
   var quit = function (finished) {
-    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) { var log = buildLog(steps, status, vals, p.hist, p.rules, p.reprise); p.onFinish({ done: nDone, skip: nSkip, ex: summarize(log), log: log }); } }
+    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) { var log = buildLog(steps, status, vals, p.hist, p.rules, p.reprise); p.onFinish({ done: nDone, skip: nSkip, ex: summarize(log), log: log, knee: knee }); } }
     p.onClose();
   };
   // Correction manuelle depuis la liste : ○ → ✓ fait → – passé → ○
@@ -2770,7 +2826,8 @@ function SessionRunner(p) {
     body = React.createElement("div", { style: { textAlign: "center", paddingTop: "3rem" } },
       React.createElement("div", { style: { fontSize: "3rem" } }, "✓"),
       React.createElement("div", { style: { fontSize: "1.8rem", fontWeight: 800, marginTop: "0.5rem" } }, "Séance terminée"),
-      React.createElement("div", { style: { fontSize: "1.05rem", color: C.muted, marginTop: "0.6rem" } }, nDone + " étape" + (nDone > 1 ? "s" : "") + " faite" + (nDone > 1 ? "s" : "") + (nSkip ? " · " + nSkip + " passée" + (nSkip > 1 ? "s" : "") : "")));
+      React.createElement("div", { style: { fontSize: "1.05rem", color: C.muted, marginTop: "0.6rem" } }, nDone + " étape" + (nDone > 1 ? "s" : "") + " faite" + (nDone > 1 ? "s" : "") + (nSkip ? " · " + nSkip + " passée" + (nSkip > 1 ? "s" : "") : "")),
+      p.askKnee ? React.createElement(KneeAsk, { value: knee, onChange: setKnee }) : null);
   } else {
     body = React.createElement(StepView, { key: idx, step: steps[idx], onDone: function () { go(idx + 1, "fait"); },
       val: vals[idx] || defaultVals(steps, vals, idx, p.hist, p.rules, p.reprise), reprise: p.reprise,
@@ -3076,7 +3133,7 @@ function buildLog(steps, status, vals, hist, rules, reprise) {
   steps.forEach(function (s, i) {
     if (s.kind === "rest") return;
     var ok = status[i] === "fait", v = vals[i] || (ok ? defaultVals(steps, vals, i, hist, rules, reprise) : {});
-    out.push({ id: s.fig || null, n: s.kind === "warmup" ? "Échauffement" : s.title, k: s.kind, p: s.pos || "", ok: ok ? 1 : 0,
+    out.push({ id: s.fig || null, n: s.kind === "warmup" ? "Échauffement" : s.title, g: s.group || "", t: s.title, k: s.kind, p: s.pos || "", ok: ok ? 1 : 0,
       w: hasLoad(s) ? numOf(v.w) : null, r: hasReps(s) ? numOf(v.r) : null, tr: hasReps(s) ? targetReps(s.sub) : null });
   });
   return out;
@@ -3126,19 +3183,40 @@ function SessionEditor(p) {
   var upd = function (i, k, val) { setLog(function (L) { return L.map(function (l, j) { if (j !== i) return l; var n = Object.assign({}, l); n[k] = val; return n; }); }); };
   var small = { width: 58, height: 38, textAlign: "center", fontSize: "1rem", fontWeight: 600, border: "1px solid " + C.border, borderRadius: 10, background: C.card, color: C.text };
   var title = (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d);
+  var row = function (i, label) {
+    var l = log[i], kg = l.k === "ex" && l.id && LOADED[l.id] !== undefined;
+    return E("div", { key: i, "data-edit-row": i, style: { display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.3rem 0", borderTop: "1px solid " + C.border } },
+      E("button", { "data-edit-ok": i, "aria-label": l.ok ? "Fait" : "Non fait", onClick: function () { upd(i, "ok", l.ok ? 0 : 1); }, style: { width: 36, height: 36, border: "none", background: "none", fontSize: "1.15rem", fontWeight: 700, color: l.ok ? C.primary : C.dim } }, l.ok ? "✓" : "○"),
+      E("span", { "data-edit-label": i, style: { flex: 1, fontSize: "0.92rem", color: l.k === "warmup" ? C.text : C.muted, lineHeight: 1.3 } }, label),
+      kg ? E("input", { "data-edit-w": i, value: l.w === null || l.w === undefined ? "" : typeof l.w === "number" ? fmtKg(l.w) : l.w, inputMode: "decimal", placeholder: "kg", onChange: function (e) { upd(i, "w", e.target.value.replace(/[^\d.,]/g, "") || null); }, style: small }) : null,
+      kg ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "kg") : null,
+      l.tr != null ? E("input", { "data-edit-r": i, value: l.r === null || l.r === undefined ? "" : l.r, inputMode: "numeric", placeholder: String(l.tr), onChange: function (e) { upd(i, "r", e.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
+      l.tr != null ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "rép.") : null);
+  };
   var body = !log ? E("div", { style: { color: C.muted, lineHeight: 1.5, padding: "1rem 0" } }, "Cette séance a été cochée à la main. Pour en saisir le détail, choisissez d'abord " + (x.s === "K" ? "la séance kiné" : "la séance " + (x.slot + 1)) + (x.m === "maison" ? " (Maison)" : " (Salle)") + " dans l'onglet Séance, puis revenez ici.")
-    : E("div", null, log.map(function (l, i) {
-      var first = i === 0 || log[i - 1].n !== l.n;
-      return E("div", { key: i },
-        first ? E("div", { style: { fontWeight: 700, fontSize: "1rem", margin: i ? "1rem 0 0.3rem" : "0 0 0.3rem" } }, l.n) : null,
-        E("div", { "data-edit-row": i, style: { display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0", borderTop: "1px solid " + C.border } },
-          E("button", { "data-edit-ok": i, onClick: function () { upd(i, "ok", l.ok ? 0 : 1); }, style: { width: 40, height: 38, border: "none", background: "none", fontSize: "1.15rem", fontWeight: 700, color: l.ok ? C.primary : C.dim } }, l.ok ? "✓" : "○"),
-          E("span", { style: { flex: 1, fontSize: "0.92rem", color: C.muted } }, l.k === "warmup" ? "" : (l.p || "Série")),
-          l.k === "ex" && l.id && LOADED[l.id] !== undefined ? E("input", { "data-edit-w": i, value: l.w === null || l.w === undefined ? "" : typeof l.w === "number" ? fmtKg(l.w) : l.w, inputMode: "decimal", placeholder: "kg", onChange: function (e) { upd(i, "w", e.target.value.replace(/[^\d.,]/g, "") || null); }, style: small }) : null,
-          l.k === "ex" && l.id && LOADED[l.id] !== undefined ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "kg") : null,
-          l.tr != null ? E("input", { "data-edit-r": i, value: l.r === null || l.r === undefined ? "" : l.r, inputMode: "numeric", placeholder: String(l.tr), onChange: function (e) { upd(i, "r", e.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
-          l.tr != null ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "rép.") : null));
-    }));
+    : E("div", null, (function () {
+      var blocks = [], bi = {};
+      log.forEach(function (l, i) {
+        var g = l.k === "warmup" ? "Échauffement" : (l.g || "Exercices").replace(/^Séance kiné( · )?/, "") || "Exercices";
+        if (!(g in bi)) { bi[g] = blocks.length; blocks.push({ g: g, ex: [], exi: {} }); }
+        var bl = blocks[bi[g]], key = l.k === "warmup" ? "_w" : l.n;
+        if (!(key in bl.exi)) { bl.exi[key] = bl.ex.length; bl.ex.push({ n: l.k === "warmup" ? null : l.n, rows: [] }); }
+        bl.ex[bl.exi[key]].rows.push(i);
+      });
+      return blocks.map(function (bl, bk) {
+        var done = 0, tot = 0; bl.ex.forEach(function (e) { e.rows.forEach(function (i) { tot++; if (log[i].ok) done++; }); });
+        return E("div", { key: bk, "data-edit-block": bl.g, style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.6rem 0.9rem", marginBottom: "0.9rem" } },
+          E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "0.2rem" } },
+            E("span", { style: { fontWeight: 700, fontSize: "1.05rem" } }, bl.g),
+            E("span", { style: { fontSize: "0.85rem", color: C.muted } }, done + "/" + tot)),
+          bl.ex.map(function (e, ek) {
+            var word = e.n && /^(Marche|Course)/.test(e.n) ? "Bloc " : "Série ";
+            return E("div", { key: ek, style: { marginTop: ek ? "0.4rem" : 0 } },
+              e.n ? E("div", { style: { fontWeight: 600, fontSize: "0.95rem", margin: "0.35rem 0 0.1rem" } }, e.n) : null,
+              e.rows.map(function (i, k) { return row(i, e.n ? word + (k + 1) : (log[i].t && log[i].t !== "Échauffement" ? log[i].t : "Étape " + (k + 1))); }));
+          }));
+      });
+    })());
   var save = function () {
     var clean = log.map(function (l) { var n = Object.assign({}, l); n.w = numOf(l.w); n.r = numOf(l.r); return n; });
     p.onSave(clean);
@@ -3334,13 +3412,14 @@ function App() {
   const [restSec, setRestSec] = usePersist("restSec", 0);
   const [circuit, setCircuit] = usePersist("circuit", true);
   const [rules, setRules] = usePersist("prog", {});
+  const [courseEtape, setCourseEtape] = usePersist("course", 0);
   const [backupAt, setBackupAt] = usePersist("backupAt", null);
   const [editIdx, setEditIdx] = useState(null);
   const [running, setRunning] = useState(false);
   const [hist, setHist] = usePersist("hist", []);
   const markDone = function (st) {
     var d = dayStr(new Date()), w = weekStartStr();
-    setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { rep: 1 }) : x; }).concat([{ d: d, t: Date.now(), slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null, log: st && st.log ? st.log : null }]); });
+    setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { rep: 1 }) : x; }).concat([{ d: d, t: Date.now(), slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0, ex: st && st.ex ? st.ex : null, log: st && st.log ? st.log : null, knee: st && st.knee != null ? st.knee : null, ce: seance === "K" ? courseEtape : null }]); });
   };
   const unmarkDone = function () { var w = weekStartStr(); setHist(function (h) { return (h || []).map(function (x) { return x.slot === slotIdx && x.d >= w && !x.rep && !x.off ? Object.assign({}, x, { off: 1 }) : x; }); }); };
   const saveEdit = function (log) {
@@ -3350,7 +3429,9 @@ function App() {
   };
   const [showDetail, setShowDetail] = usePersist("detail", false);
   const runCardio = hasCardio && cardioInfo ? { label: cardioInfo.label.replace(/^\S+\s/, ""), note: (cardioAdvice && cardioAdvice.note) || cardioInfo.note } : null;
-  const runSteps = seance === "K" ? kineSteps() : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec, circuit);
+  const kneeIdx = kneePending(hist);
+  const answerKnee = function (v) { var i = kneeIdx; setHist(function (h) { return (h || []).map(function (x, j) { return j === i ? Object.assign({}, x, { kneeAM: v }) : x; }); }); };
+  const runSteps = seance === "K" ? kineSteps(courseEtape) : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec, circuit);
   const runSig = [mode, seance, rp, tendinite ? 1 : 0, circuit ? "c" : "s", runSteps.length, runSteps.map(function (x) { return x.title; }).join("|").length].join("-");
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3672,7 +3753,7 @@ function App() {
     /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", opacity: 0.7 }
     }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? "🏃" : ""));
-  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), runSteps.length > 0 && React.createElement(StartSession, { kine: seance === "K", sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone, onEdit: function () { setEditIdx(hist.indexOf(doneThisWeek(hist, slotIdx))); } }), React.createElement(BackupReminder, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
+  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, kneeIdx >= 0 && React.createElement(KneeMorning, { hist: hist, idx: kneeIdx, onAnswer: answerKnee }), seance === "K" && React.createElement(KineCard), seance === "K" && React.createElement(CourseCard, { etape: courseEtape, setEtape: setCourseEtape, hist: hist }), runSteps.length > 0 && React.createElement(StartSession, { kine: seance === "K", sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, circuit: circuit, setCircuit: setCircuit, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, askKnee: seance === "K", onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone, onEdit: function () { setEditIdx(hist.indexOf(doneThisWeek(hist, slotIdx))); } }), React.createElement(BackupReminder, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
   })), (showDetail || seance === "K") && ( /*#__PURE__*/React.createElement("div", {
     style: {
