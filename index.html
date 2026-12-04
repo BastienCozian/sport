@@ -2568,7 +2568,7 @@ function buildSteps(warmup, tours, cardio, restSec) {
 }
 
 // Bips : Web Audio en session « ambient » (Safari ≥ 16.4) pour se mélanger à la musique sans la couper.
-// Contrainte iOS : la session « ambient » est muette en mode silencieux (une page web ne peut pas mélanger ET ignorer le mode silencieux).
+// Vérifié sur iPhone : bips audibles par-dessus un podcast, même en mode silencieux.
 // Déverrouillage : iOS n'active le son qu'après un son joué pendant un toucher → son inaudible à chaque toucher ;
 // le contexte peut passer « interrupted » (autre app audio, verrouillage) → relance au toucher et au retour à l'écran.
 var Sound = {
@@ -2618,7 +2618,7 @@ function SoundTest(p) {
     Sound.init(); Sound.fin();
     setTimeout(function () {
       setMsg(Sound.ctx && !Sound.ok() ? "Son bloqué par l'iPhone : touchez à nouveau « Tester le bip »."
-        : "Pas de bip ? Désactivez le mode silencieux (cloche barrée) et montez le volume.");
+        : "Pas de bip ? Montez le volume, puis touchez à nouveau « Tester le bip ».");
     }, 400);
   };
   return React.createElement("div", { style: p.style },
@@ -2777,7 +2777,7 @@ function StartSession(p) {
         var on = p.rest === r;
         return React.createElement("button", { key: r, onClick: function () { p.setRest(r); }, style: { padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, r ? r + " s" : "aucun");
       })),
-    React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, p.count + " étapes · pour entendre les bips (mêlés à la musique) : écran allumé et mode silencieux désactivé"),
+    React.createElement("div", { style: { fontSize: "0.78rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, p.count + " étapes · pour entendre les bips (mêlés à la musique) : garder l'écran allumé"),
     React.createElement(SoundTest, { style: { marginTop: "0.4rem" } }));
 }
 
