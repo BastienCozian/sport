@@ -2684,7 +2684,7 @@ function SessionRunner(p) {
     setList(false);
   };
   var quit = function (finished) {
-    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} }
+    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) p.onFinish({ done: nDone, skip: nSkip }); }
     p.onClose();
   };
   var nDone = Object.keys(status).filter(function (k) { return status[k] === "fait"; }).length;
@@ -2902,6 +2902,18 @@ function DetailToggle(p) {
     p.open ? "Masquer le détail de la séance" : "Voir le détail de la séance", React.createElement("span", { style: { color: C.dim } }, p.open ? "▴" : "▾"));
 }
 
+// ─── SUIVI DES SÉANCES FAITES (sport-hist : [{ d: "AAAA-MM-JJ", slot, s, m, done, skip }]) ───
+function dayStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function weekStartStr() { var d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayStr(d); } // semaine du lundi
+function doneThisWeek(hist, slot) { var w = weekStartStr(); return (hist || []).filter(function (x) { return x.slot === slot && x.d >= w; }).pop() || null; }
+function fmtDay(ds) { var p = ds.split("-"), d = new Date(+p[0], p[1] - 1, +p[2]); return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][d.getDay()] + " " + d.getDate(); }
+function DoneMark(p) {
+  var E = React.createElement, done = doneThisWeek(p.hist, p.slot);
+  return E("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", padding: "0.7rem 1rem", margin: "0 0 0.8rem", borderRadius: 14, border: "1px solid " + C.border, background: C.card, fontSize: "0.95rem" } },
+    done ? E("span", { style: { color: C.primary, fontWeight: 700 } }, "✓ Faite " + fmtDay(done.d) + (done.done ? " · " + done.done + " étapes" + (done.skip ? ", " + done.skip + " passées" : "") : ""))
+      : E("span", { style: { color: C.muted } }, "Pas encore faite cette semaine"),
+    E("button", { onClick: done ? p.onUnmark : p.onMark, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, done ? "Annuler" : "Marquer comme faite"));
+}
 // Réglages gardés entre deux ouvertures (localStorage, clés "sport-…")
 function usePersist(key, def) {
   const [v, setV] = useState(function () {
@@ -2979,6 +2991,12 @@ function App() {
   const t4 = showT4 && seance !== "K" ? adaptTour(tourSet["T4"], seance, rp) : null;
   const [restSec, setRestSec] = usePersist("restSec", 0);
   const [running, setRunning] = useState(false);
+  const [hist, setHist] = usePersist("hist", []);
+  const markDone = function (st) {
+    var d = dayStr(new Date()), w = weekStartStr();
+    setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }).concat([{ d: d, slot: slotIdx, s: seance, m: mode, done: st ? st.done : 0, skip: st ? st.skip : 0 }]).slice(-300); });
+  };
+  const unmarkDone = function () { var w = weekStartStr(); setHist(function (h) { return (h || []).filter(function (x) { return !(x.slot === slotIdx && x.d >= w); }); }); };
   const [showDetail, setShowDetail] = usePersist("detail", false);
   const runCardio = hasCardio && cardioInfo ? { label: cardioInfo.label.replace(/^\S+\s/, ""), note: (cardioAdvice && cardioAdvice.note) || cardioInfo.note } : null;
   const runSteps = seance === "K" ? [] : buildSteps(warmup, mainTours.concat(t4 ? [t4] : []), runCardio, restSec);
@@ -3301,10 +3319,11 @@ function App() {
     isMaison && gymDone !== "none" && COMPLEMENT_MAP[gymDone] && COMPLEMENT_MAP[gymDone].rec === s && /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", color: C.primary, fontWeight: 700, marginTop: 1 }
     }, "★ à faire"),
+    doneThisWeek(hist, si) && React.createElement("div", { style: { fontSize: "0.78rem", color: C.primary, fontWeight: 700, marginTop: 1 } }, "✓ faite " + fmtDay(doneThisWeek(hist, si).d)),
     /*#__PURE__*/React.createElement("div", {
       style: { fontSize: "0.78rem", opacity: 0.7 }
     }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? " 🏃" : ""));
-  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); } }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
+  }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); }, onFinish: markDone }), React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
   })), (showDetail || seance === "K") && ( /*#__PURE__*/React.createElement("div", {
     style: {
