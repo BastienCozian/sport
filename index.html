@@ -1878,25 +1878,25 @@ function volCell(row, key, ids, showT4) {
 function KineCard() {
   return React.createElement("div", { style: { padding: "1rem", background: C.purple + "10", border: "1.5px solid " + C.purple, borderRadius: 12, marginBottom: "0.65rem" } },
     React.createElement("div", { style: { fontWeight: 800, color: C.purple, fontSize: "0.95rem", marginBottom: 4 } }, "🩺 Séance kiné"),
-    React.createElement("div", { style: { fontSize: "0.76rem", color: C.muted, lineHeight: 1.6 } }, "Exercices prescrits par ton kiné, à faire seul. Cette séance remplace un entraînement de la semaine."),
-    React.createElement("div", { style: { fontSize: "0.7rem", color: C.dim, marginTop: 6 } }, "Rééducation des poignets : toujours quotidienne (onglet Rééducation)."));
+    React.createElement("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.6 } }, "Exercices prescrits par ton kiné, à faire seul. Cette séance remplace un entraînement de la semaine."),
+    React.createElement("div", { style: { fontSize: "0.92rem", color: C.dim, marginTop: 6 } }, "Rééducation des poignets : toujours quotidienne (onglet Rééducation)."));
 }
 function ReprisePanel(p) {
-  var btn = function(active, color) { return { flex: 1, padding: "0.42rem 0.2rem", borderRadius: 8, textAlign: "center", border: active ? "1.5px solid " + color : "1px solid " + C.border, background: active ? color + "18" : "transparent", color: active ? color : C.dim, fontSize: "0.7rem", fontWeight: active ? 800 : 500, cursor: "pointer" }; };
+  var btn = function(active, color) { return { flex: 1, padding: "0.42rem 0.2rem", borderRadius: 8, textAlign: "center", border: active ? "1.5px solid " + color : "1px solid " + C.border, background: active ? color + "18" : "transparent", color: active ? color : C.dim, fontSize: "0.92rem", fontWeight: active ? 800 : 500, cursor: "pointer" }; };
   var ph = REPRISE_PHASES[p.phase];
-  return React.createElement("div", { style: { padding: "0.7rem 0.85rem", background: C.card, border: "1px solid " + C.border, borderRadius: 10, marginBottom: "0.65rem" } },
-    React.createElement("div", { style: { fontSize: "0.66rem", color: C.purple, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.4rem" } }, "🩺 Séances kiné dans la semaine"),
+  return React.createElement("div", { style: { padding: "0.7rem 0.85rem", background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: "0.65rem" } },
+    React.createElement("div", { style: { fontSize: "0.84rem", color: C.purple, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.4rem" } }, "🩺 Séances kiné dans la semaine"),
     React.createElement("div", { style: { display: "flex", gap: "0.3rem", marginBottom: "0.7rem" } },
-      [0,1,2].map(function(n){ return React.createElement("button", { key: n, onClick: function(){ p.setKine(n); }, style: btn(p.kine === n, C.purple) }, n + " kiné", React.createElement("div", { style: { fontSize: "0.55rem", fontWeight: 500 } }, (3 - n) + " entraîn.")); })),
-    React.createElement("button", { onClick: function(){ p.setReprise(!p.reprise); }, style: Object.assign(btn(p.reprise, C.orange), { width: "100%", display: "flex", justifyContent: "space-between", padding: "0.55rem 0.75rem", fontSize: "0.76rem" }) },
-      React.createElement("span", null, p.reprise ? "🔄 Mode reprise épaule — ON" : "🔄 Mode reprise épaule"),
+      [0,1,2].map(function(n){ return React.createElement("button", { key: n, onClick: function(){ p.setKine(n); }, style: btn(p.kine === n, C.purple) }, n + " kiné", React.createElement("div", { style: { fontSize: "0.78rem", fontWeight: 500 } }, (3 - n) + " entraîn.")); })),
+    React.createElement("button", { onClick: function(){ p.setReprise(!p.reprise); }, style: Object.assign(btn(p.reprise, C.orange), { width: "100%", display: "flex", justifyContent: "space-between", padding: "0.55rem 0.75rem", fontSize: "0.92rem" }) },
+      React.createElement("span", null, p.reprise ? "Mode reprise épaule — ON" : "Mode reprise épaule"),
       React.createElement("span", null, p.reprise ? "▼" : "▶")),
     p.reprise && React.createElement("div", { style: { marginTop: "0.5rem" } },
       React.createElement("div", { style: { display: "flex", gap: "0.3rem", marginBottom: "0.45rem" } },
-        REPRISE_PHASES.map(function(r, i){ return React.createElement("button", { key: i, onClick: function(){ p.setPhase(i); }, style: btn(p.phase === i, C.orange) }, r.label, React.createElement("div", { style: { fontSize: "0.55rem", fontWeight: 500 } }, r.weeks)); })),
-      React.createElement("div", { style: { fontSize: "0.72rem", color: C.muted, lineHeight: 1.55 } },
+        REPRISE_PHASES.map(function(r, i){ return React.createElement("button", { key: i, onClick: function(){ p.setPhase(i); }, style: btn(p.phase === i, C.orange) }, r.label, React.createElement("div", { style: { fontSize: "0.78rem", fontWeight: 500 } }, r.weeks)); })),
+      React.createElement("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.55 } },
         React.createElement("strong", { style: { color: C.text } }, ph.reps + " reps · RIR " + ph.rir + " · charges ≈ " + Math.round(ph.pct * 100) + " % d'avant. "), ph.desc),
-      React.createElement("div", { style: { marginTop: "0.4rem", padding: "0.45rem 0.6rem", background: C.red + "0d", border: "1px solid " + C.red + "33", borderRadius: 7, fontSize: "0.68rem", color: C.muted, lineHeight: 1.5 } },
+      React.createElement("div", { style: { marginTop: "0.4rem", padding: "0.45rem 0.6rem", background: C.red + "0d", border: "1px solid " + C.red + "33", borderRadius: 7, fontSize: "0.84rem", color: C.muted, lineHeight: 1.5 } },
         "Passer à la phase suivante seulement si toutes les séances de la phase se sont faites avec une douleur d'épaule ≤ 2/10, disparue en moins de 24 h. Sinon, rester ou reculer d'une phase.")));
 }
 
@@ -1908,7 +1908,7 @@ function Tag({
 }) {
   return /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: small ? "0.59rem" : "0.63rem",
+      fontSize: small ? "0.78rem" : "0.84rem",
       fontWeight: 700,
       color,
       background: `${color}22`,
@@ -1934,7 +1934,7 @@ function ExCard({
     style: {
       background: C.card,
       border: `1px solid ${C.border}`,
-      borderRadius: 9,
+      borderRadius: 12,
       padding: "0.6rem 0.8rem",
       marginBottom: "0.35rem"
     }
@@ -1954,12 +1954,12 @@ function ExCard({
     style: {
       color: C.text,
       fontWeight: 600,
-      fontSize: "0.83rem"
+      fontSize: "0.98rem"
     }
   }, ex.name), /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.muted,
-      fontSize: "0.58rem"
+      fontSize: "0.78rem"
     }
   }, open ? "▼" : "▶")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1971,12 +1971,12 @@ function ExCard({
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.dim,
-      fontSize: "0.68rem"
+      fontSize: "0.84rem"
     }
   }, ex.muscle), /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.primary,
-      fontSize: "0.81rem",
+      fontSize: "0.98rem",
       fontWeight: 700
     }
   }, sets), rir && /*#__PURE__*/React.createElement(Tag, {
@@ -1984,7 +1984,7 @@ function ExCard({
     small: true
   }, "RIR ", rir)), xNote && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.65rem",
+      fontSize: "0.84rem",
       color: C.secondary,
       marginTop: 2,
       fontStyle: "italic"
@@ -1996,7 +1996,7 @@ function ExCard({
       background: "rgba(5,150,105,0.07)",
       borderLeft: `2px solid ${C.primary}`,
       borderRadius: "0 6px 6px 0",
-      fontSize: "0.72rem",
+      fontSize: "0.92rem",
       color: C.muted,
       lineHeight: 1.6
     }
@@ -2037,7 +2037,7 @@ function TourBlock({
   });
 
   return /*#__PURE__*/React.createElement("div", {
-    style: { border: "1.5px solid " + tour.color + "44", borderRadius: 11, marginBottom: "0.65rem", overflow: "hidden" }
+    style: { border: "1.5px solid " + tour.color + "44", borderRadius: 12, marginBottom: "0.65rem", overflow: "hidden" }
   },
     // Header
     /*#__PURE__*/React.createElement("div", {
@@ -2046,14 +2046,14 @@ function TourBlock({
     },
       /*#__PURE__*/React.createElement("div", null,
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.45rem" } },
-          /*#__PURE__*/React.createElement("span", { style: { fontWeight: 700, color: tour.color, fontSize: "0.83rem" } }, tour.label),
+          /*#__PURE__*/React.createElement("span", { style: { fontWeight: 700, color: tour.color, fontSize: "0.98rem" } }, tour.label),
           /*#__PURE__*/React.createElement(Tag, { color: tour.color, small: true }, tour.sessions)
         ),
-        /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.63rem", color: C.muted, marginTop: 2 } }, tour.rationale)
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.muted, marginTop: 2 } }, tour.rationale)
       ),
       /*#__PURE__*/React.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 3 } },
         /*#__PURE__*/React.createElement(Tag, { color: C.dim, small: true }, tour.duration),
-        /*#__PURE__*/React.createElement("span", { style: { color: tour.color, fontSize: "0.6rem" } }, open ? "▼" : "▶")
+        /*#__PURE__*/React.createElement("span", { style: { color: tour.color, fontSize: "0.84rem" } }, open ? "▼" : "▶")
       )
     ),
     // Body
@@ -2068,12 +2068,12 @@ function TourBlock({
             key: vm,
             onClick: function(e) { e.stopPropagation(); setViewMode(vm); },
             style: {
-              flex: 1, padding: "0.3rem", borderRadius: 7, fontSize: "0.65rem", fontWeight: isActive ? 700 : 400,
+              flex: 1, padding: "0.3rem", borderRadius: 7, fontSize: "0.84rem", fontWeight: isActive ? 700 : 400,
               border: isActive ? ("1.5px solid " + tour.color) : ("1px solid " + C.border),
               background: isActive ? (tour.color + "15") : "transparent",
               color: isActive ? tour.color : C.dim, cursor: "pointer"
             }
-          }, vm === "list" ? "📋 Liste complète" : "🔄 Vue par tour");
+          }, vm === "list" ? "Liste complète" : "Vue par tour");
         })
       ),
       // List view
@@ -2084,10 +2084,10 @@ function TourBlock({
       viewMode === "pertour" && perTour.map(function(tourExercises, ti) {
         return /*#__PURE__*/React.createElement("div", {
           key: ti,
-          style: { marginBottom: "0.5rem", border: "1px solid " + C.border, borderRadius: 9, overflow: "hidden" }
+          style: { marginBottom: "0.5rem", border: "1px solid " + C.border, borderRadius: 12, overflow: "hidden" }
         },
           /*#__PURE__*/React.createElement("div", {
-            style: { padding: "0.35rem 0.65rem", background: tour.color + "0f", fontSize: "0.7rem", fontWeight: 700, color: tour.color }
+            style: { padding: "0.35rem 0.65rem", background: tour.color + "0f", fontSize: "0.92rem", fontWeight: 700, color: tour.color }
           }, "Tour " + (ti + 1) + " — " + tourExercises.length + " exercice" + (tourExercises.length > 1 ? "s" : "")),
           /*#__PURE__*/React.createElement("div", { style: { padding: "0.35rem 0.5rem" } },
             tourExercises.map(function(e, ei) {
@@ -2106,7 +2106,7 @@ function LacuneCard({
   return /*#__PURE__*/React.createElement("div", {
     style: {
       border: `1px solid ${item.priorityColor}44`,
-      borderRadius: 11,
+      borderRadius: 12,
       marginBottom: "0.75rem",
       overflow: "hidden"
     }
@@ -2131,21 +2131,21 @@ function LacuneCard({
     style: {
       fontWeight: 700,
       color: C.text,
-      fontSize: "0.85rem"
+      fontSize: "0.98rem"
     }
   }, item.group), /*#__PURE__*/React.createElement(Tag, {
     color: item.priorityColor,
     small: true
   }, item.priority)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       color: C.muted,
       lineHeight: 1.4
     }
   }, item.situation)), /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.muted,
-      fontSize: "0.6rem",
+      fontSize: "0.84rem",
       marginLeft: 8,
       flexShrink: 0
     }
@@ -2155,7 +2155,7 @@ function LacuneCard({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.73rem",
+      fontSize: "0.92rem",
       color: C.muted,
       lineHeight: 1.6,
       marginBottom: "0.65rem",
@@ -2173,7 +2173,7 @@ function LacuneCard({
       padding: "0.6rem 0.75rem",
       background: C.card,
       border: `1px solid ${C.border}`,
-      borderRadius: 9,
+      borderRadius: 12,
       marginBottom: "0.45rem"
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -2188,7 +2188,7 @@ function LacuneCard({
     style: {
       color: C.text,
       fontWeight: 600,
-      fontSize: "0.81rem"
+      fontSize: "0.98rem"
     }
   }, ex.name), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2203,19 +2203,19 @@ function LacuneCard({
     small: true
   }, ex.when))), ex.load && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.primary,
       marginBottom: 3
     }
   }, "Charge : ", ex.load), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.71rem",
+      fontSize: "0.92rem",
       color: C.muted,
       lineHeight: 1.5
     }
   }, ex.note))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.dim,
       marginTop: 4
     }
@@ -2230,7 +2230,7 @@ function ProgressionCard({
     style: {
       background: C.card,
       border: `1px solid ${C.border}`,
-      borderRadius: 11,
+      borderRadius: 12,
       padding: "0.88rem",
       marginBottom: "0.88rem"
     }
@@ -2253,12 +2253,12 @@ function ProgressionCard({
     }
   }, prog.name), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.primary
     }
   }, prog.goal))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.7rem",
+      fontSize: "0.92rem",
       color: C.muted,
       marginBottom: "0.65rem",
       lineHeight: 1.5
@@ -2281,7 +2281,7 @@ function ProgressionCard({
       border: step === i ? `1.5px solid ${C.primary}` : `1px solid ${C.border}`,
       background: step === i ? "rgba(5,150,105,0.15)" : "transparent",
       color: step === i ? C.primary : C.dim,
-      fontSize: "0.66rem",
+      fontSize: "0.84rem",
       fontWeight: step === i ? 700 : 400,
       cursor: "pointer"
     }
@@ -2296,7 +2296,7 @@ function ProgressionCard({
     style: {
       fontWeight: 700,
       color: C.text,
-      fontSize: "0.83rem",
+      fontSize: "0.98rem",
       marginBottom: 3
     }
   }, "\xC9tape ", s.num, " \u2014 ", s.label), /*#__PURE__*/React.createElement("div", {
@@ -2314,7 +2314,7 @@ function ProgressionCard({
     small: true
   }, "\u2192 ", s.crit)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.72rem",
+      fontSize: "0.92rem",
       color: C.muted,
       lineHeight: 1.6
     }
@@ -2333,7 +2333,7 @@ function ProgressionCard({
       border: `1px solid ${C.border}`,
       background: "transparent",
       color: C.dim,
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       cursor: "pointer"
     }
   }, "\u2190 Pr\xE9c."), step < prog.steps.length - 1 && /*#__PURE__*/React.createElement("button", {
@@ -2345,7 +2345,7 @@ function ProgressionCard({
       border: `1px solid ${C.primary}40`,
       background: "rgba(5,150,105,0.06)",
       color: C.primary,
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       fontWeight: 600,
       cursor: "pointer"
     }
@@ -2353,20 +2353,20 @@ function ProgressionCard({
     style: {
       flex: 1,
       textAlign: "center",
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       color: C.primary,
       fontWeight: 700,
       padding: "0.33rem"
     }
-  }, "\uD83C\uDFAF Atteint !")));
+  }, "Atteint !")));
 }
 
 // ─── APP ──────────────────────────────────────────────────────────
 const BLOCK_ICONS = {
-  cardio: "🚴",
-  mobilite: "🔄",
-  activation: "⚡",
-  suspension: "🔗"
+  cardio: "",
+  mobilite: "",
+  activation: "",
+  suspension: ""
 };
 const BLOCK_NAMES = {
   cardio: "Cardio doux",
@@ -2394,9 +2394,9 @@ function WarmupSection({
     style: {
       fontWeight: 700,
       color: C.text,
-      fontSize: "0.85rem"
+      fontSize: "0.98rem"
     }
-  }, "\uD83D\uDD25 \xC9chauffement + Activation"), /*#__PURE__*/React.createElement(Tag, {
+  }, "\xC9chauffement + Activation"), /*#__PURE__*/React.createElement(Tag, {
     color: C.orange,
     small: true
   }, warmup.total)), warmup.blocks.map((block, bi) => {
@@ -2407,7 +2407,7 @@ function WarmupSection({
       key: bi,
       style: {
         border: `1px solid ${block.color}44`,
-        borderRadius: 9,
+        borderRadius: 12,
         marginBottom: "0.38rem",
         overflow: "hidden"
       }
@@ -2435,12 +2435,12 @@ function WarmupSection({
       style: {
         fontWeight: 600,
         color: block.color,
-        fontSize: "0.78rem"
+        fontSize: "0.92rem"
       }
     }, block.label), isSuspension && /*#__PURE__*/React.createElement("span", {
       style: {
         marginLeft: 6,
-        fontSize: "0.6rem",
+        fontSize: "0.84rem",
         color: C.t4,
         background: `${C.t4}22`,
         border: `1px solid ${C.t4}`,
@@ -2459,7 +2459,7 @@ function WarmupSection({
     }, block.duration), /*#__PURE__*/React.createElement("span", {
       style: {
         color: block.color,
-        fontSize: "0.6rem"
+        fontSize: "0.84rem"
       }
     }, isOpen ? "▼" : "▶"))), isOpen && /*#__PURE__*/React.createElement("div", {
       style: {
@@ -2496,27 +2496,27 @@ function WarmupSection({
         }
       }, /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: "0.75rem",
+          fontSize: "0.92rem",
           color: C.text,
           fontWeight: 500
         }
       }, step.txt), step.time !== "—" && /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: "0.62rem",
+          fontSize: "0.84rem",
           color: block.color,
           marginTop: 2
         }
       }, step.time)), step.detail && /*#__PURE__*/React.createElement("span", {
         style: {
           color: C.dim,
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           flexShrink: 0
         }
       }, stepOpen ? "▼" : "▶")), stepOpen && step.detail && /*#__PURE__*/React.createElement("div", {
         style: {
           padding: "0.45rem 0.65rem 0.55rem",
           borderTop: `1px solid ${C.border}`,
-          fontSize: "0.7rem",
+          fontSize: "0.92rem",
           color: C.muted,
           lineHeight: 1.65,
           whiteSpace: "pre-line"
@@ -2995,11 +2995,11 @@ function App() {
     style: { padding: "0 1.12rem 0.5rem" }
   },
     /*#__PURE__*/React.createElement("div", {
-      style: { padding: "0.6rem 0.85rem", background: C.card, border: "1px solid " + C.border, borderRadius: 10 }
+      style: { padding: "0.6rem 0.85rem", background: C.card, border: "1px solid " + C.border, borderRadius: 12 }
     },
       /*#__PURE__*/React.createElement("div", {
-        style: { fontSize: "0.65rem", color: C.dim, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.45rem" }
-      }, "🔄 Remplacer une séance salle par cette séance maison"),
+        style: { fontSize: "0.84rem", color: C.dim, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.45rem" }
+      }, "Remplacer une séance salle par cette séance maison"),
       /*#__PURE__*/React.createElement("div", {
         style: { display: "flex", gap: "0.3rem" }
       },
@@ -3013,7 +3013,7 @@ function App() {
               border: active ? ("1.5px solid " + C.primary) : ("1px solid " + C.border),
               background: active ? (C.primary + "18") : "transparent",
               color: active ? C.primary : C.dim,
-              fontSize: g === "none" ? "0.62rem" : "0.75rem",
+              fontSize: g === "none" ? "0.84rem" : "0.92rem",
               fontWeight: active ? 800 : 500, cursor: "pointer"
             }
           },
@@ -3027,40 +3027,40 @@ function App() {
         /*#__PURE__*/React.createElement("div", {
           style: { display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.4rem" }
         },
-          /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.7rem", color: C.primary, fontWeight: 700 } },
-            "🏠 Séance maison équivalente : "
+          /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.92rem", color: C.primary, fontWeight: 700 } },
+            "Séance maison équivalente : "
           ),
           /*#__PURE__*/React.createElement("span", {
-            style: { fontSize: "0.8rem", fontWeight: 800, color: seance === complement.rec ? C.primary : C.muted,
+            style: { fontSize: "0.98rem", fontWeight: 800, color: seance === complement.rec ? C.primary : C.muted,
               background: seance === complement.rec ? C.primary + "20" : "transparent",
               border: seance === complement.rec ? "1.5px solid " + C.primary : "none",
               padding: "1px 8px", borderRadius: 999
             }
           }, complement.rec + " maison", seance === complement.rec ? " ← ici" : "")
         ),
-        /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.67rem", color: C.dim, marginBottom: "0.35rem" } },
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.dim, marginBottom: "0.35rem" } },
           complement.note
         ),
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } },
           /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 120 } },
-            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.6rem", color: C.red, fontWeight: 700, marginBottom: 3 } }, "✅ CE QUE LA SALLE AVAIT"),
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.red, fontWeight: 700, marginBottom: 3 } }, "✅ CE QUE LA SALLE AVAIT"),
             complement.gymHad.map(function(m, i) {
-              return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.65rem", color: C.muted } }, "• " + m);
+              return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.84rem", color: C.muted } }, "• " + m);
             })
           ),
           /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 120 } },
-            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.6rem", color: C.primary, fontWeight: 700, marginBottom: 3 } }, "🏠 ÉQUIVALENT À LA MAISON"),
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.primary, fontWeight: 700, marginBottom: 3 } }, "ÉQUIVALENT À LA MAISON"),
             complement.homeCovers.map(function(m, i) {
-              return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.65rem", color: C.muted } }, "• " + m);
+              return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.84rem", color: C.muted } }, "• " + m);
             })
           )
         ),
         complement.diff && complement.diff.length > 0 && /*#__PURE__*/React.createElement("div", {
           style: { marginTop: "0.4rem", padding: "0.45rem 0.65rem", background: C.accent + "12", border: "1px solid " + C.accent + "40", borderRadius: 7 }
         },
-          /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.6rem", color: C.accent, fontWeight: 700, marginBottom: 3 } }, "⚠️ DIFFÉRENCES À COMPENSER"),
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.accent, fontWeight: 700, marginBottom: 3 } }, "⚠️ DIFFÉRENCES À COMPENSER"),
           complement.diff.map(function(d, i) {
-            return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.64rem", color: C.dim } }, "• " + d);
+            return /*#__PURE__*/React.createElement("div", { key: i, style: { fontSize: "0.84rem", color: C.dim } }, "• " + d);
           })
         )
       )
@@ -3072,23 +3072,23 @@ function App() {
     /*#__PURE__*/React.createElement("button", {
       onClick: function() { setRunPriority(!runPriority); },
       style: {
-        width: "100%", padding: "0.65rem 0.9rem", borderRadius: 10,
+        width: "100%", padding: "0.65rem 0.9rem", borderRadius: 12,
         border: runPriority ? ("1.5px solid " + C.orange) : ("1px solid " + C.border),
         background: runPriority ? (C.orange + "15") : C.card,
         color: runPriority ? C.orange : C.muted,
-        fontSize: "0.76rem", fontWeight: 700, cursor: "pointer",
+        fontSize: "0.92rem", fontWeight: 700, cursor: "pointer",
         display: "flex", justifyContent: "space-between", alignItems: "center"
       }
     },
       /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("div", null, runPriority ? "🏃 Priorité course — séance adaptée" : "🏃 Priorité : course à pied ou renforcement ?"),
-        /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.62rem", color: runPriority ? C.orange : C.dim, marginTop: 2 } },
+        /*#__PURE__*/React.createElement("div", null, runPriority ? "Priorité course — séance adaptée" : "Priorité : course à pied ou renforcement ?"),
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: runPriority ? C.orange : C.dim, marginTop: 2 } },
           runPriority
             ? "Charge jambes réduite + exercices SFP ajoutés. Course possible après."
             : "Choisir : renforcement complet (défaut) ou séance allégée pour courir après."
         )
       ),
-      /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.68rem" } }, runPriority ? "ON ▼" : "OFF ▶")
+      /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.84rem" } }, runPriority ? "ON ▼" : "OFF ▶")
     )
   )), null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3112,59 +3112,59 @@ function App() {
     style: {
       flex: 1,
       padding: "0.58rem 0.7rem",
-      borderRadius: 10,
+      borderRadius: 12,
       border: tendinite ? `1.5px solid ${C.purple}` : `1px solid ${C.border}`,
       background: tendinite ? "rgba(124,58,237,0.12)" : C.card,
       color: tendinite ? C.purple : C.muted,
-      fontSize: "0.72rem",
+      fontSize: "0.92rem",
       fontWeight: 700,
       cursor: "pointer",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center"
     }
-  }, /*#__PURE__*/React.createElement("span", null, tendinite ? "🩹 Épaule ménagée ON" : "🩹 Épaule ménagée"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, tendinite ? "Épaule ménagée ON" : "Épaule ménagée"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: "0.6rem"
+      fontSize: "0.84rem"
     }
   }, tendinite ? "▼" : "▶")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setShowT4(!showT4),
     style: {
       flex: 1,
       padding: "0.58rem 0.7rem",
-      borderRadius: 10,
+      borderRadius: 12,
       border: showT4 ? `1.5px solid ${C.t4}` : `1px solid ${C.border}`,
       background: showT4 ? `${C.t4}18` : C.card,
       color: showT4 ? C.t4 : C.muted,
-      fontSize: "0.72rem",
+      fontSize: "0.92rem",
       fontWeight: 700,
       cursor: "pointer",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center"
     }
-  }, /*#__PURE__*/React.createElement("span", null, showT4 ? "💪 T4 ON" : "💪 T4 compléments"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, showT4 ? "T4 ON" : "T4 compléments"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: "0.6rem"
+      fontSize: "0.84rem"
     }
   }, showT4 ? "▼" : "▶"))), /*#__PURE__*/React.createElement("button", {
     onClick: function() { setShowLatS2(!showLatS2); },
     style: {
       width: "100%", marginBottom: "0.45rem",
-      padding: "0.58rem 0.9rem", borderRadius: 10,
+      padding: "0.58rem 0.9rem", borderRadius: 12,
       border: latS2Active ? ("1.5px solid " + C.t1) : ("1px solid " + C.border),
       background: latS2Active ? (C.t1 + "15") : C.card,
       color: latS2Active ? C.t1 : (isS2Salle ? C.muted : C.dim),
-      fontSize: "0.72rem", fontWeight: 700,
+      fontSize: "0.92rem", fontWeight: 700,
       cursor: isS2Salle ? "pointer" : "not-allowed",
       display: "flex", justifyContent: "space-between", alignItems: "center",
       opacity: isS2Salle ? 1 : 0.4
     }
   },
     /*#__PURE__*/React.createElement("span", null,
-      latS2Active ? "⬆️ +Lat pulldown S2 — activé" : "⬆️ +Lat pulldown en S2 (si temps)"
+      latS2Active ? "+Lat pulldown S2 — activé" : "+Lat pulldown en S2 (si temps)"
     ),
-    /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.62rem", color: isS2Salle ? (latS2Active ? C.t1 : C.dim) : C.dim } },
+    /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.84rem", color: isS2Salle ? (latS2Active ? C.t1 : C.dim) : C.dim } },
       isS2Salle ? (latS2Active ? "ON ▼" : "OFF ▶") : "S2 salle uniquement"
     )
   ),
@@ -3173,18 +3173,18 @@ function App() {
       padding: "0.65rem 0.85rem",
       background: C.card,
       border: `1px solid ${C.border}`,
-      borderRadius: 10
+      borderRadius: 12
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.secondary,
       fontWeight: 700,
       textTransform: "uppercase",
       letterSpacing: "0.07em",
       marginBottom: "0.45rem"
     }
-  }, "\uD83C\uDFC3 S\xE9ances cardio / semaine (20 min)"), /*#__PURE__*/React.createElement("div", {
+  }, "S\xE9ances cardio / semaine (20 min)"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: "0.3rem",
@@ -3200,21 +3200,21 @@ function App() {
       border: cardioN === n ? `1.5px solid ${C.secondary}` : `1px solid ${C.border}`,
       background: cardioN === n ? "rgba(37,99,235,0.15)" : "transparent",
       color: cardioN === n ? C.secondary : C.dim,
-      fontSize: "0.8rem",
+      fontSize: "0.98rem",
       fontWeight: cardioN === n ? 800 : 500,
       cursor: "pointer"
     }
   }, n, n > 0 && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.54rem",
+      fontSize: "0.78rem",
       color: cardioN === n ? C.secondary : C.dim
     }
   }, CARDIO_SESSIONS[n].join("+"))))), cardioN > 0 && /*#__PURE__*/React.createElement("div", null,
     isMaison && /*#__PURE__*/React.createElement("div", {
-      style: { fontSize: "0.64rem", color: C.orange, fontWeight: 600, padding: "0.3rem 0", marginBottom: "0.3rem" }
-    }, "🏠 À la maison : uniquement course à pied"), /*#__PURE__*/React.createElement("div", {
+      style: { fontSize: "0.84rem", color: C.orange, fontWeight: 600, padding: "0.3rem 0", marginBottom: "0.3rem" }
+    }, "À la maison : uniquement course à pied"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.64rem",
+      fontSize: "0.84rem",
       color: C.muted,
       marginBottom: "0.3rem"
     }
@@ -3233,13 +3233,13 @@ function App() {
       border: cardioType === ch.id ? `1.5px solid ${C.secondary}` : `1px solid ${C.border}`,
       background: cardioType === ch.id ? "rgba(37,99,235,0.12)" : "transparent",
       color: cardioType === ch.id ? C.secondary : C.dim,
-      fontSize: "0.66rem",
+      fontSize: "0.84rem",
       fontWeight: cardioType === ch.id ? 700 : 400,
       cursor: "pointer"
     }
   }, ch.label))), cardioInfo && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.64rem",
+      fontSize: "0.84rem",
       color: C.muted,
       marginTop: "0.3rem"
     }
@@ -3251,7 +3251,7 @@ function App() {
       background: cardioAdvice.ok ? (C.primary + "10") : (C.red + "10"),
       border: "1px solid " + (cardioAdvice.ok ? C.primary : C.red) + "40",
       borderRadius: 7,
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: cardioAdvice.warn ? (cardioAdvice.ok ? C.orange : C.red) : C.primary,
       fontWeight: 600
     }
@@ -3277,32 +3277,32 @@ function App() {
       style: {
         flex: 1,
         padding: "0.5rem 0.4rem",
-        borderRadius: 10,
+        borderRadius: 12,
         border: slotIdx === si ? `1.5px solid ${col}` : `1px solid ${C.border}`,
         background: slotIdx === si ? `${col}22` : "transparent",
         color: slotIdx === si ? col : C.muted,
-        fontSize: "0.68rem",
+        fontSize: "0.84rem",
         fontWeight: slotIdx === si ? 700 : 500,
         cursor: "pointer",
         textAlign: "center"
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: "0.76rem",
+        fontSize: "0.92rem",
         fontWeight: 800
       }
     }, "Séance " + (si + 1)), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: "0.57rem",
+        fontSize: "0.78rem",
         marginTop: 1,
         opacity: 0.8
       }
     }, SESSION_CONFIG[s].desc, showT4 && s !== "K" ? "+T4" : ""),
     isMaison && gymDone !== "none" && COMPLEMENT_MAP[gymDone] && COMPLEMENT_MAP[gymDone].rec === s && /*#__PURE__*/React.createElement("div", {
-      style: { fontSize: "0.54rem", color: C.primary, fontWeight: 700, marginTop: 1 }
+      style: { fontSize: "0.78rem", color: C.primary, fontWeight: 700, marginTop: 1 }
     }, "★ à faire"),
     /*#__PURE__*/React.createElement("div", {
-      style: { fontSize: "0.55rem", opacity: 0.7 }
+      style: { fontSize: "0.78rem", opacity: 0.7 }
     }, s === "K" ? "à faire seul" : "~" + t + " min", hasC ? " 🏃" : ""));
   }))), tab === "seances" && ( /*#__PURE__*/React.createElement("div", null, seance === "K" && React.createElement(KineCard), seance !== "K" && runSteps.length > 0 && React.createElement(StartSession, { sig: runSig, count: runSteps.length, rest: restSec, setRest: setRestSec, onStart: function () { setRunning(true); } }), running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, onClose: function () { setRunning(false); } }), seance !== "K" && React.createElement(DetailToggle, { open: showDetail, setOpen: setShowDetail }), (showDetail || seance === "K") && ( warmup && /*#__PURE__*/React.createElement(WarmupSection, {
     warmup: warmup
@@ -3313,10 +3313,10 @@ function App() {
       border: `1px solid ${C.primary}22`,
       borderRadius: 8,
       marginBottom: "0.65rem",
-      fontSize: "0.66rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
-  }, "\uD83D\uDCA1 ", /*#__PURE__*/React.createElement("strong", {
+  }, "", /*#__PURE__*/React.createElement("strong", {
     style: {
       color: C.text
     }
@@ -3324,28 +3324,28 @@ function App() {
     key: i,
     tour: tour
   }))), (showDetail || seance === "K") && ( isMaison && runPriority && seance !== "K" && /*#__PURE__*/React.createElement("div", {
-      style: { padding: "0.65rem 0.85rem", background: C.orange + "10", border: "1.5px solid " + C.orange, borderRadius: 11, marginBottom: "0.65rem" }
+      style: { padding: "0.65rem 0.85rem", background: C.orange + "10", border: "1.5px solid " + C.orange, borderRadius: 12, marginBottom: "0.65rem" }
     },
-      /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.68rem", color: C.orange, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.5rem" } }, "🏃 Exercices ajoutés — Mode course (en fin de séance)"),
+      /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.84rem", color: C.orange, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "0.5rem" } }, "Exercices ajoutés — Mode course (en fin de séance)"),
       RUN_PRIORITY.addedExercises.map(function(ex, i) {
         return /*#__PURE__*/React.createElement("div", { key: i,
           style: { padding: "0.5rem 0.65rem", background: "#ffffff", border: "1px solid " + C.border, borderRadius: 8, marginBottom: "0.35rem" }
         },
           /*#__PURE__*/React.createElement("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 3 } },
-            /*#__PURE__*/React.createElement("span", { style: { color: C.text, fontWeight: 600, fontSize: "0.8rem" } }, ex.name),
-            /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.68rem", color: C.orange, fontWeight: 700 } }, ex.sets)
+            /*#__PURE__*/React.createElement("span", { style: { color: C.text, fontWeight: 600, fontSize: "0.98rem" } }, ex.name),
+            /*#__PURE__*/React.createElement("span", { style: { fontSize: "0.84rem", color: C.orange, fontWeight: 700 } }, ex.sets)
           ),
-          /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.7rem", color: C.muted, lineHeight: 1.5 } }, ex.note)
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.5 } }, ex.note)
         );
       }),
       /*#__PURE__*/React.createElement("div", {
-        style: { marginTop: "0.5rem", padding: "0.5rem 0.65rem", background: C.primary + "10", border: "1px solid " + C.primary + "40", borderRadius: 7, fontSize: "0.7rem", color: C.primary, fontWeight: 600 }
+        style: { marginTop: "0.5rem", padding: "0.5rem 0.65rem", background: C.primary + "10", border: "1px solid " + C.primary + "40", borderRadius: 7, fontSize: "0.92rem", color: C.primary, fontWeight: 600 }
       }, RUN_PRIORITY.courseNote)
     )), (showDetail || seance === "K") && (
     t4 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
       textAlign: "center",
-      fontSize: "0.62rem",
+      fontSize: "0.84rem",
       color: C.t4,
       marginBottom: "0.35rem",
       fontWeight: 700
@@ -3357,7 +3357,7 @@ function App() {
       padding: "0.75rem",
       background: "rgba(37,99,235,0.1)",
       border: `1.5px solid ${C.secondary}`,
-      borderRadius: 11,
+      borderRadius: 12,
       marginTop: "0.4rem"
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -3368,11 +3368,11 @@ function App() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: "0.82rem",
+      fontSize: "0.98rem",
       fontWeight: 700,
       color: C.text
     }
-  }, "🏃 Cardio — ", cardioInfo.label), /*#__PURE__*/React.createElement(Tag, {
+  }, "Cardio — ", cardioInfo.label), /*#__PURE__*/React.createElement(Tag, {
     color: cardioAdvice && !cardioAdvice.ok ? C.red : cardioAdvice && cardioAdvice.warn ? C.accent : C.secondary,
     small: true
   }, "20 min")),
@@ -3382,17 +3382,17 @@ function App() {
       background: cardioAdvice.ok ? (C.primary + "10") : (C.red + "12"),
       border: "1px solid " + (cardioAdvice.ok ? (cardioAdvice.warn ? C.accent : C.primary) : C.red) + "50",
       borderRadius: 7,
-      fontSize: "0.73rem",
+      fontSize: "0.92rem",
       fontWeight: 600,
       color: cardioAdvice.ok ? (cardioAdvice.warn ? C.orange : C.primary) : C.red,
       marginBottom: "0.4rem"
     }
   }, cardioAdvice.note),
   /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: "0.7rem", color: C.muted, marginBottom: 3 }
+    style: { fontSize: "0.92rem", color: C.muted, marginBottom: 3 }
   }, cardioInfo.note),
   /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: "0.66rem", color: C.secondary }
+    style: { fontSize: "0.84rem", color: C.secondary }
   }, "RPE : 5/10 les 10 premières minutes → 6/10 les 10 dernières. Ne jamais dépasser 7/10 post-muscu."))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.55rem 0.82rem",
@@ -3403,14 +3403,14 @@ function App() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.64rem",
+      fontSize: "0.84rem",
       color: C.purple,
       fontWeight: 700,
       marginBottom: 2
     }
-  }, "\uD83D\uDC8A Ce soir + TOUS les autres jours"), /*#__PURE__*/React.createElement("div", {
+  }, "Ce soir + TOUS les autres jours"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
   }, "4 exercices \xD7 3 s\xE9ries de r\xE9\xE9ducation poignets \u2192 onglet R\xE9\xE9ducation"))))), tab === "lacunes" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
@@ -3424,7 +3424,7 @@ function App() {
     }
   }, "Groupes musculaires lacunaires"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       color: C.dim
     }
   }, "Analyse du programme par rapport aux besoins de la calist\xE9nie")), /*#__PURE__*/React.createElement("div", {
@@ -3449,7 +3449,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: "0.66rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
   }, "Prioritaire \u2014 int\xE9gr\xE9 dans T4")), /*#__PURE__*/React.createElement("div", {
@@ -3467,7 +3467,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: "0.66rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
   }, "Secondaire \u2014 \xE0 introduire mois 3\u20134")), /*#__PURE__*/React.createElement("div", {
@@ -3485,7 +3485,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: "0.66rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
   }, "Couvert / pas urgent"))), LACUNES.map((item, i) => /*#__PURE__*/React.createElement(LacuneCard, {
@@ -3502,7 +3502,7 @@ function App() {
     }
   }, "\xC9tapes de progression"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.dim
     }
   }, "Cliquer sur une \xE9tape \xB7 Crit\xE8re de passage")), /*#__PURE__*/React.createElement("div", {
@@ -3523,7 +3523,7 @@ function App() {
       border: progId === p.id ? `1.5px solid ${C.primary}` : `1px solid ${C.border}`,
       background: progId === p.id ? "rgba(5,150,105,0.15)" : "transparent",
       color: progId === p.id ? C.primary : C.muted,
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       fontWeight: progId === p.id ? 700 : 400,
       cursor: "pointer"
     }
@@ -3534,11 +3534,11 @@ function App() {
       padding: "0.82rem",
       background: "rgba(5,150,105,0.08)",
       border: `1.5px solid ${C.primary}`,
-      borderRadius: 11
+      borderRadius: 12
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.64rem",
+      fontSize: "0.84rem",
       color: C.primary,
       fontWeight: 700,
       textTransform: "uppercase",
@@ -3547,7 +3547,7 @@ function App() {
     }
   }, "R\xE8gle universelle \u2014 S\xE9ries de 6 reps (force)"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.73rem",
+      fontSize: "0.92rem",
       color: C.muted,
       lineHeight: 1.75
     }
@@ -3578,7 +3578,7 @@ function App() {
     }
   }, "Volume hebdomadaire"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.68rem",
+      fontSize: "0.84rem",
       color: C.dim
     }
   }, "Chaque tour appara\xEEt 2\xD7/semaine \xB7 T4 appara\xEEt 3\xD7/semaine")), /*#__PURE__*/React.createElement("div", {
@@ -3606,23 +3606,23 @@ function App() {
       padding: "0.55rem",
       background: `${s.col}12`,
       border: `1px solid ${s.col}44`,
-      borderRadius: 9,
+      borderRadius: 12,
       textAlign: "center"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 800,
       color: s.col,
-      fontSize: "0.85rem"
+      fontSize: "0.98rem"
     }
   }, s.s), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.6rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
   }, s.tours), showT4 && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.58rem",
+      fontSize: "0.78rem",
       color: C.t4
     }
   }, "+T4")))), /*#__PURE__*/React.createElement("div", {
@@ -3633,7 +3633,7 @@ function App() {
     style: {
       width: "100%",
       borderCollapse: "collapse",
-      fontSize: "0.7rem"
+      fontSize: "0.92rem"
     }
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, ["Groupe", ...volHeads(weekIds, showT4), "Sem.", "Idéal", "Calisténie"].filter(Boolean).map(h => /*#__PURE__*/React.createElement("th", {
     key: h,
@@ -3644,7 +3644,7 @@ function App() {
       fontWeight: 700,
       borderBottom: `1.5px solid rgba(16,185,129,0.3)`,
       whiteSpace: "nowrap",
-      fontSize: "0.62rem"
+      fontSize: "0.84rem"
     }
   }, h)))), /*#__PURE__*/React.createElement("tbody", null, [{
     g: "Lat pulldown",
@@ -3753,7 +3753,7 @@ function App() {
       }
     }, row.g, row.ind && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: "0.57rem",
+        fontSize: "0.78rem",
         color: C.secondary,
         marginLeft: 3
       }
@@ -3802,7 +3802,7 @@ function App() {
       style: {
         padding: "5px 5px",
         color: C.accent,
-        fontSize: "0.6rem"
+        fontSize: "0.84rem"
       }
     }, row.cali));
   }))))), tab === "rehab" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
@@ -3816,7 +3816,7 @@ function App() {
     }
   }, "R\xE9\xE9ducation poignets"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.dim
     }
   }, "Protocole quotidien \xB7 4 exercices \xD7 3 s\xE9ries \xB7 ~15 min/soir")), /*#__PURE__*/React.createElement("div", {
@@ -3824,12 +3824,12 @@ function App() {
       padding: "0.78rem",
       background: "rgba(124,58,237,0.1)",
       border: `1.5px solid ${C.purple}`,
-      borderRadius: 11,
+      borderRadius: 12,
       marginBottom: "0.88rem"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.64rem",
+      fontSize: "0.84rem",
       color: C.purple,
       fontWeight: 700,
       textTransform: "uppercase",
@@ -3838,13 +3838,13 @@ function App() {
     }
   }, "TOUS LES JOURS \u2014 pas seulement les jours de sport"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.73rem",
+      fontSize: "0.92rem",
       color: C.text,
       marginBottom: 3
     }
   }, "R\xE9gularit\xE9 quotidienne \xE0 faible charge > volume \xE9lev\xE9 3\xD7/semaine pour la synth\xE8se de collag\xE8ne (Malliaras et al., BJSM)."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.67rem",
+      fontSize: "0.84rem",
       color: C.muted
     }
   }, "R\xE8gle d'or : douleur \u2264 3/10 ET dispara\xEEt en <24h apr\xE8s.")), REHAB.map((r, i) => /*#__PURE__*/React.createElement("div", {
@@ -3853,7 +3853,7 @@ function App() {
       padding: "0.65rem",
       background: C.card,
       border: `1px solid ${C.border}`,
-      borderRadius: 9,
+      borderRadius: 12,
       marginBottom: "0.48rem"
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -3868,14 +3868,14 @@ function App() {
     style: {
       color: C.text,
       fontWeight: 600,
-      fontSize: "0.79rem"
+      fontSize: "0.92rem"
     }
   }, r.name), /*#__PURE__*/React.createElement(Tag, {
     color: C.accent,
     small: true
   }, r.sets)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.7rem",
+      fontSize: "0.92rem",
       color: C.muted,
       lineHeight: 1.5
     }
@@ -3884,25 +3884,25 @@ function App() {
       padding: "0.68rem",
       background: "rgba(5,150,105,0.07)",
       border: `1px solid ${C.primary}22`,
-      borderRadius: 9
+      borderRadius: 12
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.65rem",
+      fontSize: "0.84rem",
       color: C.primary,
       fontWeight: 700,
       marginBottom: 3
     }
   }, "Pourquoi pas 48h de repos ?"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "0.69rem",
+      fontSize: "0.84rem",
       color: C.muted,
       lineHeight: 1.55
     }
   }, "\xC0 1,5\u20132 kg, vous \xEAtes loin du seuil (>70% charge max) o\xF9 les 48h s'appliquent. Protocole Alfredson : stimulation quotidienne = synth\xE8se de collag\xE8ne optimale.")))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.82rem 1.12rem 0",
-      fontSize: "0.58rem",
+      fontSize: "0.78rem",
       color: C.dim,
       textAlign: "center",
       lineHeight: 1.5
