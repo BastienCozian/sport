@@ -3246,9 +3246,33 @@ function actualSeries(hist, id, unit) {
   });
   return out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
 }
+// Séances par semaine où l'exercice est prévu dans la semaine normale S1–S3 (sans kiné) :
+// la règle « + pas toutes les sem semaines » a été pensée pour ce rythme.
+function normalFreq(id) {
+  var best = 0;
+  ["salle", "maison"].forEach(function (m) {
+    var T = TOURS[m].normal, n = 0;
+    ["S1", "S2", "S3"].forEach(function (sid) {
+      var ks = SESSION_CONFIG[sid].tours.concat(["T4"]);
+      if (ks.some(function (k) { var t = T[k]; var ex = sid === "S2" && t.s2variant ? t.s2exercises : t.exercises; return ex.some(function (e) { return e.ex === id; }); })) n++;
+    });
+    best = Math.max(best, n);
+  });
+  return best || 2;
+}
+// Rythme réel : séances de l'exercice par semaine sur les 4 dernières semaines (au moins 1).
+function exRate(dates, today) {
+  if (!dates.length) return 1;
+  var from = addDays(today, -28), first = dates[0] > from ? dates[0] : from;
+  var weeks = Math.max(1, (dayMs(today) - dayMs(first)) / 6048e5);
+  var n = dates.filter(function (d) { return d > from && d <= today; }).length;
+  return Math.max(1, n / weeks);
+}
 // Programme prévu : points d'une courbe en escalier [{ d, v }], jusqu'à « until »
+// Charges : phases de reprise (dates réelles ou 2 semaines), puis + pas toutes les « sem × séances prévues par semaine »
+// séances de l'exercice : les séances faites comptent, les suivantes sont projetées au rythme réel.
 function planSeries(hist, id, unit, ctx) {
-  var start = ctx.start, until = ctx.until, out = [];
+  var start = ctx.start, until = ctx.until, today = ctx.today || dayStr(new Date()), out = [];
   if (unit === "kg") {
     var ph = phaseStarts(start, ctx.phaseAt), w, act = loadHistory(hist, id);
     var r = (ctx.rules || {})[id] || {}, pas = r.pas || LOADED[id] || 2.5, sem = r.sem || PROG_SEM[id] || 2;
@@ -3257,7 +3281,12 @@ function planSeries(hist, id, unit, ctx) {
       for (var k = 0; k < 4; k++) { w = phaseLoad(id, k, ctx.rules); if (w !== null) out.push({ d: ph.s[k], v: w }); }
     } else if (act.length) { w = act[0].w; out.push({ d: start, v: w }); }
     if (!out.length) return [];
-    for (var d = addDays(ph.end, 0); d <= until; d = addDays(d, sem * 7)) { if (d > ph.end) w = Math.round((w + pas) * 100) / 100; out.push({ d: d, v: w }); }
+    var per = sem * normalFreq(id), dates = act.map(function (x) { return x.d; });
+    var done = dates.filter(function (d) { return d > ph.end && d <= today; });
+    var gap = Math.max(1, Math.round(7 / exRate(dates, today))), d = [ph.end, today].concat(done).sort().pop();
+    for (var g = 0; g < 400 && (d = addDays(d, gap)) <= until; g++) done.push(d);
+    out.push({ d: ph.end, v: w });
+    done.forEach(function (x, i) { if ((i + 1) % per === 0) { w = Math.round((w + pas) * 100) / 100; out.push({ d: x, v: w }); } });
     return out.filter(function (p) { return p.d <= until; });
   }
   if (unit === "min") {
@@ -3376,7 +3405,7 @@ function Curves(p) {
   var card = function (x) { return E(CurveCard, { key: x[0], id: x[0], unit: x[1], hist: p.hist, rules: p.rules, phaseAt: p.phaseAt }); };
   return E("div", { "data-curves": "1" },
     E("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.45, margin: "0.2rem 0.2rem 0.8rem" } },
-      "Trait plein : ce que vous avez fait, une valeur par séance (meilleure série). Pointillé : le programme prévu. Début : " + fmtDate(curveStart(p.hist)) + " (première séance enregistrée)."),
+      "Trait plein : ce que vous avez fait, une valeur par séance (meilleure série). Pointillé : le programme prévu ; après la reprise, ses hausses avancent au nombre de séances faites. Début : " + fmtDate(curveStart(p.hist)) + " (première séance enregistrée)."),
     CURVE_MAIN.map(card),
     others.length ? E("button", { onClick: function () { setMore(!more); }, style: { width: "100%", minHeight: 44, borderRadius: 14, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: "1rem", fontWeight: 600, marginBottom: "0.8rem" } },
       (more ? "Masquer" : "Voir") + " les autres exercices (" + others.length + ")") : null,
