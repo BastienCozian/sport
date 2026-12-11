@@ -510,9 +510,9 @@ const TOURS = {
         duration: "~15 min · 4 tours",
         exercises: [{
           ex: "latPull",
-          sets: "4 × 6",
+          sets: "4 × 6–8",
           rir: "1–2",
-          note: "Force. +2,5 kg toutes les 2–3 sem."
+          note: "Force. Double progression : palier suivant quand toutes les séries sont à 8 reps (au plus tôt toutes les 2–3 sem.), puis repartir vers 4–6 reps."
         }, {
           ex: "hollow",
           sets: "4 × 35s",
@@ -585,7 +585,7 @@ const TOURS = {
         }],
         s2exercises: [{
           ex: "latPull",
-          sets: "3 × 6",
+          sets: "3 × 6–8",
           rir: "1–2",
           note: "Lat pulldown en S2, placé avant le tirage horizontal. Les jambes ci-dessous servent de repos actif entre les deux tirages (~3 min de récupération biceps)."
         }, {
@@ -1531,10 +1531,10 @@ const PROGRESSIONS = [{
   goal: "Revenir progressivement aux séries lourdes après une pause de l'épaule",
   context: "Plus de répétitions et des charges basses d'abord, puis on remonte. Une phase dure ~2 semaines minimum. Règle : douleur d'épaule ≤ 2/10 pendant l'effort et disparue en moins de 24 h, sinon on reste sur la phase.",
   steps: [
-    { num: 1, label: "15 reps · ≈ 50 % des charges d'avant", format: "3–4 × 15 · 4 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Exemple : lat pulldown ≈ 22,5 kg (avant 45 kg).\nEn pause : élévation latérale, dips sur chaise, suspensions, tractions négatives." },
-    { num: 2, label: "12 reps · ≈ 60–65 %", format: "3–4 × 12 · 3 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 27,5 kg.\nRetour : élévation latérale 1 kg, suspensions passives 10–15 s." },
-    { num: 3, label: "10 reps · ≈ 75 %", format: "3–4 × 10 · 2 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 32,5 kg.\nRetour : dips sur chaise (amplitude réduite), suspensions actives." },
-    { num: 4, label: "8 reps · ≈ 85–90 %", format: "3–4 × 8 · 2 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 40 kg.\nRetour : tractions négatives (3 × 3, descente 5 s)." },
+    { num: 1, label: "15 reps · ≈ 50 % des charges d'avant", format: "3–4 × 15 · 4 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Exemple : lat pulldown ≈ 23 kg (avant 45 kg).\nEn pause : élévation latérale, dips sur chaise, suspensions, tractions négatives." },
+    { num: 2, label: "12 reps · ≈ 60–65 %", format: "3–4 × 12 · 3 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 27 kg.\nRetour : élévation latérale 1 kg, suspensions passives 10–15 s." },
+    { num: 3, label: "10 reps · ≈ 75 %", format: "3–4 × 10 · 2 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 32 kg.\nRetour : dips sur chaise (amplitude réduite), suspensions actives." },
+    { num: 4, label: "8 reps · ≈ 85–90 %", format: "3–4 × 8 · 2 en réserve", crit: "2 semaines sans douleur > 2/10", detail: "Lat pulldown ≈ 41 kg.\nRetour : tractions négatives (3 × 3, descente 5 s)." },
     { num: 5, label: "Retour aux séries de 6", format: "Programme normal", crit: "Désactiver le mode reprise", detail: "Reprendre la progression « Lat pulldown → Tractions » à 45 kg × 6.\nGarder la règle de douleur pendant encore quelques semaines." }
   ]
 }, {
@@ -1690,30 +1690,30 @@ const PROGRESSIONS = [{
   name: "Lat pulldown → Tractions",
   icon: "⬆️",
   goal: "Traction complète · objectif calisténie 6 mois",
-  context: "Actuellement 45 kg × 6 reps. Objectif : 70 kg (poids de corps). +2,5 kg toutes les 2–3 semaines.",
+  context: "Actuellement 45 kg × 6 reps. Objectif : 68 kg (palier juste sous le poids de corps). Séries de 6 à 8 reps : palier suivant (4–5 kg) quand toutes les séries sont à 8 reps, au plus tôt toutes les 2–3 semaines.",
   steps: [{
     num: 1,
-    label: "45–52 kg × 6 reps (après la reprise)",
-    format: "4 × 6 · 1–2 en réserve",
-    crit: "+2,5 kg / 2–3 sem.",
-    detail: "Double progression : 6 reps propres × 4 séries → +2,5 kg → reprendre à 5 reps."
+    label: "45–54 kg × 6–8 reps (après la reprise)",
+    format: "4 × 6–8 · 1–2 en réserve",
+    crit: "+1 palier / 2–3 sem.",
+    detail: "Double progression : 4 séries à 8 reps propres → palier suivant → reprendre vers 4–6 reps et remonter à 8. Un palier (+7 à 11 %) coûte environ 2 à 4 reps."
   }, {
     num: 2,
-    label: "52–60 kg × 6 reps",
-    format: "4 × 6",
-    crit: "60 kg × 6 × 4 séries",
+    label: "54–59 kg × 6–8 reps",
+    format: "4 × 6–8",
+    crit: "59 kg × 6 × 4 séries",
     detail: "Mois 2–3. Introduire tractions négatives (descente 5s) en début de S1 ou S3."
   }, {
     num: 3,
-    label: "60–65 kg + négatives",
+    label: "59–63 kg + négatives",
     format: "Poulie 4×6 + négs 3×5",
-    crit: "65 kg × 6 propres",
+    crit: "63 kg × 6 propres",
     detail: "Mois 3–4. 1–2 tractions complètes possibles."
   }, {
     num: 4,
-    label: "65–70 kg + vraies tractions",
+    label: "63–68 kg + vraies tractions",
     format: "Poulie 3×6 + tract. 3×3–5",
-    crit: "70 kg × 6",
+    crit: "68 kg × 6",
     detail: "Mois 4–5. Viser 3–5 tractions consécutives propres."
   }, {
     num: 5,
@@ -1791,10 +1791,41 @@ function startLoad(id, rules) { var r = (rules || {})[id] || {}; return r.w0 != 
 // Charge d'une phase de reprise : phase 1 = charge de départ réelle ; ensuite % de la charge d'avant, jamais sous la charge de départ.
 function phaseLoad(id, rp, rules) {
   var w0 = startLoad(id, rules), old = OLD_LOADS[id], ph = REPRISE_PHASES[rp];
-  if (w0 === null) return old ? Math.round(old * ph.pct / 2.5) * 2.5 : null;
-  if (rp === 0 || !old) return rp === 0 ? w0 : Math.round(w0 * ph.pct / REPRISE_PHASES[0].pct / 2.5) * 2.5;
-  return Math.max(w0, Math.round(old * ph.pct / 2.5) * 2.5);
+  if (w0 === null) return old ? roundLoad(id, old * ph.pct, rules) : null;
+  if (rp === 0 || !old) return rp === 0 ? w0 : roundLoad(id, w0 * ph.pct / REPRISE_PHASES[0].pct, rules);
+  return Math.max(w0, roundLoad(id, old * ph.pct, rules));
 }
+// Machines à paliers fixes (salle de l'utilisateur, déc. 2026) : tirage vertical, tirage horizontal, développé incliné.
+// Paliers réglables par exercice dans Réglages › Charges et paliers : sport-prog[id].stack = liste, ou false = pas fixe.
+const STACK = [9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59, 63, 68, 72];
+const STACK_EX = { latPull: 1, rowMachine: 1, inclinePress: 1 };
+function stackFor(id, rules) {
+  var r = (rules || {})[id] || {};
+  if (r.stack === false) return null;
+  if (Array.isArray(r.stack) && r.stack.length >= 2) return r.stack;
+  return STACK_EX[id] ? STACK : null;
+}
+// Liste saisie : valeurs séparées par des espaces ou « ; » ; « 22,5 » = décimale ; « 9,14,18 » (plusieurs virgules) = liste.
+function parseStack(txt) {
+  var out = [];
+  String(txt || "").split(/[\s;]+/).forEach(function (t) {
+    (/,.*,/.test(t) ? t.split(",") : [t]).forEach(function (u) { var n = numOf(u.replace(/,$/, "")); if (n !== null && n > 0 && out.indexOf(n) < 0) out.push(n); });
+  });
+  return out.sort(function (a, b) { return a - b; });
+}
+// Palier suivant (dir > 0) ou précédent (dir < 0) ; reste au dernier palier aux extrémités.
+function stepStack(w, dir, list) {
+  var L = list || STACK, x = numOf(w);
+  if (x === null) return L[0];
+  if (dir > 0) { for (var i = 0; i < L.length; i++) if (L[i] > x + 0.01) return L[i]; return L[L.length - 1]; }
+  for (var j = L.length - 1; j >= 0; j--) if (L[j] < x - 0.01) return L[j];
+  return L[0];
+}
+// Palier le plus proche (à égalité : le plus bas)
+function nearStack(x, list) { var L = list || STACK; return L.reduce(function (b, s) { return Math.abs(s - x) < Math.abs(b - x) - 0.001 ? s : b; }, L[0]); }
+function roundLoad(id, x, rules) { var L = stackFor(id, rules); return L ? nearStack(x, L) : Math.round(x / 2.5) * 2.5; }
+// Charge après une hausse : palier suivant sur les machines à paliers, sinon + pas
+function upLoad(id, w, pas, rules) { var L = stackFor(id, rules); return L ? stepStack(w, 1, L) : Math.round((w + pas) * 100) / 100; }
 // phase à partir de laquelle l'exercice revient (index de REPRISE_PHASES)
 const REINTRO = { lateralRaise: 1, lateralRaiseDB: 1, tricepsDip: 2, pullupNeg: 3 };
 const REPRISE_PHASES = [
@@ -2646,13 +2677,19 @@ function kineSteps(etape) {
 // Bips : Web Audio en session « ambient » (Safari ≥ 16.4) pour se mélanger à la musique sans la couper.
 // Vérifié sur iPhone : bips audibles par-dessus un podcast, même en mode silencieux.
 // Déverrouillage : iOS n'active le son qu'après un son joué pendant un toucher → son inaudible à chaque toucher ;
-// le contexte peut passer « interrupted » (autre app audio, verrouillage) → relance au toucher et au retour à l'écran.
+// le contexte peut passer « interrupted » (autre app audio, verrouillage) → relance au toucher.
+// Podcast coupé au retour dans l'appli (déc. 2026) : relancer l'ancien contexte au retour à l'écran coupait l'autre app.
+// Désormais : contexte fermé quand l'appli passe en arrière-plan, rien au retour, nouveau contexte « ambient »
+// au premier toucher pendant une séance (want), comme au premier lancement, cas vérifié avec un podcast.
 var Sound = {
   ctx: null,
   hooked: false,
-  wake: function (c) { try { var pr = c.resume(); if (pr && pr.catch) pr.catch(function () {}); return pr; } catch (e) { return null; } },
+  want: false,
+  ambient: function () { try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {} },
+  wake: function (c) { this.ambient(); try { var pr = c.resume(); if (pr && pr.catch) pr.catch(function () {}); return pr; } catch (e) { return null; } },
+  release: function () { var c = this.ctx; this.ctx = null; if (!c) return; try { var pr = c.close(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} },
   init: function () {
-    try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {}
+    this.ambient();
     try {
       var A = window.AudioContext || window.webkitAudioContext;
       if (this.ctx && this.ctx.state === "closed") this.ctx = null;
@@ -2663,9 +2700,9 @@ var Sound = {
     } catch (e) {}
     if (!this.hooked) {
       this.hooked = true;
-      var self = this, again = function () { if (self.ctx && self.ctx.state !== "running") self.init(); };
+      var self = this, again = function () { if (self.want && (!self.ctx || self.ctx.state !== "running")) self.init(); };
       document.addEventListener("touchend", again, true); document.addEventListener("click", again, true);
-      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && self.ctx && self.ctx.state !== "running") self.wake(self.ctx); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") self.release(); });
     }
   },
   ok: function () { return !!(this.ctx && this.ctx.state === "running"); },
@@ -2684,6 +2721,7 @@ var Sound = {
     else { var pr = this.wake(c); if (pr && pr.then) pr.then(play, function () {}); else play(); }
   },
   tick: function () { this.bip(660, 0.12); },
+  go: function () { this.bip(1320, 0.35); },
   fin: function () { this.bip(990, 0.25, 0); this.bip(990, 0.25, 0.35); this.bip(1320, 0.5, 0.7); }
 };
 
@@ -2714,43 +2752,62 @@ function useWakeLock(on) {
 }
 
 // Minuteur d'une étape : fondé sur l'heure de fin, donc juste même après un verrouillage d'écran.
+// p.prep : décompte (s) avant le départ quand on touche Démarrer / Reprendre / Relancer (pas au départ automatique).
+// Une seule ligne de temps : prepAt = fin du décompte, endAt = fin de l'exercice (décompte compris).
+// Bips : 3, 2, 1 avant le départ, bip de départ, puis 3, 2, 1 avant la fin et bip de fin.
 function StepTimer(p) {
   var total = p.dur;
   var _a = useState(p.auto ? Date.now() + total * 1000 : null), endAt = _a[0], setEndAt = _a[1];
   var _b = useState(total), left = _b[0], setLeft = _b[1];   // restant quand en pause
   var _c = useState(0), setTick = _c[1];
-  var last = React.useRef(null);
-  var remaining = endAt ? Math.max(0, (endAt - Date.now()) / 1000) : left;
+  var _d = useState(null), prepAt = _d[0], setPrepAt = _d[1];
+  var last = React.useRef(null), lastP = React.useRef(null);
+  var now = Date.now(), inPrep = !!(endAt && prepAt && now < prepAt);
+  var remaining = endAt ? Math.min(total, Math.max(0, (endAt - now) / 1000)) : left;
   var done = remaining <= 0;
   React.useEffect(function () {
     if (!endAt) return;
     var id = setInterval(function () {
-      var r = Math.ceil((endAt - Date.now()) / 1000);
+      var t = Date.now();
+      if (prepAt && t < prepAt) {
+        var q = Math.ceil((prepAt - t) / 1000);
+        if (q !== lastP.current) { if (q <= 3 && q >= 1) Sound.tick(); lastP.current = q; }
+        last.current = Math.ceil((endAt - t) / 1000);
+        setTick(t); return;
+      }
+      if (prepAt && lastP.current !== null && lastP.current > 0) { lastP.current = 0; Sound.go(); }
+      var r = Math.ceil((endAt - t) / 1000);
       if (r !== last.current) {
         if (r <= 3 && r >= 1) Sound.tick();
         if (r <= 0 && last.current !== null && last.current > 0) { Sound.fin(); if (p.onDone) p.onDone(); }
         last.current = r;
       }
-      setTick(Date.now());
+      setTick(t);
       if (r <= 0) clearInterval(id);
     }, 200);
     return function () { clearInterval(id); };
-  }, [endAt]);
-  var start = function () { Sound.init(); last.current = null; setEndAt(Date.now() + (done ? total : left) * 1000); if (done) setLeft(total); };
-  var pause = function () { setLeft(remaining); setEndAt(null); };
-  var reset = function () { setEndAt(null); setLeft(total); last.current = null; };
+  }, [endAt, prepAt]);
+  var start = function () {
+    Sound.init(); last.current = null; lastP.current = null;
+    var d = done ? total : left, pr = p.prep > 0 ? p.prep : 0, t = Date.now();
+    setPrepAt(pr ? t + pr * 1000 : null); setEndAt(t + (pr + d) * 1000); if (done) setLeft(total);
+  };
+  var pause = function () { if (!inPrep) setLeft(remaining); setEndAt(null); setPrepAt(null); };
+  var reset = function () { setEndAt(null); setPrepAt(null); setLeft(total); last.current = null; lastP.current = null; };
   var running = endAt && !done;
   var pct = total ? (1 - remaining / total) * 100 : 0;
   var btn = function (label, on, main) {
     return React.createElement("button", { onClick: on, style: { flex: main ? 2 : 1, padding: "0.8rem", borderRadius: 12, border: main ? "none" : "1px solid " + C.border, background: main ? C.text : C.card, color: main ? "#fff" : C.text, fontSize: "1rem", fontWeight: 700 } }, label);
   };
   return React.createElement("div", { "data-timer": "1", style: { marginTop: "1.2rem" } },
-    React.createElement("div", { style: { fontSize: "4.2rem", fontWeight: 800, textAlign: "center", fontVariantNumeric: "tabular-nums", lineHeight: 1.1, color: done ? C.primary : C.text } }, done ? "Terminé" : fmtDur(remaining)),
+    inPrep ? React.createElement("div", { "data-prep": "1", style: { fontSize: "0.95rem", color: C.muted, textAlign: "center" } }, "Mettez-vous en place · départ dans") : null,
+    React.createElement("div", { style: { fontSize: "4.2rem", fontWeight: 800, textAlign: "center", fontVariantNumeric: "tabular-nums", lineHeight: 1.1, color: done ? C.primary : inPrep ? C.muted : C.text } },
+      done ? "Terminé" : inPrep ? String(Math.ceil((prepAt - now) / 1000)) : fmtDur(remaining)),
     React.createElement("div", { style: { height: 6, background: C.border, borderRadius: 3, margin: "0.7rem 0 0.9rem", overflow: "hidden" } },
       React.createElement("div", { style: { width: pct + "%", height: "100%", background: p.color, transition: "width 0.2s linear" } })),
     React.createElement("div", { style: { display: "flex", gap: "0.5rem" } },
-      running ? btn("Pause", pause, true) : btn(done ? "↻ Relancer" : (left < total ? "Reprendre" : "Démarrer le minuteur"), start, true),
-      !done && (running || left < total) ? btn("↺", reset) : null));
+      inPrep ? btn("Annuler le départ", pause, true) : running ? btn("Pause", pause, true) : btn(done ? "↻ Relancer" : (left < total ? "Reprendre" : "Démarrer le minuteur"), start, true),
+      !done && !inPrep && (running || left < total) ? btn("↺", reset) : null));
 }
 
 // ─── SÉANCE GUIDÉE EN CARTES ──────────────────────────────────────
@@ -2796,15 +2853,34 @@ function SessionRunner(p) {
   var _b = useState(saved ? saved.status : {}), status = _b[0], setStatus = _b[1];
   var _v = useState(saved && saved.vals ? saved.vals : {}), vals = _v[0], setVals = _v[1];
   var _k = useState(null), knee = _k[0], setKnee = _k[1];
+  var _x = useState(saved && saved.extra ? saved.extra : []), extra = _x[0], setExtra = _x[1];   // exercices ajoutés au bilan
   var end = idx >= steps.length;
   useWakeLock(!end);
   React.useEffect(function () {
-    try { localStorage.setItem("sport-run", JSON.stringify({ sig: p.sig, idx: idx, status: status, vals: vals })); } catch (e) {}
-  }, [idx, status, vals]);
+    try { localStorage.setItem("sport-run", JSON.stringify({ sig: p.sig, idx: idx, status: status, vals: vals, extra: extra })); } catch (e) {}
+  }, [idx, status, vals, extra]);
   React.useEffect(function () {
     var o = document.body.style.overflow; document.body.style.overflow = "hidden";
-    return function () { document.body.style.overflow = o; };
+    Sound.want = true;
+    return function () { document.body.style.overflow = o; Sound.want = false; };
   }, []);
+  // Retour d'une autre appli : le son a été fermé (Sound.release) ; voile qui demande un toucher pour le réactiver.
+  // Le toucher est pris par le voile (preventDefault) : il ne déclenche pas le bouton situé dessous.
+  var _mu = useState(false), mute = _mu[0], setMute = _mu[1];
+  React.useEffect(function () {
+    var vis = function () { if (document.visibilityState === "visible" && Sound.want && !Sound.ok()) setMute(true); };
+    document.addEventListener("visibilitychange", vis);
+    return function () { document.removeEventListener("visibilitychange", vis); };
+  }, []);
+  var unmute = function () { Sound.init(); setMute(false); };
+  var bellPath = "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0";
+  var bell = function (size, off, color) { return E("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: color, strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, E("path", { d: bellPath }), off ? E("path", { d: "M3 3l18 18" }) : null); };
+  var veil = mute ? E("div", { "data-touch-veil": "1", role: "button", "aria-label": "Réactiver les bips", onClick: unmute,
+      onTouchEnd: function (ev) { ev.preventDefault(); unmute(); },
+      style: { position: "fixed", inset: 0, zIndex: 80, background: "rgba(242,242,247,0.86)", WebkitBackdropFilter: "blur(4px)", backdropFilter: "blur(4px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "0.9rem", padding: "2rem", textAlign: "center", cursor: "pointer" } },
+      bell(56, true, C.secondary),
+      E("div", { style: { fontSize: "1.35rem", fontWeight: 800, lineHeight: 1.25 } }, "Touchez l'écran pour réactiver les bips"),
+      E("div", { style: { fontSize: "0.95rem", color: C.muted, lineHeight: 1.45, maxWidth: 300 } }, "Le son s'est coupé pendant votre passage dans une autre appli. Votre musique continue.")) : null;
   var go = function (i, mark) {
     Sound.init();
     if (mark) setStatus(function (s) { var n = Object.assign({}, s); n[idx] = mark; return n; });
@@ -2817,7 +2893,7 @@ function SessionRunner(p) {
   var nDone = Object.keys(eff).filter(function (k) { return eff[k] === "fait"; }).length;
   var nSkip = Object.keys(eff).filter(function (k) { return eff[k] === "passé"; }).length;
   var quit = function (finished) {
-    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) { var log = buildLog(steps, eff, vals, p.hist, p.rules, p.reprise); p.onFinish({ done: nDone, skip: nSkip, ex: summarize(log), log: log, knee: knee }); } }
+    if (finished) { try { localStorage.removeItem("sport-run"); } catch (e) {} if (p.onFinish) { var log = buildLog(steps, eff, vals, p.hist, p.rules, p.reprise).concat(extra.map(function (l) { var n = Object.assign({}, l); delete n._new; n.w = numOf(l.w); n.r = numOf(l.r); n.s = numOf(l.s); return n; })); p.onFinish({ done: nDone, skip: nSkip, ex: summarize(log), log: log, knee: knee }); } }
     p.onClose();
   };
   // Correction pendant la séance : toucher une série fait tourner ○ → ✓ fait → – non fait → ○
@@ -2839,23 +2915,26 @@ function SessionRunner(p) {
           E("span", { style: { display: "block", width: on ? 22 : 9, height: 9, borderRadius: 5, background: on || full ? C.primary : "#c7c7cc" } }));
       })),
     E("button", { "aria-label": "Carte suivante", onClick: function () { goCard(ci + 1); }, disabled: end, style: Object.assign({}, navBtn, { opacity: end ? 0.3 : 1 }) }, icon("M9 5l7 7-7 7")),
-    E("button", { "aria-label": "Tester le bip", onClick: function () { Sound.init(); Sound.fin(); }, style: navBtn }, E("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: C.secondary, strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }, E("path", { d: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" }))));
+    E("button", { "aria-label": "Tester le bip", "data-bell": mute ? "off" : "on", onClick: function () { unmute(); Sound.fin(); }, style: navBtn }, bell(22, mute, C.secondary)));
   var bar = function (label, on, opt) {
     opt = opt || {};
     return E("button", { onClick: on, style: { flex: opt.flex || 1, minHeight: 56, borderRadius: 14, border: "none", background: opt.main ? C.primary : "#e5e5ea", color: opt.main ? "#fff" : C.text, fontSize: opt.main ? "1.15rem" : "1rem", fontWeight: 700 } }, label);
   };
   var body, foot;
   if (end) {
-    var log = buildLog(steps, eff, vals, p.hist, p.rules, p.reprise);
+    var log = buildLog(steps, eff, vals, p.hist, p.rules, p.reprise).concat(extra);
     var map = steps.map(function (s, i) { return i; }).filter(function (i) { return steps[i].kind !== "rest"; });
+    var setExtraRow = function (j, f) { setExtra(function (X) { return X.map(function (l, k2) { return k2 === j ? f(Object.assign({}, l)) : l; }); }); };
     body = E("div", { "data-bilan": "1" },
       E("div", { style: { fontSize: "1.8rem", fontWeight: 800 } }, "Séance terminée"),
       E("div", { style: { fontSize: "1.05rem", color: C.muted, marginTop: "0.3rem" } }, nDone + " étape" + (nDone > 1 ? "s" : "") + " faite" + (nDone > 1 ? "s" : "") + (nSkip ? " · " + nSkip + " passée" + (nSkip > 1 ? "s" : "") : "")),
       p.askKnee ? E(KneeAsk, { value: knee, onChange: setKnee }) : null,
       E("div", { style: { fontSize: "0.92rem", color: C.muted, margin: "1.2rem 0 0.7rem", lineHeight: 1.45 } }, (nOpen ? "Les étapes non marquées sont comptées faites. " : "") + "Vérifiez ce qui a été fait : touchez une série pour la corriger. Vous pourrez aussi corriger plus tard depuis l'accueil."),
       E(LogView, { log: log,
-        onToggle: function (li) { var i = map[li]; setStatus(function (s) { var n = Object.assign({}, s); n[i] = (n[i] || "fait") === "fait" ? "passé" : "fait"; return n; }); },
-        onSet: function (li, k, v) { var i = map[li]; setVals(function (o) { var n = Object.assign({}, o); n[i] = Object.assign({}, o[i] || defaultVals(steps, o, i, p.hist, p.rules, p.reprise)); n[i][k] = v; return n; }); } }));
+        onAdd: function (rows) { setExtra(function (X) { return X.concat(rows.map(function (r) { return Object.assign({ _new: 1 }, r); })); }); },
+        onRemove: function (rows) { setExtra(function (X) { return X.filter(function (l, j) { return rows.indexOf(map.length + j) < 0; }); }); },
+        onToggle: function (li) { if (li >= map.length) { setExtraRow(li - map.length, function (l) { l.ok = l.ok ? 0 : 1; return l; }); return; } var i = map[li]; setStatus(function (s) { var n = Object.assign({}, s); n[i] = (n[i] || "fait") === "fait" ? "passé" : "fait"; return n; }); },
+        onSet: function (li, k, v) { if (li >= map.length) { setExtraRow(li - map.length, function (l) { l[k] = v; return l; }); return; } var i = map[li]; setVals(function (o) { var n = Object.assign({}, o); n[i] = Object.assign({}, o[i] || defaultVals(steps, o, i, p.hist, p.rules, p.reprise)); n[i][k] = v; return n; }); } }));
     foot = E("div", { style: { display: "flex", gap: "0.5rem" } }, bar("Retour", function () { go(steps.length - 1); }), bar("Enregistrer", function () { quit(true); }, { main: true, flex: 2 }));
   } else {
     var s = steps[focus], k = card.steps.indexOf(focus), n = card.steps.length;
@@ -2887,7 +2966,7 @@ function SessionRunner(p) {
       card.kind !== "warmup" && s.muscle ? E("div", { style: { fontSize: "0.9rem", color: C.muted, marginTop: "0.2rem" } }, s.muscle) : null,
       card.kind !== "warmup" && s.fig ? E(Schema, { id: s.fig, h: 110, style: { justifyContent: "center", marginTop: "0.8rem" } }) : null,
       pills, warmList,
-      !resting && card.kind !== "warmup" && s.dur > 0 ? E(StepTimer, { key: "t" + focus, dur: s.dur, auto: !!s.autoStart, color: C.primary, onDone: s.chain ? function () { go(idx + 1, "fait"); } : null }) : null,
+      !resting && card.kind !== "warmup" && s.dur > 0 ? E(StepTimer, { key: "t" + focus, dur: s.dur, auto: !!s.autoStart, prep: s.autoStart ? 0 : p.prep, color: C.primary, onDone: s.chain ? function () { go(idx + 1, "fait"); } : null }) : null,
       !resting && card.kind !== "warmup" ? E(SetInputs, { step: s, val: vals[focus] || defaultVals(steps, vals, focus, p.hist, p.rules, p.reprise), reprise: p.reprise, rules: p.rules,
         onChange: function (v) { setVals(function (o) { var m = Object.assign({}, o); m[focus] = v; return m; }); },
         info: hasLoad(s) ? progInfo(p.hist, s.fig, p.rules) : null }) : null,
@@ -2912,7 +2991,8 @@ function SessionRunner(p) {
   return E("div", { "data-runner": "1", style: { position: "fixed", inset: 0, zIndex: 50, background: C.bg, color: C.text, display: "flex", flexDirection: "column", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" } },
     head,
     E("div", { style: { flex: 1, overflowY: "auto", padding: "0.4rem 1rem 1rem" } }, body),
-    E("div", { style: { padding: "0.6rem 1rem 0.9rem", borderTop: "1px solid " + C.border, background: C.card } }, foot));
+    E("div", { style: { padding: "0.6rem 1rem 0.9rem", borderTop: "1px solid " + C.border, background: C.card } }, foot),
+    veil);
 }
 
 // ─── ACCUEIL « AUJOURD'HUI » ──────────────────────────────────────
@@ -2985,7 +3065,8 @@ function GuidedSettings(p) {
       ? "Circuit : les exercices d'un bloc s'enchaînent, un tour après l'autre."
       : "Si les machines sont prises : toutes les séries d'un exercice à la suite. Repos adapté : 2 min (exercices lourds), 1 min 30 (isolement), 1 min (gainage)."),
     p.circuit ? row("Repos entre les tours", [0, 60, 90, 120].map(function (r) { return chip(p.rest === r, r ? r + " s" : "aucun", function () { p.setRest(r); }); })) : null,
-    E("div", { style: { fontSize: "0.82rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, "Pour entendre les bips (mêlés à la musique) : garder l'écran allumé."),
+    E("div", { "data-prep-setting": "1" }, row("Décompte avant un exercice chronométré", [[0, "sans décompte"], [5, "5 s"]].map(function (o) { return chip(p.prep === o[0], o[1], function () { p.setPrep(o[0]); }); }))),
+    E("div", { style: { fontSize: "0.82rem", color: C.dim, marginTop: "0.6rem", lineHeight: 1.4 } }, "Pour entendre les bips (mêlés à la musique) : garder l'écran allumé. Après un passage par une autre appli, touchez l'écran pour réactiver les bips."),
     E(SoundTest, { style: { marginTop: "0.2rem" } }));
 }
 
@@ -3229,8 +3310,30 @@ function phaseStarts(start, phaseAt) {
   return { s: s, end: pa.off && pa.off >= s[0] ? pa.off : addDays(s[3], 14) };
 }
 // Valeurs faites, séance par séance : [{ d, v }]
+// full : toutes les séries prévues faites, aux reps (ou au temps) prévus ; sets : détail ; h : index dans sport-hist.
+function setsFull(sets, unit) {
+  var prog = sets.filter(function (l) { return !l.x; });
+  if (!prog.length) return true;
+  return prog.every(function (l) { return l.ok && (unit === "s" ? (l.ts == null || numOf(l.s) === null || numOf(l.s) >= l.ts) : (l.tr == null || numOf(l.r) === null || numOf(l.r) >= l.tr)); });
+}
+// Détail lisible : « 18 kg · 15, 15, 10 reps (objectif 15) » ; série non faite = « – ».
+function setsText(sets, unit) {
+  if (!sets || !sets.length) return "";
+  var t = sets.filter(function (l) { return !l.x; })[0] || sets[0], kgs = [];
+  sets.forEach(function (l) { var w = numOf(l.w); if (l.ok && w !== null && kgs.indexOf(w) < 0) kgs.push(w); });
+  var one = function (l) {
+    if (!l.ok) return "–";
+    var v = unit === "s" ? numOf(l.s) : numOf(l.r), w = numOf(l.w);
+    var vs = v === null ? "✓" : fmtKg(v);
+    return kgs.length > 1 && w !== null ? fmtKg(w) + " × " + vs : vs;
+  };
+  var head = kgs.length === 1 ? fmtKg(kgs[0]) + " kg · " : "";
+  var goal = unit === "s" ? (t.ts != null ? " (objectif " + t.ts + " s)" : "") : t.tr != null ? " (objectif " + t.tr + (t.tx != null ? "–" + t.tx : "") + ")" : "";
+  var extra = sets.every(function (l) { return l.x; }) ? " · hors programme" : sets.some(function (l) { return l.x; }) ? " · dont séries hors programme" : "";
+  return head + sets.map(one).join(", ") + (unit === "s" ? " s" : " reps") + goal + extra;
+}
 function actualSeries(hist, id, unit) {
-  if (unit === "kg") return loadHistory(hist, id).map(function (x) { return { d: x.d, v: x.w }; });
+  if (unit === "kg") return loadHistory(hist, id).map(function (x) { return { d: x.d, v: x.w, full: setsFull(x.sets, "kg"), sets: x.sets, h: x.h }; });
   var out = [];
   liveHist(hist).forEach(function (x) {
     var L = x.log || [];
@@ -3241,8 +3344,9 @@ function actualSeries(hist, id, unit) {
       return;
     }
     var k = unit === "s" ? "s" : "r";
-    var vs = L.filter(function (l) { return l.id === id && l.ok && numOf(l[k]) !== null; }).map(function (l) { return numOf(l[k]); });
-    if (vs.length) out.push({ d: x.d, v: Math.max.apply(null, vs) });
+    var sets = L.filter(function (l) { return l.id === id && l.k === "ex"; });
+    var vs = sets.filter(function (l) { return l.ok && numOf(l[k]) !== null; }).map(function (l) { return numOf(l[k]); });
+    if (vs.length) out.push({ d: x.d, v: Math.max.apply(null, vs), full: setsFull(sets, unit), sets: sets, h: (hist || []).indexOf(x) });
   });
   return out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
 }
@@ -3286,7 +3390,7 @@ function planSeries(hist, id, unit, ctx) {
     var gap = Math.max(1, Math.round(7 / exRate(dates, today))), d = [ph.end, today].concat(done).sort().pop();
     for (var g = 0; g < 400 && (d = addDays(d, gap)) <= until; g++) done.push(d);
     out.push({ d: ph.end, v: w });
-    done.forEach(function (x, i) { if ((i + 1) % per === 0) { w = Math.round((w + pas) * 100) / 100; out.push({ d: x, v: w }); } });
+    done.forEach(function (x, i) { if ((i + 1) % per === 0) { w = upLoad(id, w, pas, ctx.rules); out.push({ d: x, v: w }); } });
     return out.filter(function (p) { return p.d <= until; });
   }
   if (unit === "min") {
@@ -3299,6 +3403,12 @@ function planSeries(hist, id, unit, ctx) {
   var key = unit === "s" ? "ts" : "tr", t = null;
   liveHist(hist).forEach(function (x) { (x.log || []).forEach(function (l) { if (l.id === id && l[key] != null) t = l[key]; }); });
   return t === null ? [] : [{ d: start, v: t }, { d: until, v: t }];
+}
+// Programme prévu vu à partir de « from » : la valeur en cours à cette date, puis les changements suivants.
+function clipPlan(plan, from) {
+  var out = [], before = null;
+  plan.forEach(function (q) { if (q.d <= from) before = q; else out.push(q); });
+  return before ? [{ d: from, v: before.v }].concat(out) : out;
 }
 function niceTicks(lo, hi) {
   if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
@@ -3335,15 +3445,20 @@ function CurveChart(p) {
   }
   if (act.length > 1) kids.push(E("polyline", { key: "act", "data-actual": "1", points: act.map(function (q) { return X(q.d) + "," + Y(q.v); }).join(" "), fill: "none", stroke: C.secondary, strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" }));
   act.forEach(function (q, i) {
-    kids.push(E("circle", { key: "m" + i, cx: X(q.d), cy: Y(q.v), r: sel === i ? 5.5 : 4, fill: C.secondary, stroke: C.card, strokeWidth: 2 }));
+    var full = q.full !== false;
+    kids.push(E("circle", { key: "m" + i, "data-full": full ? "1" : "0", cx: X(q.d), cy: Y(q.v), r: sel === i ? 5.5 : 4.2, fill: full ? C.secondary : C.card, stroke: full ? C.card : C.secondary, strokeWidth: 2 }));
   });
   act.forEach(function (q, i) {
     kids.push(E("circle", { key: "h" + i, "data-point": i, cx: X(q.d), cy: Y(q.v), r: 14, fill: "transparent", style: { cursor: "pointer" }, onClick: function () { setSel(sel === i ? null : i); } }));
   });
   var s = sel !== null && act[sel] ? act[sel] : null;
+  var det = s && s.sets ? setsText(s.sets, unit === "kg" ? "rep" : unit) : "";
   return E("div", null,
     E("div", { "data-tip": "1", style: { minHeight: "1.3rem", fontSize: "0.88rem", color: s ? C.text : C.dim, fontWeight: s ? 600 : 400 } },
-      s ? fmtDay(s.d) + " " + MONTHS[+s.d.split("-")[1] - 1] + " · " + fmtVal(s.v, unit) : act.length ? "Touchez un point pour voir sa valeur." : ""),
+      s ? fmtDay(s.d) + " " + MONTHS[+s.d.split("-")[1] - 1] + " · " + fmtVal(s.v, unit) : act.length ? "Touchez un point pour le détail de la séance." : ""),
+    s && (det || (p.onEdit && s.h >= 0)) ? E("div", { "data-tip-detail": "1", style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", fontSize: "0.85rem", color: C.muted, lineHeight: 1.4 } },
+      E("span", null, det),
+      p.onEdit && s.h >= 0 ? E("button", { "data-tip-edit": "1", onClick: function () { p.onEdit(s.h); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.85rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, "Corriger cette séance") : null) : null,
     E("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": p.label, style: { width: "100%", height: "auto", display: "block" } }, kids));
 }
 function CurveCard(p) {
@@ -3352,6 +3467,7 @@ function CurveCard(p) {
   var name = CURVE_NAMES[id] || exName(id);
   var act = actualSeries(p.hist, id, unit);
   var from = curveStart(p.hist), today = dayStr(new Date());
+  var view = p.days ? (addDays(today, -p.days) > from ? addDays(today, -p.days) : from) : from;
   var last = act.length ? act[act.length - 1].d : today;
   var until = addDays(last > today ? last : today, 28);
   if (until < addDays(from, 42)) until = addDays(from, 42);
@@ -3373,6 +3489,8 @@ function CurveCard(p) {
       : "Pas encore de séance enregistrée : seul le programme prévu est affiché.";
   }
   var showChart = act.length || (plan.length && unit === "kg");
+  var vAct = act.filter(function (q) { return q.d >= view; }), vPlan = clipPlan(plan, view);
+  var anyShort = vAct.some(function (q) { return q.full === false; });
   var key = function (dash, label) {
     return E("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, marginRight: 14 } },
       E("svg", { width: 22, height: 8, "aria-hidden": "true" }, E("line", { x1: 1, x2: 21, y1: 4, y2: 4, stroke: dash ? C.dim : C.secondary, strokeWidth: 2, strokeDasharray: dash ? "5 4" : null, strokeLinecap: "round" })), label);
@@ -3383,13 +3501,16 @@ function CurveCard(p) {
       act.length ? E("span", { style: { fontWeight: 700, fontVariantNumeric: "tabular-nums" } }, fmtVal(act[act.length - 1].v, unit)) : null),
     lines.length ? E("div", { style: { fontSize: "0.88rem", color: C.muted, marginTop: 2, lineHeight: 1.4 } }, lines.join(" · ")) : null,
     empty ? E("div", { style: { fontSize: "0.88rem", color: C.muted, marginTop: 4, lineHeight: 1.4 } }, empty) : null,
-    showChart ? E("div", { style: { marginTop: "0.5rem" } },
-      E("div", { style: { fontSize: "0.82rem", color: C.muted, marginBottom: 2 } }, act.length ? key(false, "Fait") : null, plan.length ? key(true, planTxt) : null),
-      E(CurveChart, { act: act, plan: plan, unit: unit, from: from, until: until, label: name + " : évolution" })) : null,
+    showChart && (vAct.length || vPlan.length) ? E("div", { style: { marginTop: "0.5rem" } },
+      E("div", { style: { fontSize: "0.82rem", color: C.muted, marginBottom: 2 } }, act.length ? key(false, "Fait") : null, plan.length ? key(true, planTxt) : null,
+        anyShort ? E("span", { style: { display: "inline-flex", alignItems: "center", gap: 5 } }, E("svg", { width: 12, height: 12, "aria-hidden": "true" }, E("circle", { cx: 6, cy: 6, r: 4, fill: C.card, stroke: C.secondary, strokeWidth: 2 })), "séries incomplètes") : null),
+      E(CurveChart, { act: vAct, plan: vPlan, unit: unit, from: view, until: until, onEdit: p.onEdit, label: name + " : évolution" })) : null,
     act.length ? E("button", { onClick: function () { setTable(!table); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.88rem", fontWeight: 600, padding: "0.4rem 0 0.2rem" } }, table ? "Masquer les valeurs" : "Voir les valeurs") : null,
-    table ? E("div", { "data-curve-table": "1" }, act.slice().reverse().map(function (q, i) {
-      return E("div", { key: i, style: { display: "flex", justifyContent: "space-between", fontSize: "0.9rem", padding: "0.25rem 0", borderTop: "1px solid " + C.border } },
-        E("span", { style: { color: C.muted } }, fmtDay(q.d) + " " + MONTHS[+q.d.split("-")[1] - 1]), E("span", { style: { fontWeight: 600, fontVariantNumeric: "tabular-nums" } }, fmtVal(q.v, unit)));
+    table ? E("div", { "data-curve-table": "1" }, vAct.slice().reverse().map(function (q, i) {
+      return E("div", { key: i, style: { padding: "0.25rem 0", borderTop: "1px solid " + C.border } },
+        E("div", { style: { display: "flex", justifyContent: "space-between", fontSize: "0.9rem" } },
+          E("span", { style: { color: C.muted } }, fmtDay(q.d) + " " + MONTHS[+q.d.split("-")[1] - 1]), E("span", { style: { fontWeight: 600, fontVariantNumeric: "tabular-nums" } }, fmtVal(q.v, unit))),
+        q.sets ? E("div", { style: { fontSize: "0.82rem", color: q.full === false ? C.text : C.dim } }, setsText(q.sets, unit === "kg" ? "rep" : unit)) : null);
     })) : null);
 }
 function Curves(p) {
@@ -3402,10 +3523,13 @@ function Curves(p) {
     var u = LOADED[l.id] !== undefined && numOf(l.w) !== null ? "kg" : numOf(l.s) !== null ? "s" : numOf(l.r) !== null ? "rep" : null;
     if (u) { seen[l.id] = 1; others.push([l.id, u]); }
   }); });
-  var card = function (x) { return E(CurveCard, { key: x[0], id: x[0], unit: x[1], hist: p.hist, rules: p.rules, phaseAt: p.phaseAt }); };
+  var _p = useState(0), days = _p[0], setDays = _p[1];
+  var card = function (x) { return E(CurveCard, { key: x[0], id: x[0], unit: x[1], hist: p.hist, rules: p.rules, phaseAt: p.phaseAt, days: days, onEdit: p.onEdit }); };
+  var chip = function (v, label) { var on = days === v; return E("button", { key: label, onClick: function () { setDays(v); }, "aria-pressed": on ? "true" : "false", style: { flex: 1, minHeight: 38, borderRadius: 8, border: "none", background: on ? C.card : "transparent", boxShadow: on ? "0 1px 3px rgba(0,0,0,0.12)" : "none", color: C.text, fontSize: "0.9rem", fontWeight: on ? 700 : 500 } }, label); };
   return E("div", { "data-curves": "1" },
+    E("div", { "data-period": "1", style: { display: "flex", background: "#e5e5ea", borderRadius: 10, padding: 2, margin: "0.2rem 0 0.7rem" } }, chip(28, "4 semaines"), chip(91, "3 mois"), chip(0, "Tout")),
     E("div", { style: { fontSize: "0.92rem", color: C.muted, lineHeight: 1.45, margin: "0.2rem 0.2rem 0.8rem" } },
-      "Trait plein : ce que vous avez fait, une valeur par séance (meilleure série). Pointillé : le programme prévu ; après la reprise, ses hausses avancent au nombre de séances faites. Début : " + fmtDate(curveStart(p.hist)) + " (première séance enregistrée)."),
+      "Trait plein : ce que vous avez fait, une valeur par séance (meilleure série). Point plein : toutes les séries prévues faites aux reps prévues ; point vide : il en manque. Touchez un point pour le détail des séries. Pointillé : le programme prévu. Début : " + fmtDate(curveStart(p.hist)) + " (première séance enregistrée)."),
     CURVE_MAIN.map(card),
     others.length ? E("button", { onClick: function () { setMore(!more); }, style: { width: "100%", minHeight: 44, borderRadius: 14, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: "1rem", fontWeight: 600, marginBottom: "0.8rem" } },
       (more ? "Masquer" : "Voir") + " les autres exercices (" + others.length + ")") : null,
@@ -3470,43 +3594,86 @@ function DoneMark(p) {
       done && p.onEdit ? E("button", { onClick: p.onEdit, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, "Modifier") : null,
       E("button", { onClick: done ? p.onUnmark : p.onMark, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.95rem", fontWeight: 600, padding: "0.2rem 0", whiteSpace: "nowrap" } }, done ? "Annuler" : "Marquer comme faite")));
 }
-// ─── SUIVI DES EXERCICES FAITS (onglet Analyse › Suivi) ───
+// ─── SUIVI DES EXERCICES FAITS (onglet Suivi › Séances) ───
 // Lit sport-hist : ex = [[nom, séries faites, séries prévues]] enregistré en fin de séance guidée.
+// Sections repliables (choix gardé : sport-suiviOpen) ; séances sur une ligne, détail au toucher ; semaines précédentes regroupées.
+function weekOf(ds) { var q = ds.split("-"), d = new Date(+q[0], q[1] - 1, +q[2]); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayStr(d); }
+function sessionTotals(x) {
+  var exs = x.log ? summarize(x.log) : (x.ex || []);
+  var tot = exs.filter(function (r) { return r[0] !== "Échauffement" && !r[3]; }).reduce(function (a, r) { return [a[0] + r[1], a[1] + r[2]]; }, [0, 0]);
+  return { exs: exs, done: tot[0], plan: tot[1] };
+}
+function SuiviLine(p) {
+  var E = React.createElement, r = p.r, full = r[1] >= r[2], none = r[1] === 0;
+  return E("div", { style: { display: "flex", justifyContent: "space-between", gap: "0.5rem", padding: "0.3rem 0", fontSize: "0.95rem", borderTop: "1px solid " + C.border } },
+    E("span", { style: { color: r[0] === "Échauffement" ? C.muted : C.text } }, r[0], p.kg ? E("span", { style: { color: C.muted } }, " · " + fmtKg(p.kg) + " kg") : null),
+    E("span", { style: { fontWeight: 700, color: full ? C.primary : none ? C.red : C.accent, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" } }, r[1] + "/" + r[2] + (full ? " ✓" : none ? " ✗" : "")));
+}
+var CHEV = function (open) { return React.createElement("span", { "aria-hidden": "true", style: { color: C.dim, marginLeft: 8, display: "inline-block", width: 10 } }, open ? "▾" : "›"); };
+// Une séance sur une ligne ; toucher = détail par exercice + « Corriger »
+function SessionRow(p) {
+  var E = React.createElement, x = p.o.x;
+  var _a = useState(false), open = _a[0], setOpen = _a[1];
+  var t = sessionTotals(x), kg = {};
+  (x.log || []).forEach(function (l) { var v = numOf(l.w), k = sumKey(l); if (l.ok && v !== null) kg[k] = Math.max(kg[k] || 0, v); });
+  var full = t.plan > 0 && t.done >= t.plan;
+  return E("div", { "data-suivi": "1", style: { borderTop: p.first ? "none" : "1px solid " + C.border } },
+    E("button", { "data-suivi-row": "1", "aria-expanded": open ? "true" : "false", onClick: function () { setOpen(!open); }, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", background: "none", border: "none", padding: "0.75rem 0", color: C.text, textAlign: "left" } },
+      E("span", { style: { fontWeight: 600, fontSize: "1rem" } }, (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d) + (x.m === "maison" ? " · Maison" : x.m === "salle" ? " · Salle" : "")),
+      E("span", { style: { fontSize: "0.9rem", whiteSpace: "nowrap", color: t.exs.length ? (full ? C.primary : C.accent) : C.muted, fontWeight: t.exs.length ? 700 : 400, fontVariantNumeric: "tabular-nums" } }, t.exs.length ? t.done + "/" + t.plan + " séries" : "cochée à la main", CHEV(open))),
+    open ? E("div", { "data-suivi-detail": "1", style: { paddingBottom: "0.6rem" } },
+      t.exs.map(function (r, k) { return E(SuiviLine, { key: k, r: r, kg: kg[r[0]] }); }),
+      E("button", { "data-suivi-edit": "1", onClick: function () { p.onEdit(p.o.i); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.92rem", fontWeight: 600, padding: "0.5rem 0 0" } }, x.ed ? "Corrigée · modifier" : "Corriger ou ajouter un exercice")) : null);
+}
+// Une semaine passée sur une ligne ; toucher = ses séances
+function WeekGroup(p) {
+  var E = React.createElement;
+  var _a = useState(false), open = _a[0], setOpen = _a[1];
+  var tot = p.items.reduce(function (a, o) { var t = sessionTotals(o.x); return [a[0] + t.done, a[1] + t.plan]; }, [0, 0]);
+  return E("div", { "data-week": p.wk, style: { borderTop: p.first ? "none" : "1px solid " + C.border } },
+    E("button", { "aria-expanded": open ? "true" : "false", onClick: function () { setOpen(!open); }, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", background: "none", border: "none", padding: "0.75rem 0", color: C.text, textAlign: "left" } },
+      E("span", { style: { fontWeight: 600 } }, "Semaine du " + fmtDate(p.wk)),
+      E("span", { style: { fontSize: "0.9rem", color: C.muted, whiteSpace: "nowrap" } }, p.items.length + " séance" + (p.items.length > 1 ? "s" : "") + (tot[1] ? " · " + tot[0] + "/" + tot[1] + " séries" : ""), CHEV(open))),
+    open ? E("div", { style: { paddingLeft: "0.8rem", borderLeft: "2px solid " + C.border, marginBottom: "0.6rem" } }, p.items.map(function (o, k) { return E(SessionRow, { key: o.i, o: o, first: k === 0, onEdit: p.onEdit }); })) : null);
+}
+// Section repliable de la page
+function Fold(p) {
+  var E = React.createElement;
+  return E("div", { "data-fold": p.id, style: { marginTop: "0.9rem" } },
+    E("button", { "aria-expanded": p.open ? "true" : "false", onClick: p.onToggle, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", background: "none", border: "none", padding: "0.4rem 0.1rem", color: C.text, textAlign: "left" } },
+      E("span", { style: { fontSize: "1.05rem", fontWeight: 700 } }, p.title),
+      E("span", { style: { fontSize: "0.88rem", color: C.muted, whiteSpace: "nowrap" } }, p.info || "", CHEV(p.open))),
+    p.open ? E("div", { style: { marginTop: "0.3rem" } }, p.children) : null);
+}
 function Suivi(p) {
   var E = React.createElement, w = weekStartStr();
-  var d0 = new Date(); d0.setDate(d0.getDate() - 27); var lim = dayStr(d0);
-  var all = (p.hist || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return !o.x.rep && !o.x.off && o.x.d >= lim; }).reverse();
-  var line = function (r, key, kg) {
-    var full = r[1] >= r[2], none = r[1] === 0;
-    return E("div", { key: key, style: { display: "flex", justifyContent: "space-between", gap: "0.5rem", padding: "0.3rem 0", fontSize: "0.95rem", borderTop: "1px solid " + C.border } },
-      E("span", { style: { color: r[0] === "Échauffement" ? C.muted : C.text } }, r[0], kg ? E("span", { style: { color: C.muted } }, " · " + fmtKg(kg) + " kg") : null),
-      E("span", { style: { fontWeight: 700, color: full ? C.primary : none ? C.red : C.accent, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" } }, r[1] + "/" + r[2] + (full ? " ✓" : none ? " ✗" : "")));
-  };
-  var card = function (o) {
-    var x = o.x, exs = x.log ? summarize(x.log) : (x.ex || []), kg = {};
-    (x.log || []).forEach(function (l) { var v = numOf(l.w); if (l.ok && v !== null) kg[l.n] = Math.max(kg[l.n] || 0, v); });
-    var tot = exs.filter(function (r) { return r[0] !== "Échauffement"; }).reduce(function (a, r) { return [a[0] + r[1], a[1] + r[2]]; }, [0, 0]);
-    return E("div", { key: o.i, "data-suivi": "1", role: "button", onClick: function () { p.onEdit(o.i); }, style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.7rem", cursor: "pointer" } },
-      E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", marginBottom: exs.length ? "0.4rem" : 0 } },
-        E("span", { style: { fontWeight: 700, fontSize: "1.05rem" } }, (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d) + (x.m === "maison" ? " · Maison" : x.m === "salle" ? " · Salle" : "")),
-        E("span", { style: { fontSize: "0.9rem", color: C.muted, whiteSpace: "nowrap" } }, exs.length ? tot[0] + "/" + tot[1] + " séries" : "cochée à la main")),
-      exs.map(function (r, k) { return line(r, k, kg[r[0]]); }),
-      E("div", { style: { fontSize: "0.88rem", color: C.secondary, marginTop: "0.4rem" } }, x.ed ? "Corrigée · modifier" : "Corriger"));
-  };
+  var _o = usePersist("suiviOpen", { week: true }), open = _o[0], setOpen = _o[1];
+  var tog = function (k) { return function () { setOpen(function (o) { var n = Object.assign({}, o || {}); n[k] = !n[k]; return n; }); }; };
+  var d0 = new Date(); d0.setDate(d0.getDate() - 27); var lim = dayStr(d0), lim8 = addDays(w, -56);
+  var live = (p.hist || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return !o.x.rep && !o.x.off; }).reverse();
+  var all = live.filter(function (o) { return o.x.d >= lim; });
   var agg = {};
-  all.forEach(function (o) { var x = o.x; (x.log ? summarize(x.log) : (x.ex || [])).forEach(function (r) { if (r[0] === "Échauffement") return; var a = agg[r[0]] || (agg[r[0]] = [r[0], 0, 0]); a[1] += r[1]; a[2] += r[2]; }); });
+  all.forEach(function (o) { var x = o.x; (x.log ? summarize(x.log) : (x.ex || [])).forEach(function (r) { if (r[0] === "Échauffement" || r[3]) return; var a = agg[r[0]] || (agg[r[0]] = [r[0], 0, 0]); a[1] += r[1]; a[2] += r[2]; }); });
   var often = Object.keys(agg).map(function (k) { return agg[k]; }).filter(function (a) { return a[1] < a[2]; }).sort(function (a, b) { return a[1] / a[2] - b[1] / b[2]; });
-  var h = function (t) { return E("div", { style: { fontSize: "1.05rem", fontWeight: 700, margin: "1.3rem 0 0.5rem" } }, t); };
-  var thisW = all.filter(function (o) { return o.x.d >= w; }), before = all.filter(function (o) { return o.x.d < w; });
+  var thisW = live.filter(function (o) { return o.x.d >= w; });
+  var weeks = [], byW = {};
+  live.filter(function (o) { return o.x.d < w && o.x.d >= lim8; }).forEach(function (o) { var k = weekOf(o.x.d); if (!byW[k]) { byW[k] = []; weeks.push(k); } byW[k].push(o); });
+  var box = function (kids) { return E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0 1rem" } }, kids); };
+  var tw = thisW.reduce(function (a, o) { var t = sessionTotals(o.x); return [a[0] + t.done, a[1] + t.plan]; }, [0, 0]);
   return E("div", null,
-    h("Cette semaine"), thisW.length ? thisW.map(card) : E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5 } }, all.length ? "Aucune séance cette semaine." : "Aucune séance ces 4 dernières semaines. Le détail s'enregistre quand vous touchez « Fermer » à la fin d'une séance guidée : « Fait » compte, « Passer » ne compte pas."),
-    h("Charges"), E(LoadsPanel, { hist: p.hist, rules: p.rules, setRules: p.setRules, reprise: p.reprise }),
-    often.length ? h("Souvent non faits · 4 semaines") : null,
-    often.length ? E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.5rem 1rem" } }, often.map(function (r, i) { return line(r, i); })) : null,
-    before.length ? h("Semaines précédentes") : null, before.map(card));
+    E(Fold, { id: "week", title: "Cette semaine", info: thisW.length ? thisW.length + " séance" + (thisW.length > 1 ? "s" : "") + (tw[1] ? " · " + tw[0] + "/" + tw[1] + " séries" : "") : "aucune séance", open: !!(open || {}).week, onToggle: tog("week") },
+      thisW.length ? box(thisW.map(function (o, k) { return E(SessionRow, { key: o.i, o: o, first: k === 0, onEdit: p.onEdit }); }))
+        : E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5 } }, all.length ? "Aucune séance cette semaine." : "Aucune séance ces 4 dernières semaines. Le détail s'enregistre quand vous touchez « Enregistrer » à la fin d'une séance guidée : « Fait » compte, « Passer » ne compte pas.")),
+    E(Fold, { id: "loads", title: "Charges", info: "charge actuelle", open: !!(open || {}).loads, onToggle: tog("loads") },
+      E(LoadsPanel, { hist: p.hist, rules: p.rules, reprise: p.reprise })),
+    often.length ? E(Fold, { id: "often", title: "Souvent non faits", info: often.length + " exercice" + (often.length > 1 ? "s" : "") + " · 4 sem.", open: !!(open || {}).often, onToggle: tog("often") },
+      box(often.map(function (r, i) { return E(SuiviLine, { key: i, r: r }); }))) : null,
+    weeks.length ? E(Fold, { id: "past", title: "Semaines précédentes", info: weeks.length + " semaine" + (weeks.length > 1 ? "s" : ""), open: !!(open || {}).past, onToggle: tog("past") },
+      box(weeks.map(function (k, j) { return E(WeekGroup, { key: k, wk: k, items: byW[k], first: j === 0, onEdit: p.onEdit }); }))) : null);
 }
 // ─── CHARGES, RÉPÉTITIONS, PROGRESSION ───────────────────────────
 // Pas d'augmentation par défaut (kg) : dépend de la machine, réglable dans Analyse › Suivi › Charges (sport-prog).
+// Tirages et développé incliné : paliers fixes (STACK), le pas est ignoré.
 var LOADED = { latPull: 2.5, inclinePress: 2.5, rowMachine: 2.5, legCurl: 2.5, legExtIso: 2.5, tricepsCable: 2.5, straightArmPD: 2.5, reverseFly: 2.5,
   lateralRaise: 1, lateralRaiseDB: 0.5, reverseLunge: 1, rowBag: 1, hammerCurl: 1, wristRopes: 0.5, abdER: 0.25, fullCan: 0.25 };
 // Charges fixées par le kiné : notées, jamais de hausse proposée automatiquement.
@@ -3516,6 +3683,8 @@ var PROG_SEM = { latPull: 2 };
 function numOf(v) { if (v === null || v === undefined || v === "") return null; var n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; }
 function fmtKg(n) { var x = numOf(n); return x === null ? "" : String(Math.round(x * 100) / 100).replace(".", ","); }
 function targetReps(sub) { var m = /^(\d+)/.exec(String(sub || "")); return m ? +m[1] : null; }
+// Fourchette « 6–8 rép. » : haut de la fourchette, à atteindre sur toutes les séries avant une hausse (double progression)
+function topReps(sub) { var m = /^(\d+)\s*[–-]\s*(\d+)/.exec(String(sub || "")); return m ? +m[2] : null; }
 function hasLoad(s) { return !!(s && s.kind === "ex" && s.fig && LOADED[s.fig] !== undefined); }
 function hasSec(s) { return !!(s && s.kind === "ex" && s.fig && s.dur > 0); }
 function hasReps(s) { return !!(s && s.kind === "ex" && !(s.dur > 0) && targetReps(s.sub) !== null); }
@@ -3528,8 +3697,9 @@ function loadHistory(hist, id) {
     var sets = (x.log || []).filter(function (l) { return l.id === id && l.k === "ex"; });
     var ws = sets.filter(function (l) { return l.ok && numOf(l.w) !== null; }).map(function (l) { return numOf(l.w); });
     if (!ws.length) return;
-    var ok = sets.every(function (l) { return l.ok && (l.tr == null || numOf(l.r) === null || numOf(l.r) >= l.tr); });
-    out.push({ d: x.d, w: Math.max.apply(null, ws), ok: ok });
+    var prog = sets.filter(function (l) { return !l.x; });   // séries ajoutées hors programme : comptent pour la charge, pas pour la hausse
+    var ok = prog.length > 0 && prog.every(function (l) { var need = l.tx != null ? l.tx : l.tr; return l.ok && (need == null || numOf(l.r) === null || numOf(l.r) >= need); });
+    out.push({ d: x.d, w: Math.max.apply(null, ws), ok: ok, sets: sets, h: (hist || []).indexOf(x) });
   });
   return out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
 }
@@ -3540,7 +3710,7 @@ function progInfo(hist, id, rules) {
   var last = h[h.length - 1], cur = last.w, since = last.d;
   for (var i = h.length - 1; i >= 0 && h[i].w === cur; i--) since = h[i].d;
   var from = addDays(since, sem * 7), today = dayStr(new Date());
-  return { cur: cur, since: since, next: Math.round((cur + pas) * 100) / 100, from: from, ok: last.ok, due: !KINE_FIXED[id] && last.ok && today >= from, pas: pas, sem: sem, n: h.length, fixed: !!KINE_FIXED[id] };
+  return { cur: cur, since: since, next: upLoad(id, cur, pas, rules), from: from, ok: last.ok, due: !KINE_FIXED[id] && last.ok && today >= from, pas: pas, sem: sem, n: h.length, fixed: !!KINE_FIXED[id], stack: !!stackFor(id, rules) };
 }
 // Valeurs proposées pour l'étape i : charge déjà utilisée dans la séance, sinon celle de la règle ; répétitions prévues.
 function defaultVals(steps, vals, i, hist, rules, reprise) {
@@ -3580,13 +3750,16 @@ function buildLog(steps, status, vals, hist, rules, reprise) {
     out.push({ id: s.fig || null, n: s.kind === "warmup" ? "Échauffement" : s.title, g: s.group || "", t: s.title, k: s.kind, p: s.pos || "", ok: ok ? 1 : 0,
       w: hasLoad(s) ? numOf(v.w) : null, r: hasReps(s) ? numOf(v.r) : null, tr: hasReps(s) ? targetReps(s.sub) : null,
       s: hasSec(s) ? numOf(v.s) : null, ts: hasSec(s) ? s.dur : null });
+    if (hasReps(s) && topReps(s.sub) !== null) out[out.length - 1].tx = topReps(s.sub);
   });
   return out;
 }
 // Résumé [[nom, faites, prévues]] (échauffement regroupé)
+// Séries ajoutées hors programme (x = 1) : ligne à part « … · hors programme », 4e valeur = 1.
+function sumKey(l) { return l.x ? l.n + " · hors programme" : l.n; }
 function summarize(log) {
   var m = {}, order = [];
-  (log || []).forEach(function (l) { if (!m[l.n]) { m[l.n] = [l.n, 0, 0]; order.push(l.n); } m[l.n][2]++; if (l.ok) m[l.n][1]++; });
+  (log || []).forEach(function (l) { var k = sumKey(l); if (!m[k]) { m[k] = l.x ? [k, 0, 0, 1] : [k, 0, 0]; order.push(k); } m[k][2]++; if (l.ok) m[k][1]++; });
   return order.map(function (k) { return m[k]; });
 }
 
@@ -3594,7 +3767,7 @@ function summarize(log) {
 function NumField(p) {
   var E = React.createElement, step = p.step || 1;
   var b = function (t, d) {
-    return E("button", { "aria-label": t === "+" ? "Plus" : "Moins", onClick: function () { var n = numOf(p.value); n = Math.max(0, Math.round(((n === null ? 0 : n) + d) * 100) / 100); p.onChange(n); },
+    return E("button", { "aria-label": t === "+" ? "Plus" : "Moins", onClick: function () { var n = numOf(p.value); n = p.stack ? stepStack(n, d, p.stack) : Math.max(0, Math.round(((n === null ? 0 : n) + d) * 100) / 100); p.onChange(n); },
       style: { width: 44, height: 44, borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: "1.3rem", lineHeight: 1, color: C.text } }, t === "+" ? "+" : "−");
   };
   return E("div", { "data-field": p.name, style: { display: "flex", alignItems: "center", gap: "0.45rem" } },
@@ -3615,9 +3788,9 @@ function SetInputs(p) {
     : pi.fixed ? "Charge fixée par le kiné. Dernière : " + fmtKg(pi.cur) + " kg."
     : p.reprise ? "Mode reprise : la charge suit la phase. Dernière : " + fmtKg(pi.cur) + " kg."
     : pi.due ? "Hausse prévue : " + fmtKg(pi.next) + " kg (dernière : " + fmtKg(pi.cur) + " kg)."
-    : "Dernière : " + fmtKg(pi.cur) + " kg. " + (pi.ok ? "Hausse à " + fmtKg(pi.next) + " kg à partir du " + fmtDay(pi.from) + "." : "Hausse quand toutes les séries sont faites.");
+    : "Dernière : " + fmtKg(pi.cur) + " kg. " + (pi.ok ? "Hausse à " + fmtKg(pi.next) + " kg à partir du " + fmtDay(pi.from) + "." : topReps(s.sub) !== null ? "Hausse quand toutes les séries sont à " + topReps(s.sub) + " reps." : "Hausse quand toutes les séries sont faites.");
   return E("div", { "data-setinputs": "1", style: { marginTop: "1rem", padding: "0.8rem", background: C.card, border: "1px solid " + C.border, borderRadius: 14, display: "grid", gap: "0.6rem" } },
-    hasLoad(s) ? E(NumField, { name: "w", label: "Charge", unit: "kg", step: (pi && pi.pas) || LOADED[s.fig], value: v.w, onChange: set("w") }) : null,
+    hasLoad(s) ? E(NumField, { name: "w", label: "Charge", unit: "kg", step: (pi && pi.pas) || LOADED[s.fig], stack: stackFor(s.fig, p.rules), value: v.w, onChange: set("w") }) : null,
     hasReps(s) ? E(NumField, { name: "r", label: "Répétitions", step: 1, value: v.r, onChange: set("r") }) : null,
     hasSec(s) ? E(NumField, { name: "s", label: "Temps tenu", unit: "s", step: 5, value: v.s, onChange: set("s") }) : null,
     hint ? E("div", { style: { fontSize: "0.85rem", color: C.muted, lineHeight: 1.4 } }, hint) : null);
@@ -3641,8 +3814,10 @@ function ExLog(p) {
   var E = React.createElement, e = p.e, log = p.log;
   var _a = useState(false), open = _a[0], setOpen = _a[1];
   var warm = !e.n, course = !!e.n && /^(Marche|Course)$/.test(e.n);
-  var canKg = function (l) { return l.k === "ex" && l.id && LOADED[l.id] !== undefined; };
-  var withNum = e.rows.some(function (i) { return canKg(log[i]) || log[i].tr != null || log[i].ts != null; });
+  var canKg = function (l) { return l.x ? !!l.xk : l.k === "ex" && l.id && LOADED[l.id] !== undefined; };
+  var hasR = function (l) { return l.tr != null || !!l.xr; }, hasS = function (l) { return l.ts != null || !!l.xs; };
+  var withNum = e.rows.some(function (i) { return canKg(log[i]) || hasR(log[i]) || hasS(log[i]); });
+  var isNew = !!p.onRemove && e.rows.every(function (i) { return log[i]._new; });
   var done = e.rows.filter(function (i) { return log[i].ok; }).length;
   var kgs = e.rows.map(function (i) { return numOf(log[i].w); }).filter(function (v) { return v !== null; });
   var label = function (i, k) { return warm ? (log[i].t && log[i].t !== "Échauffement" ? log[i].t : "Étape " + (k + 1)) : (course ? e.n + " " : "Série ") + (k + 1); };
@@ -3651,24 +3826,25 @@ function ExLog(p) {
   return E("div", { "data-exlog": e.n || "Échauffement", style: { borderTop: p.first ? "none" : "1px solid " + C.border, padding: "0.6rem 0" } },
     e.n ? E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.45rem" } },
       E("span", { style: { fontWeight: 600, fontSize: "1rem" } }, e.n),
-      E("span", { style: { fontSize: "0.88rem", color: C.muted, whiteSpace: "nowrap" } }, done + " sur " + e.rows.length + (kgs.length ? " · " + fmtKg(Math.max.apply(null, kgs)) + " kg" : ""))) : null,
+      E("span", { style: { fontSize: "0.88rem", color: C.muted, whiteSpace: "nowrap" } }, done + " sur " + e.rows.length + (kgs.length ? " · " + fmtKg(Math.max.apply(null, kgs)) + " kg" : ""),
+        isNew ? E("button", { "data-remove-ex": e.n, onClick: function () { p.onRemove(e.rows); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.88rem", fontWeight: 600, padding: "0 0 0 0.6rem" } }, "Retirer") : null)) : null,
     E("div", { style: { display: warm ? "grid" : "flex", flexWrap: "wrap", gap: "0.45rem" } }, e.rows.map(function (i, k) {
       var on = !!log[i].ok;
       return E("button", { key: i, "data-edit-ok": i, "aria-pressed": on ? "true" : "false", onClick: function () { p.onToggle(i); },
         style: { minHeight: 44, padding: "0.4rem 0.85rem", borderRadius: warm ? 12 : 999, border: "1px solid " + (on ? C.primary : C.border), background: on ? C.primary : C.card, color: on ? "#fff" : C.muted, fontSize: "0.92rem", fontWeight: 600, textAlign: "left", lineHeight: 1.3 } },
         E("span", { "data-edit-label": i }, (on ? "✓ " : "") + label(i, k)));
     })),
-    withNum ? E("button", { "data-edit-detail": "1", onClick: function () { setOpen(!open); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.9rem", fontWeight: 600, padding: "0.55rem 0 0.1rem" } }, e.rows.some(function (i) { return log[i].ts != null; }) ? (open ? "Masquer le temps tenu" : "Temps tenu") : open ? "Masquer charges et répétitions" : "Charges et répétitions") : null,
+    withNum ? E("button", { "data-edit-detail": "1", onClick: function () { setOpen(!open); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.9rem", fontWeight: 600, padding: "0.55rem 0 0.1rem" } }, e.rows.some(function (i) { return hasS(log[i]); }) ? (open ? "Masquer le temps tenu" : "Temps tenu") : open ? "Masquer charges et répétitions" : "Charges et répétitions") : null,
     withNum && open ? E("div", { style: { marginTop: "0.3rem" } }, e.rows.map(function (i, k) {
       var l = log[i];
       return E("div", { key: i, "data-edit-row": i, style: { display: "flex", alignItems: "center", gap: "0.45rem", padding: "0.25rem 0" } },
         E("span", { style: { flex: 1, fontSize: "0.92rem", color: l.ok ? C.text : C.dim } }, label(i, k)),
         canKg(l) ? E("input", { "data-edit-w": i, value: shown(l.w), inputMode: "decimal", placeholder: "kg", "aria-label": "Charge, " + label(i, k), onChange: function (ev) { p.onSet(i, "w", ev.target.value.replace(/[^\d.,]/g, "") || null); }, style: small }) : null,
         canKg(l) ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "kg") : null,
-        l.tr != null ? E("input", { "data-edit-r": i, value: shown(l.r), inputMode: "numeric", placeholder: String(l.tr), "aria-label": "Répétitions, " + label(i, k), onChange: function (ev) { p.onSet(i, "r", ev.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
-        l.tr != null ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "rép.") : null,
-        l.ts != null ? E("input", { "data-edit-s": i, value: shown(l.s), inputMode: "numeric", placeholder: String(l.ts), "aria-label": "Temps tenu, " + label(i, k), onChange: function (ev) { p.onSet(i, "s", ev.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
-        l.ts != null ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "s") : null);
+        hasR(l) ? E("input", { "data-edit-r": i, value: shown(l.r), inputMode: "numeric", placeholder: l.tr != null ? String(l.tr) : "", "aria-label": "Répétitions, " + label(i, k), onChange: function (ev) { p.onSet(i, "r", ev.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
+        hasR(l) ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "rép.") : null,
+        hasS(l) ? E("input", { "data-edit-s": i, value: shown(l.s), inputMode: "numeric", placeholder: l.ts != null ? String(l.ts) : "", "aria-label": "Temps tenu, " + label(i, k), onChange: function (ev) { p.onSet(i, "s", ev.target.value.replace(/[^\d]/g, "") || null); }, style: small }) : null,
+        hasS(l) ? E("span", { style: { fontSize: "0.85rem", color: C.muted } }, "s") : null);
     })) : null);
 }
 function LogView(p) {
@@ -3679,8 +3855,53 @@ function LogView(p) {
       E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "0.2rem" } },
         E("span", { style: { fontWeight: 700, fontSize: "1.05rem" } }, b.g),
         E("span", { style: { fontSize: "0.88rem", color: C.muted } }, done + " sur " + tot)),
-      b.ex.map(function (e, ek) { return E(ExLog, { key: ek, e: e, log: log, first: ek === 0, onToggle: p.onToggle, onSet: p.onSet }); }));
-  }));
+      b.ex.map(function (e, ek) { return E(ExLog, { key: ek, e: e, log: log, first: ek === 0, onToggle: p.onToggle, onSet: p.onSet, onRemove: p.onRemove }); }));
+  }), p.onAdd ? E(AddExercise, { onAdd: p.onAdd }) : null);
+}
+// Ajout d'un exercice fait mais non prévu : exercice de l'appli ou nom libre, séries, charge, reps ou temps.
+// Lignes du journal marquées x = 1 (bloc « Hors programme ») ; xk / xr / xs = champs charge / reps / temps.
+function AddExercise(p) {
+  var E = React.createElement;
+  var _o = useState(false), open = _o[0], setOpen = _o[1];
+  var _e = useState(""), ex = _e[0], setEx = _e[1];
+  var _n = useState(""), name = _n[0], setName = _n[1];
+  var _m = useState("r"), mode = _m[0], setMode = _m[1];
+  var _c = useState(3), nb = _c[0], setNb = _c[1];
+  var _w = useState(null), w = _w[0], setW = _w[1];
+  var _v = useState(10), val = _v[0], setVal = _v[1];
+  var other = ex === "__autre", kgOk = other || LOADED[ex] !== undefined;
+  var ids = Object.keys(EX).filter(function (id) { return EX[id] && EX[id].name; }).sort(function (a, b) { return EX[a].name.localeCompare(EX[b].name, "fr"); });
+  var lbl = { fontSize: "0.85rem", color: C.muted };
+  var field = { width: "100%", boxSizing: "border-box", height: 44, padding: "0 0.6rem", fontSize: "1rem", border: "1px solid " + C.border, borderRadius: 12, background: C.card, color: C.text };
+  var chip = function (on, label, f) { return E("button", { key: label, onClick: f, style: { minHeight: 36, padding: "0.35rem 0.8rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.88rem", fontWeight: 600 } }, label); };
+  var reset = function () { setOpen(false); setEx(""); setName(""); setMode("r"); setNb(3); setW(null); setVal(10); };
+  var ready = ex && (!other || name.trim()) && numOf(nb) >= 1;
+  var add = function () {
+    if (!ready) return;
+    var n = other ? name.trim() : exName(ex), rows = [], wk = kgOk ? numOf(w) : null;
+    for (var i = 0; i < Math.min(20, Math.round(numOf(nb))); i++) {
+      var l = { id: other ? null : ex, n: n, g: "Hors programme", t: n, k: "ex", p: "", ok: 1, x: 1, w: wk, r: mode === "r" ? numOf(val) : null, tr: null, s: mode === "s" ? numOf(val) : null, ts: null };
+      if (kgOk) l.xk = 1; if (mode === "r") l.xr = 1; else l.xs = 1;
+      rows.push(l);
+    }
+    p.onAdd(rows); reset();
+  };
+  if (!open) return E("button", { "data-add-ex": "1", onClick: function () { setOpen(true); }, style: { width: "100%", minHeight: 48, borderRadius: 14, border: "1px dashed " + C.border, background: C.card, color: C.secondary, fontSize: "1rem", fontWeight: 600, marginBottom: "0.8rem" } }, "+ Ajouter un exercice non prévu");
+  return E("div", { "data-add-form": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem", marginBottom: "0.8rem", display: "grid", gap: "0.6rem" } },
+    E("div", { style: { fontWeight: 700, fontSize: "1.05rem" } }, "Exercice non prévu"),
+    E("label", { style: { display: "grid", gap: 4 } }, E("span", { style: lbl }, "Exercice"),
+      E("select", { "data-add-select": "1", value: ex, onChange: function (ev) { setEx(ev.target.value); }, style: field },
+        [E("option", { key: "", value: "" }, "Choisir…")].concat(ids.map(function (id) { return E("option", { key: id, value: id }, EX[id].name); }), [E("option", { key: "__autre", value: "__autre" }, "Autre (nom libre)")]))),
+    other ? E("input", { "data-add-name": "1", value: name, placeholder: "Nom de l'exercice", "aria-label": "Nom de l'exercice", onChange: function (ev) { setName(ev.target.value); }, style: field }) : null,
+    E("div", { style: { display: "flex", gap: "0.4rem", alignItems: "center", flexWrap: "wrap" } }, E("span", { style: Object.assign({}, lbl, { width: 70 }) }, "Mesure"),
+      chip(mode === "r", "Répétitions", function () { setMode("r"); setVal(10); }), chip(mode === "s", "Temps", function () { setMode("s"); setVal(30); })),
+    E(NumField, { name: "add-n", label: "Séries", step: 1, value: nb, onChange: setNb }),
+    kgOk ? E(NumField, { name: "add-w", label: other ? "Charge (facultatif)" : "Charge", unit: "kg", step: LOADED[ex] || 2.5, value: w, onChange: setW }) : null,
+    E(NumField, { name: "add-v", label: mode === "r" ? "Répétitions" : "Temps tenu", unit: mode === "s" ? "s" : "", step: mode === "s" ? 5 : 1, value: val, onChange: setVal }),
+    E("div", { style: { fontSize: "0.8rem", color: C.dim, lineHeight: 1.4 } }, "Chaque série reçoit ces valeurs ; corrigez-les ensuite une par une dans « Charges et répétitions »."),
+    E("div", { style: { display: "flex", gap: "0.5rem" } },
+      E("button", { onClick: reset, style: { flex: 1, minHeight: 48, borderRadius: 12, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: "1rem", fontWeight: 600 } }, "Annuler"),
+      E("button", { "data-add-ok": "1", onClick: add, disabled: !ready, style: { flex: 2, minHeight: 48, borderRadius: 12, border: "none", background: ready ? C.primary : "#e5e5ea", color: ready ? "#fff" : C.dim, fontSize: "1rem", fontWeight: 700 } }, "Ajouter")));
 }
 
 // Correction d'une séance après coup (même écran que le bilan de fin de séance)
@@ -3695,7 +3916,9 @@ function SessionEditor(p) {
     if (n.ok) { var d = logDefault(L, j, p.hist, p.rules); if (numOf(n.w) === null && d.w !== null) n.w = d.w; if (numOf(n.r) === null && d.r !== null) n.r = d.r; if (numOf(n.s) === null && d.s !== null) n.s = d.s; }
     return n; }); }); };
   var title = (x.s === "K" ? "Séance kiné" : "Séance " + (x.slot + 1)) + " · " + fmtDay(x.d);
-  var save = function () { p.onSave(log.map(function (l) { var n = Object.assign({}, l); n.w = numOf(l.w); n.r = numOf(l.r); if (l.ts != null) n.s = numOf(l.s); return n; })); };
+  var save = function () { p.onSave(log.map(function (l) { var n = Object.assign({}, l); delete n._new; n.w = numOf(l.w); n.r = numOf(l.r); if (l.ts != null || l.xs) n.s = numOf(l.s); return n; })); };
+  var addRows = function (rows) { setLog(function (L) { return (L || []).concat(rows.map(function (r) { return Object.assign({ _new: 1 }, r); })); }); };
+  var removeRows = function (rows) { setLog(function (L) { var n = L.filter(function (l, j) { return rows.indexOf(j) < 0; }); return n.length ? n : x.log ? n : null; }); };
   return E("div", { "data-editor": "1", style: { position: "fixed", inset: 0, zIndex: 60, background: C.bg, color: C.text, display: "flex", flexDirection: "column", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" } },
     E("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.4rem 1rem", borderBottom: "1px solid " + C.border, background: C.card } },
       E("button", { onClick: p.onClose, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", padding: "0.7rem 0" } }, "Annuler"),
@@ -3703,38 +3926,76 @@ function SessionEditor(p) {
       log ? E("button", { onClick: save, style: { background: "none", border: "none", color: C.secondary, fontSize: "1rem", fontWeight: 700, padding: "0.7rem 0" } }, "Enregistrer") : E("span", { style: { width: 60 } })),
     E("div", { style: { flex: 1, overflowY: "auto", padding: "1rem 1rem 2rem" } },
       log ? E("div", { style: { fontSize: "0.92rem", color: C.muted, marginBottom: "0.8rem", lineHeight: 1.45 } }, (x.log ? "" : "Toutes les séries prévues sont marquées faites, avec vos charges habituelles. ") + "Touchez une série pour la marquer faite ou non. « Charges et répétitions » pour corriger les valeurs.") : null,
-      !log ? E("div", { style: { color: C.muted, lineHeight: 1.5, padding: "1rem 0" } }, "Cette séance a été cochée à la main. Pour en saisir le détail, choisissez d'abord " + (x.s === "K" ? "la séance kiné" : "la séance " + (x.slot + 1)) + (x.m === "maison" ? " (maison)" : " (salle)") + " sur l'accueil, puis revenez ici.")
-        : E(LogView, { log: log, onToggle: toggle, onSet: upd })));
+      !log ? E("div", null, E("div", { style: { color: C.muted, lineHeight: 1.5, padding: "1rem 0" } }, "Cette séance a été cochée à la main. Pour en saisir le détail, choisissez d'abord " + (x.s === "K" ? "la séance kiné" : "la séance " + (x.slot + 1)) + (x.m === "maison" ? " (maison)" : " (salle)") + " sur l'accueil, puis revenez ici. Vous pouvez aussi y ajouter des exercices faits."), E(AddExercise, { onAdd: addRows }))
+        : E(LogView, { log: log, onToggle: toggle, onSet: upd, onAdd: addRows, onRemove: removeRows })));
 }
 
-// Fiche « Charges » : charge actuelle, prochaine hausse, règle réglable (pas selon la machine, délai)
+// Fiche « Charges » (Suivi) : une ligne par exercice (charge + état en un mot), détail au toucher.
+// Exercices faits ces 4 dernières semaines ; « Voir tout » pour les autres. Règles : Réglages › Charges et paliers.
 function LoadsPanel(p) {
   var E = React.createElement;
   var _a = useState(null), open = _a[0], setOpen = _a[1];
+  var _b = useState(false), allOn = _b[0], setAll = _b[1];
+  var lim = addDays(dayStr(new Date()), -28);
   var ids = Object.keys(LOADED).filter(function (id) { return loadHistory(p.hist, id).length || startLoad(id, p.rules) !== null; });
-  var chip = function (on, label, f) { return E("button", { key: label, onClick: f, style: { padding: "0.35rem 0.65rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, label); };
-  var setRule = function (id, k, v) { p.setRules(function (r) { var n = Object.assign({}, r || {}); n[id] = Object.assign({}, n[id] || {}); n[id][k] = v; return n; }); };
+  var recent = ids.filter(function (id) { var h = loadHistory(p.hist, id); return h.length && h[h.length - 1].d >= lim; });
+  if (!recent.length) recent = ids;
+  var shown = allOn ? ids : recent;
   if (!ids.length) return E("div", { style: { color: C.muted, fontSize: "0.95rem", lineHeight: 1.5 } }, "Les charges apparaîtront ici dès que vous les aurez saisies pendant une séance.");
-  return E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.2rem 1rem" } }, ids.map(function (id, k) {
-    var w0 = startLoad(id, p.rules), r0 = (p.rules || {})[id] || {};
-    var pi = progInfo(p.hist, id, p.rules) || { cur: w0, pas: r0.pas || LOADED[id] || 2.5, sem: r0.sem || PROG_SEM[id] || 2, none: true };
+  return E("div", { style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0 1rem" } }, shown.map(function (id, k) {
+    var w0 = startLoad(id, p.rules);
+    var pi = progInfo(p.hist, id, p.rules) || { cur: w0, none: true };
+    var word = pi.none ? "départ" : KINE_FIXED[id] ? "kiné" : p.reprise ? "reprise" : pi.due ? "hausse" : "rester";
     var line = pi.none ? "Charge de départ · aucune séance enregistrée" : KINE_FIXED[id] ? "Charge fixée par le kiné" : p.reprise ? "Mode reprise : la charge suit la phase." : pi.due ? "Hausse à " + fmtKg(pi.next) + " kg à la prochaine séance" : pi.ok ? "Hausse à " + fmtKg(pi.next) + " kg à partir du " + fmtDay(pi.from) : "Rester à " + fmtKg(pi.cur) + " kg : finir toutes les séries d'abord";
-    return E("div", { key: id, "data-load": id, style: { padding: "0.7rem 0", borderTop: k ? "1px solid " + C.border : "none" } },
-      E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" } },
-        E("span", { style: { fontWeight: 700 } }, exName(id)),
-        E("span", { style: { fontWeight: 700, fontVariantNumeric: "tabular-nums" } }, fmtKg(pi.cur) + " kg")),
-      E("div", { style: { fontSize: "0.88rem", color: pi.due && !p.reprise ? C.primary : C.muted, marginTop: 2 } }, line),
-      !pi.none && w0 !== null ? E("div", { style: { fontSize: "0.85rem", color: C.dim, marginTop: 2 } }, "Départ : " + fmtKg(w0) + " kg") : null,
-      E("button", { onClick: function () { setOpen(open === id ? null : id); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.88rem", padding: "0.3rem 0 0" } },
-        "+" + fmtKg(pi.pas) + " kg toutes les " + pi.sem + " semaines minimum · " + (open === id ? "Fermer" : "Régler")),
-      open === id ? E("div", { "data-rule": id, style: { marginTop: "0.5rem", display: "grid", gap: "0.5rem" } },
-        E(NumField, { name: "w0", label: "Charge de départ", unit: "kg", step: pi.pas, value: w0, onChange: function (v) { setRule(id, "w0", numOf(v)); } }),
-        E("div", { style: { display: "flex", gap: "0.35rem", flexWrap: "wrap", alignItems: "center" } }, E("span", { style: { fontSize: "0.85rem", color: C.muted, width: 70 } }, "Pas"),
-          [0.5, 1, 1.25, 2, 2.5, 5].map(function (v) { return chip(pi.pas === v, fmtKg(v) + " kg", function () { setRule(id, "pas", v); }); })),
-        E("div", { style: { display: "flex", gap: "0.35rem", flexWrap: "wrap", alignItems: "center" } }, E("span", { style: { fontSize: "0.85rem", color: C.muted, width: 70 } }, "Délai"),
-          [1, 2, 3, 4].map(function (v) { return chip(pi.sem === v, v + " sem.", function () { setRule(id, "sem", v); }); })),
-        E("div", { style: { fontSize: "0.8rem", color: C.dim, lineHeight: 1.4 } }, "Le pas dépend de la machine (plus petite plaque disponible).")) : null);
-  }));
+    var on = open === id;
+    return E("div", { key: id, "data-load": id, style: { borderTop: k ? "1px solid " + C.border : "none" } },
+      E("button", { "aria-expanded": on ? "true" : "false", onClick: function () { setOpen(on ? null : id); }, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", background: "none", border: "none", padding: "0.7rem 0", color: C.text, textAlign: "left" } },
+        E("span", { style: { fontWeight: 600 } }, exName(id)),
+        E("span", { style: { whiteSpace: "nowrap" } },
+          E("span", { "data-load-word": word, style: { fontSize: "0.82rem", color: word === "hausse" ? C.primary : C.muted, fontWeight: word === "hausse" ? 700 : 400, marginRight: 8 } }, word),
+          E("span", { style: { fontWeight: 700, fontVariantNumeric: "tabular-nums" } }, fmtKg(pi.cur) + " kg"), CHEV(on))),
+      on ? E("div", { style: { paddingBottom: "0.7rem", marginTop: "-0.3rem" } },
+        E("div", { style: { fontSize: "0.88rem", color: pi.due && !p.reprise ? C.primary : C.muted } }, line),
+        !pi.none && w0 !== null ? E("div", { style: { fontSize: "0.85rem", color: C.dim, marginTop: 2 } }, "Départ : " + fmtKg(w0) + " kg") : null) : null);
+  }), shown.length < ids.length || allOn ? E("button", { onClick: function () { setAll(!allOn); }, style: { display: "block", background: "none", border: "none", color: C.secondary, fontSize: "0.9rem", fontWeight: 600, padding: "0.6rem 0", borderTop: "1px solid " + C.border, width: "100%", textAlign: "left" } }, allOn ? "Seulement les 4 dernières semaines" : "Voir tout (" + ids.length + ")") : null,
+    E("div", { style: { fontSize: "0.82rem", color: C.dim, padding: "0.5rem 0 0.7rem", borderTop: "1px solid " + C.border } }, "Paliers, pas et délai entre deux hausses : Réglages › Charges et paliers."));
+}
+// Réglages › Charges et paliers : une ligne par exercice à charge, dépliable.
+function LoadRules(p) {
+  var E = React.createElement;
+  var _a = useState(null), open = _a[0], setOpen = _a[1];
+  var setRule = function (id, k, v) { p.setRules(function (r) { var n = Object.assign({}, r || {}); n[id] = Object.assign({}, n[id] || {}); n[id][k] = v; return n; }); };
+  return E("div", { "data-loadrules": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem 0.3rem", marginBottom: "0.8rem" } },
+    E("div", { style: { fontWeight: 700, fontSize: "1.05rem" } }, "Charges et paliers"),
+    E("div", { style: { fontSize: "0.82rem", color: C.dim, margin: "0.3rem 0 0.2rem", lineHeight: 1.4 } }, "Paliers de chaque machine (ou pas d'augmentation), délai minimum entre deux hausses et charge de départ."),
+    Object.keys(LOADED).map(function (id, k) { return E(LoadRule, { key: id, id: id, first: k === 0, open: open === id, onToggle: function () { setOpen(open === id ? null : id); }, rules: p.rules, setRule: setRule }); }));
+}
+function LoadRule(p) {
+  var E = React.createElement, id = p.id, r0 = (p.rules || {})[id] || {};
+  var list = stackFor(id, p.rules), pas = r0.pas || LOADED[id] || 2.5, sem = r0.sem || PROG_SEM[id] || 2, w0 = startLoad(id, p.rules);
+  var _t = useState(list ? list.map(fmtKg).join(" ") : ""), txt = _t[0], setTxt = _t[1];
+  var parsed = parseStack(txt);
+  var chip = function (on, label, f) { return E("button", { key: label, onClick: f, style: { minHeight: 36, padding: "0.35rem 0.7rem", borderRadius: 999, border: "1px solid " + (on ? C.text : C.border), background: on ? C.text : C.card, color: on ? "#fff" : C.text, fontSize: "0.85rem", fontWeight: 600 } }, label); };
+  var lab = function (t) { return E("span", { style: { fontSize: "0.85rem", color: C.muted, width: 70 } }, t); };
+  var rowS = { display: "flex", gap: "0.35rem", flexWrap: "wrap", alignItems: "center" };
+  var useStack = function () { var l = list || STACK.slice(); setTxt(l.map(fmtKg).join(" ")); p.setRule(id, "stack", l); };
+  var summary = (list ? "Paliers " + fmtKg(list[0]) + " à " + fmtKg(list[list.length - 1]) + " kg" : "+" + fmtKg(pas) + " kg") + " · " + sem + " sem.";
+  return E("div", { "data-rule-row": id, style: { borderTop: p.first ? "none" : "1px solid " + C.border, padding: "0.55rem 0" } },
+    E("button", { onClick: p.onToggle, "aria-expanded": p.open ? "true" : "false", style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", background: "none", border: "none", padding: "0.2rem 0", color: C.text, textAlign: "left" } },
+      E("span", { style: { fontWeight: 600, fontSize: "0.98rem" } }, exName(id)),
+      E("span", { style: { fontSize: "0.85rem", color: C.muted, whiteSpace: "nowrap" } }, summary, E("span", { "aria-hidden": "true", style: { color: C.dim, marginLeft: 6 } }, p.open ? "▾" : "›"))),
+    p.open ? E("div", { "data-rule": id, style: { marginTop: "0.5rem", display: "grid", gap: "0.55rem" } },
+      E("div", { style: rowS }, lab("Hausse"), chip(!!list, "Paliers de la machine", useStack), chip(!list, "Pas fixe", function () { p.setRule(id, "stack", false); })),
+      list ? E("div", null,
+        E("input", { "data-stack-input": id, value: txt, inputMode: "text", autoComplete: "off", "aria-label": "Paliers de " + exName(id) + ", en kg, séparés par des espaces",
+          onChange: function (ev) { var v = ev.target.value; setTxt(v); var l = parseStack(v); if (l.length >= 2) p.setRule(id, "stack", l); },
+          style: { width: "100%", boxSizing: "border-box", height: 44, padding: "0 0.7rem", fontSize: "1rem", border: "1px solid " + C.border, borderRadius: 12, background: C.card, color: C.text } }),
+        E("div", { style: { fontSize: "0.8rem", color: parsed.length >= 2 ? C.dim : C.red, marginTop: 4, lineHeight: 1.4 } },
+          parsed.length >= 2 ? parsed.length + " paliers, en kg, séparés par des espaces." : "Indiquez au moins 2 paliers, séparés par des espaces."),
+        E("button", { onClick: function () { setTxt(STACK.join(" ")); p.setRule(id, "stack", STACK.slice()); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.85rem", fontWeight: 600, padding: "0.3rem 0 0" } }, "Reprendre les paliers des tirages (9 à 72 kg)"))
+        : E("div", { style: rowS }, lab("Pas"), [0.25, 0.5, 1, 1.25, 2, 2.5, 5].map(function (v) { return chip(pas === v, fmtKg(v) + " kg", function () { p.setRule(id, "pas", v); }); })),
+      E("div", { style: rowS }, lab("Délai"), [1, 2, 3, 4].map(function (v) { return chip(sem === v, v + " sem.", function () { p.setRule(id, "sem", v); }); })),
+      E(NumField, { name: "w0", label: "Charge de départ", unit: "kg", step: pas, stack: list, value: w0, onChange: function (v) { p.setRule(id, "w0", numOf(v)); } })) : null);
 }
 
 // ─── SAUVEGARDE ET RÉCUPÉRATION DES DONNÉES ──────────────────────
@@ -3900,6 +4161,7 @@ function App() {
   const baseTime = cfg.baseTime + (t4 ? 10 : 0) + (hasCardio ? 20 : 0) + (latS2Active ? 8 : 0);
   const [restSec, setRestSec] = usePersist("restSec", 0);
   const [circuit, setCircuit] = usePersist("circuit", true);
+  const [prepSec, setPrepSec] = usePersist("prep", 5);   // décompte avant un exercice chronométré (0 = aucun)
   const [courseEtape, setCourseEtape] = usePersist("course", 0);
   const [backupAt, setBackupAt] = usePersist("backupAt", null);
   const [editIdx, setEditIdx] = useState(null);
@@ -4033,7 +4295,7 @@ function App() {
       padding: "0 1.12rem",
       maxWidth: 720
     }
-  }, (tab === "seances" || tab === "reglages") && /*#__PURE__*/React.createElement(React.Fragment, null, tab === "reglages" && React.createElement(GuidedSettings, { circuit: circuit, setCircuit: setCircuit, rest: restSec, setRest: setRestSec }), tab === "reglages" && ( React.createElement(ReprisePanel, { kine: kineN, setKine: function(n){ setKineN(n); setSlotIdx(0); }, reprise: reprise, setReprise: chooseReprise, phase: reprisePhase, setPhase: choosePhase })), tab === "reglages" && ( /*#__PURE__*/React.createElement("div", {
+  }, (tab === "seances" || tab === "reglages") && /*#__PURE__*/React.createElement(React.Fragment, null, tab === "reglages" && React.createElement(GuidedSettings, { circuit: circuit, setCircuit: setCircuit, rest: restSec, setRest: setRestSec, prep: prepSec, setPrep: setPrepSec }), tab === "reglages" && React.createElement(LoadRules, { rules: rules, setRules: setRules }), tab === "reglages" && ( React.createElement(ReprisePanel, { kine: kineN, setKine: function(n){ setKineN(n); setSlotIdx(0); }, reprise: reprise, setReprise: chooseReprise, phase: reprisePhase, setPhase: choosePhase })), tab === "reglages" && ( /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexDirection: "column",
@@ -4198,7 +4460,7 @@ function App() {
       onStart: function () { setRunning(true); },
       opt: t4Optional && t4Plan ? { g: String(t4Plan.label).split(" · ")[0], on: !!opt4, names: (t4Plan.exercises || []).map(function (e) { return exName(e.ex); }), toggle: function () { setOpt4(!opt4); } } : null }),
     seance === "K" && React.createElement(CourseCard, { etape: courseEtape, setEtape: setCourseEtape, hist: hist }),
-    running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, askKnee: seance === "K", onClose: function () { setRunning(false); }, onFinish: markDone }),
+    running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, prep: prepSec, askKnee: seance === "K", onClose: function () { setRunning(false); }, onFinish: markDone }),
     React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone, onEdit: function () { setEditIdx(hist.indexOf(doneThisWeek(hist, slotIdx))); } }),
     React.createElement(BackupReminder, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }),
     React.createElement(RehabLink, { onOpen: function () { setTab("rehab"); window.scrollTo(0, 0); } }),
@@ -4346,11 +4608,11 @@ function App() {
     style: {
       color: C.text
     }
-  }, "2."), " +2,5 kg (gros) ou +1,25 kg (isolation) \u2192 ", /*#__PURE__*/React.createElement("strong", {
+  }, "2."), " palier suivant (machines) ou +2,5 kg (gros) / +1,25 kg (isolation) \u2192 ", /*#__PURE__*/React.createElement("strong", {
     style: {
       color: C.text
     }
-  }, "3."), " Reprendre \xE0 5 reps si besoin \u2192 ", /*#__PURE__*/React.createElement("strong", {
+  }, "3."), " Reprendre avec moins de reps (souvent 4), puis remonter \xE0 6 \u2192 ", /*#__PURE__*/React.createElement("strong", {
     style: {
       color: C.text
     }
@@ -4692,7 +4954,7 @@ function App() {
       textAlign: "center",
       lineHeight: 1.5
     }
-  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "courbes" && React.createElement(Curves, { hist: hist, rules: rules, phaseAt: phaseAt }), tab === "suivi" && React.createElement(Suivi, { hist: hist, rules: rules, setRules: setRules, reprise: reprise, onEdit: setEditIdx }), tab === "reglages" && React.createElement(DataPanel, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), editIdx !== null && hist[editIdx] && React.createElement(SessionEditor, { key: editIdx, entry: hist[editIdx], plan: hist[editIdx].slot === slotIdx && hist[editIdx].m === mode ? runSteps : null, hist: hist, rules: rules, onClose: function () { setEditIdx(null); }, onSave: saveEdit }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
+  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "courbes" && React.createElement(Curves, { hist: hist, rules: rules, phaseAt: phaseAt, onEdit: setEditIdx }), tab === "suivi" && React.createElement(Suivi, { hist: hist, rules: rules, setRules: setRules, reprise: reprise, onEdit: setEditIdx }), tab === "reglages" && React.createElement(DataPanel, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), editIdx !== null && hist[editIdx] && React.createElement(SessionEditor, { key: editIdx, entry: hist[editIdx], plan: hist[editIdx].slot === slotIdx && hist[editIdx].m === mode ? runSteps : null, hist: hist, rules: rules, onClose: function () { setEditIdx(null); }, onSave: saveEdit }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
 }
 const container = document.getElementById('root');
 const root = ReactDOM.createRoot(container);
