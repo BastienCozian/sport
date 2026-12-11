@@ -328,6 +328,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
 </script>
 <script>
+window.SPORT_VERSION = {"date": "2026-12-11T15:20", "id": "7c77f3f"};
 
 const C = {
   bg: "#f2f2f7",
@@ -2227,9 +2228,10 @@ function LacuneCard({
   }, "\u23F1\uFE0F Timing : ", item.timing)));
 }
 function ProgressionCard({
-  prog
+  prog,
+  cur
 }) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(cur != null && cur >= 0 && cur < prog.steps.length ? cur : 0);
   const s = prog.steps[step];
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2290,7 +2292,7 @@ function ProgressionCard({
       fontWeight: step === i ? 700 : 400,
       cursor: "pointer"
     }
-  }, "\xC9tape ", st.num))), /*#__PURE__*/React.createElement("div", {
+  }, "\xC9tape ", st.num, i === cur ? " \xB7 actuelle" : ""))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.72rem",
       background: "rgba(5,150,105,0.07)",
@@ -2304,7 +2306,15 @@ function ProgressionCard({
       fontSize: "0.98rem",
       marginBottom: 3
     }
-  }, "\xC9tape ", s.num, " \u2014 ", s.label), /*#__PURE__*/React.createElement("div", {
+  }, "\xC9tape ", s.num, " \u2014 ", s.label), step === cur ? /*#__PURE__*/React.createElement("div", {
+    "data-step-current": "1",
+    style: {
+      fontSize: "0.84rem",
+      color: C.primary,
+      fontWeight: 700,
+      marginBottom: 4
+    }
+  }, "\xC9tape actuelle") : null, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: "0.32rem",
@@ -2599,6 +2609,19 @@ function buildSteps(warmup, tours, cardio, restSec, circuit) {
 // (Lenhart 2013, Hagen 2023, Doyle 2023, Van Hooren 2024).
 var COURSE = [{ n: 5, w: 1, r: 2 }, { n: 6, w: 1, r: 2 }, { n: 5, w: 1, r: 3 }, { n: 4, w: 1, r: 5 }, { n: 3, w: 1, r: 7 }, { c: 20 }, { c: 25 }, { c: 30 }];
 var COURSE_TIP = "Allure où vous pouvez encore parler, sans traîner. Pas courts et rapides, pied posé en douceur. Terrain plat, éviter les descentes.";
+// Fiche « Reprise de la course » (Suivi › Étapes) : les étapes COURSE et la règle de passage ci-dessus, rien de plus.
+PROGRESSIONS.splice(1, 0, {
+  id: "course", name: "Reprise de la course",
+  goal: "Revenir à 30 min de course continue sans douleur au genou",
+  context: "Progression validée par le kiné, à faire pendant la séance kiné. Avancer : 2 séances avec douleur au genou ≤ 2/10 et genou comme d'habitude le lendemain matin, la première au moins 7 jours avant. Douleur de 3 à 5/10 : refaire l'étape. Plus de 5/10, ou douleur qui dure : revenir à l'étape précédente.",
+  steps: COURSE.map(function (c, i) {
+    var run = c.c || c.n * c.r, tot = c.c || c.n * (c.w + c.r);
+    return { num: i + 1, label: courseLabel(i),
+      format: c.c ? run + " min de course" : run + " min de course · " + tot + " min en tout",
+      crit: i < COURSE.length - 1 ? "2 séances ≤ 2/10, 7 jours d'écart" : "Objectif atteint",
+      detail: COURSE_TIP + (i === 0 ? "\nLes minuteurs s'enchaînent seuls après le premier." : "") };
+  })
+});
 function courseLabel(e) { var c = COURSE[e] || COURSE[0]; return c.c ? c.c + " min de course sans marcher" : c.n + " × (" + c.w + " min marche + " + c.r + " min course)"; }
 function daysBetween(a, b) { var p = a.split("-"), q = b.split("-"); return Math.round((new Date(+q[0], q[1] - 1, +q[2]) - new Date(+p[0], p[1] - 1, +p[2])) / 864e5); }
 function courseAdvice(hist, e) {
@@ -2616,6 +2639,46 @@ function kneePending(hist) {
   var today = dayStr(new Date()), h = hist || [];
   for (var i = h.length - 1; i >= 0; i--) { var x = h[i]; if (x.rep || x.off) continue; if (x.knee != null && x.kneeAM == null && x.d < today && daysBetween(x.d, today) <= 3) return i; }
   return -1;
+}
+// Accueil : carte « Machines » (machines à paliers de la séance choisie), comme la carte Course.
+// Palier de la charge proposée, conseil déjà calculé, et choix manuel du palier pour la prochaine séance.
+function MachinesCard(p) {
+  var E = React.createElement, ids = [];
+  p.steps.forEach(function (s) { if (s.kind === "ex" && s.fig && LOADED[s.fig] !== undefined && stackFor(s.fig, p.rules) && ids.indexOf(s.fig) < 0) ids.push(s.fig); });
+  if (!ids.length) return null;
+  return E("div", { "data-machines": "1", style: { background: C.card, border: "1px solid " + C.border, borderRadius: 14, padding: "0.8rem 1rem 0.3rem", marginBottom: "0.8rem" } },
+    E("div", { style: { fontWeight: 700, fontSize: "1.05rem" } }, "Machines"),
+    ids.map(function (id, k) { return E(MachineRow, { key: id, id: id, first: k === 0, hist: p.hist, rules: p.rules, setRules: p.setRules, reprise: p.reprise, phase: p.phase }); }));
+}
+function MachineRow(p) {
+  var E = React.createElement, id = p.id, list = stackFor(id, p.rules);
+  var auto = autoLoad(id, p.hist, p.rules, p.reprise), man = manualLoad(id, p.hist, p.rules), w = man !== null ? man : auto;
+  var pi = progInfo(p.hist, id, p.rules);
+  var at = w === null ? -1 : list.indexOf(w), near = w === null ? -1 : list.indexOf(nearStack(w, list));
+  var setNx = function (v) { p.setRules(function (r) { var n = Object.assign({}, r || {}); n[id] = Object.assign({}, n[id] || {}); if (v === null || v === auto) delete n[id].nx; else n[id].nx = { w: v, t: Date.now() }; return n; }); };
+  var lastSets = pi ? (loadHistory(p.hist, id).slice(-1)[0].sets || []).filter(function (l) { return !l.x; }) : [];
+  var need = lastSets.length ? (lastSets[0].tx != null ? lastSets[0].tx : lastSets[0].tr) : null;
+  var advice = man !== null ? "Choisi à la main pour la prochaine séance (calcul : " + (auto === null ? "aucun" : fmtKg(auto) + " kg") + ")."
+    : p.reprise ? "Mode reprise, phase " + (p.phase + 1) + " : la phase prévoit " + fmtKg(phaseLoad(id, p.phase, p.rules)) + " kg."
+    : !pi ? "Charge de départ."
+    : pi.due ? "Hausse à " + fmtKg(pi.next) + " kg à la prochaine séance."
+    : pi.ok ? "Hausse à " + fmtKg(pi.next) + " kg à partir du " + fmtDay(pi.from) + "."
+    : "Rester à " + fmtKg(pi.cur) + " kg : toutes les séries " + (need ? "à " + need + " reps" : "aux reps prévues") + " d'abord.";
+  var sb = function (label, on, dis) { return E("button", { onClick: on, disabled: dis, style: { flex: 1, padding: "0.55rem 0.6rem", borderRadius: 10, border: "1px solid " + C.border, background: C.card, color: dis ? C.dim : C.secondary, fontSize: "0.92rem", fontWeight: 600 } }, label); };
+  return E("div", { "data-machine": id, style: { borderTop: p.first ? "none" : "1px solid " + C.border, padding: "0.7rem 0" } },
+    E("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" } },
+      E("span", { style: { fontWeight: 600 } }, exName(id)),
+      E("span", { style: { whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" } },
+        E("span", { style: { fontSize: "0.85rem", color: C.muted, marginRight: 8 } }, near < 0 ? "" : (at < 0 ? "≈ " : "") + "palier " + (near + 1) + " sur " + list.length),
+        E("span", { style: { fontWeight: 700 } }, w === null ? "–" : fmtKg(w) + " kg"))),
+    E("div", { "aria-hidden": "true", style: { display: "flex", gap: 3, margin: "0.45rem 0 0.35rem" } }, list.map(function (v, i) {
+      return E("span", { key: i, style: { flex: 1, height: 6, borderRadius: 3, background: i === near ? C.primary : i < near ? "#c7c7cc" : C.border } });
+    })),
+    E("div", { "data-machine-advice": "1", style: { fontSize: "0.88rem", color: man !== null ? C.text : pi && pi.due && !p.reprise ? C.primary : C.muted, lineHeight: 1.4 } }, advice),
+    E("div", { style: { display: "flex", gap: "0.5rem", marginTop: "0.5rem" } },
+      sb("Palier précédent", function () { setNx(stepStack(w, -1, list)); }, w === null || w <= list[0]),
+      sb("Palier suivant", function () { setNx(stepStack(w, 1, list)); }, w !== null && w >= list[list.length - 1])),
+    man !== null ? E("button", { "data-machine-reset": "1", onClick: function () { setNx(null); }, style: { background: "none", border: "none", color: C.secondary, fontSize: "0.88rem", fontWeight: 600, padding: "0.45rem 0 0" } }, "Revenir au calcul automatique" + (auto === null ? "" : " (" + fmtKg(auto) + " kg)")) : null);
 }
 function CourseCard(p) {
   var E = React.createElement, a = courseAdvice(p.hist, p.etape), max = COURSE.length - 1;
@@ -2873,6 +2936,16 @@ function SessionRunner(p) {
     return function () { document.removeEventListener("visibilitychange", vis); };
   }, []);
   var unmute = function () { Sound.init(); setMute(false); };
+  // Nouvelle version de l'appli arrivée pendant la séance (événement envoyé par le script du site) : bandeau, pas de rechargement forcé.
+  var _up = useState(!!window.__swNew), upd = _up[0], setUpd = _up[1];
+  React.useEffect(function () {
+    var on = function () { setUpd(true); };
+    window.addEventListener("sport-update", on);
+    return function () { window.removeEventListener("sport-update", on); };
+  }, []);
+  var updBar = upd ? E("div", { "data-update-banner": "1", style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", padding: "0.45rem 1rem", background: C.card, borderBottom: "1px solid " + C.border, fontSize: "0.9rem" } },
+    E("span", { style: { color: C.muted } }, "Nouvelle version de l'appli disponible. Votre séance est gardée."),
+    E("button", { onClick: function () { location.reload(); }, style: { background: "none", border: "none", color: C.secondary, fontWeight: 700, fontSize: "0.9rem", padding: "0.3rem 0", whiteSpace: "nowrap" } }, "Mettre à jour")) : null;
   var bellPath = "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0";
   var bell = function (size, off, color) { return E("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: color, strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, E("path", { d: bellPath }), off ? E("path", { d: "M3 3l18 18" }) : null); };
   var veil = mute ? E("div", { "data-touch-veil": "1", role: "button", "aria-label": "Réactiver les bips", onClick: unmute,
@@ -2967,7 +3040,7 @@ function SessionRunner(p) {
       card.kind !== "warmup" && s.fig ? E(Schema, { id: s.fig, h: 110, style: { justifyContent: "center", marginTop: "0.8rem" } }) : null,
       pills, warmList,
       !resting && card.kind !== "warmup" && s.dur > 0 ? E(StepTimer, { key: "t" + focus, dur: s.dur, auto: !!s.autoStart, prep: s.autoStart ? 0 : p.prep, color: C.primary, onDone: s.chain ? function () { go(idx + 1, "fait"); } : null }) : null,
-      !resting && card.kind !== "warmup" ? E(SetInputs, { step: s, val: vals[focus] || defaultVals(steps, vals, focus, p.hist, p.rules, p.reprise), reprise: p.reprise, rules: p.rules,
+      !resting && card.kind !== "warmup" ? E(SetInputs, { step: s, val: vals[focus] || defaultVals(steps, vals, focus, p.hist, p.rules, p.reprise), reprise: p.reprise, rules: p.rules, hist: p.hist,
         onChange: function (v) { setVals(function (o) { var m = Object.assign({}, o); m[focus] = v; return m; }); },
         info: hasLoad(s) ? progInfo(p.hist, s.fig, p.rules) : null }) : null,
       card.kind !== "warmup" && note ? E("div", { style: { fontSize: "0.98rem", lineHeight: 1.5, marginTop: "1rem" } }, note) : null,
@@ -2989,7 +3062,7 @@ function SessionRunner(p) {
             : E("div", { style: { display: "flex", gap: "0.5rem" } }, bar("Passer", function () { go(idx + 1, "passé"); }), bar(mainLabel, function () { go(idx + 1, "fait"); }, { main: true, flex: 2.4 })));
   }
   return E("div", { "data-runner": "1", style: { position: "fixed", inset: 0, zIndex: 50, background: C.bg, color: C.text, display: "flex", flexDirection: "column", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" } },
-    head,
+    updBar, head,
     E("div", { style: { flex: 1, overflowY: "auto", padding: "0.4rem 1rem 1rem" } }, body),
     E("div", { style: { padding: "0.6rem 1rem 0.9rem", borderTop: "1px solid " + C.border, background: C.card } }, foot),
     veil);
@@ -3052,6 +3125,14 @@ function RehabLink(p) {
     E("span", null, E("span", { style: { display: "block", fontWeight: 600, fontSize: "1rem" } }, "Rééducation des poignets"),
       E("span", { style: { display: "block", fontSize: "0.9rem", color: C.muted, marginTop: 2 } }, "Tous les jours · environ 15 min")),
     E("span", { "aria-hidden": "true", style: { color: C.dim, fontSize: "1.3rem" } }, "›"));
+}
+// Bas des Réglages : date de la version (injectée par build.py dans window.SPORT_VERSION) pour vérifier une mise à jour.
+function VersionLine() {
+  var v = window.SPORT_VERSION;
+  if (!v || !v.date) return null;
+  var d = v.date.split("T"), h = (d[1] || "").split(":");
+  return React.createElement("div", { "data-version": v.id, style: { fontSize: "0.82rem", color: C.dim, textAlign: "center", margin: "0.4rem 0 1rem" } },
+    "Version du " + fmtDate(d[0]) + " " + d[0].split("-")[0] + (h.length > 1 ? ", " + (+h[0]) + " h " + h[1] : ""));
 }
 // Réglages › Séance guidée : ordre des séries, repos entre les tours, test du bip
 function GuidedSettings(p) {
@@ -3243,9 +3324,10 @@ function SessionDetail(p) {
   var E = React.createElement;
   var exLoad = function (e) {
     if (LOADED[e.ex] === undefined) return null;
+    var m = manualLoad(e.ex, p.hist, p.rules);
+    if (m !== null) return m;
     if (e.load != null) return e.load;
-    var pi = progInfo(p.hist, e.ex, p.rules);
-    return pi ? (pi.due && !p.reprise ? pi.next : pi.cur) : startLoad(e.ex, p.rules);
+    return autoLoad(e.ex, p.hist, p.rules, p.reprise);
   };
   var exList = function (t) { return (t.exercises || []).map(function (e, i) { return E(DetailEx, { key: i, e: e, first: i === 0, load: exLoad(e) }); }); };
   var tourCard = function (t, k, head) {
@@ -3713,15 +3795,28 @@ function progInfo(hist, id, rules) {
   return { cur: cur, since: since, next: upLoad(id, cur, pas, rules), from: from, ok: last.ok, due: !KINE_FIXED[id] && last.ok && today >= from, pas: pas, sem: sem, n: h.length, fixed: !!KINE_FIXED[id], stack: !!stackFor(id, rules) };
 }
 // Valeurs proposées pour l'étape i : charge déjà utilisée dans la séance, sinon celle de la règle ; répétitions prévues.
+// Charge choisie à la main sur l'accueil (carte Machines) : sport-prog[id].nx = { w, t }.
+// Valable jusqu'à ce qu'une séance enregistrée après ce choix contienne une charge pour l'exercice.
+function manualLoad(id, hist, rules) {
+  var nx = ((rules || {})[id] || {}).nx;
+  if (!nx || numOf(nx.w) === null) return null;
+  var used = liveHist(hist).some(function (x) { return (x.t || 0) > nx.t && (x.log || []).some(function (l) { return l.id === id && l.ok && numOf(l.w) !== null; }); });
+  return used ? null : numOf(nx.w);
+}
+// Charge calculée pour la prochaine séance (sans le choix manuel)
+function autoLoad(id, hist, rules, reprise) {
+  var pi = progInfo(hist, id, rules);
+  return pi ? (pi.due && !reprise ? pi.next : pi.cur) : startLoad(id, rules);
+}
+function plannedLoad(id, hist, rules, reprise) { var m = manualLoad(id, hist, rules); return m !== null ? m : autoLoad(id, hist, rules, reprise); }
 function defaultVals(steps, vals, i, hist, rules, reprise) {
   var s = steps[i], v = {};
   if (hasReps(s)) v.r = targetReps(s.sub);
   if (hasSec(s)) v.s = s.dur;
   if (hasLoad(s)) {
     for (var j = i - 1; j >= 0; j--) if (steps[j].fig === s.fig && vals[j] && numOf(vals[j].w) !== null) { v.w = numOf(vals[j].w); return v; }
-    var pi = progInfo(hist, s.fig, rules);
-    if (pi) v.w = pi.due && !reprise ? pi.next : pi.cur;
-    else if (startLoad(s.fig, rules) !== null) v.w = startLoad(s.fig, rules);
+    var w = plannedLoad(s.fig, hist, rules, reprise);
+    if (w !== null) v.w = w;
   }
   return v;
 }
@@ -3784,7 +3879,8 @@ function SetInputs(p) {
   var s = p.step, v = p.val || {}, E = React.createElement, pi = p.info;
   if (!hasLoad(s) && !hasReps(s) && !hasSec(s)) return null;
   var set = function (k) { return function (x) { var n = Object.assign({}, v); n[k] = x; p.onChange(n); }; };
-  var hint = !hasLoad(s) ? null : !pi ? (startLoad(s.fig, p.rules) !== null ? "Charge de départ : " + fmtKg(startLoad(s.fig, p.rules)) + " kg (modifiable dans Suivi › Charges)." : "Première fois : notez la charge utilisée.")
+  var man = hasLoad(s) ? manualLoad(s.fig, p.hist, p.rules) : null;
+  var hint = !hasLoad(s) ? null : man !== null ? "Charge choisie sur l'accueil : " + fmtKg(man) + " kg." : !pi ? (startLoad(s.fig, p.rules) !== null ? "Charge de départ : " + fmtKg(startLoad(s.fig, p.rules)) + " kg (modifiable dans Suivi › Charges)." : "Première fois : notez la charge utilisée.")
     : pi.fixed ? "Charge fixée par le kiné. Dernière : " + fmtKg(pi.cur) + " kg."
     : p.reprise ? "Mode reprise : la charge suit la phase. Dernière : " + fmtKg(pi.cur) + " kg."
     : pi.due ? "Hausse prévue : " + fmtKg(pi.next) + " kg (dernière : " + fmtKg(pi.cur) + " kg)."
@@ -4460,7 +4556,8 @@ function App() {
       onStart: function () { setRunning(true); },
       opt: t4Optional && t4Plan ? { g: String(t4Plan.label).split(" · ")[0], on: !!opt4, names: (t4Plan.exercises || []).map(function (e) { return exName(e.ex); }), toggle: function () { setOpt4(!opt4); } } : null }),
     seance === "K" && React.createElement(CourseCard, { etape: courseEtape, setEtape: setCourseEtape, hist: hist }),
-    running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, prep: prepSec, askKnee: seance === "K", onClose: function () { setRunning(false); }, onFinish: markDone }),
+    seance !== "K" && React.createElement(MachinesCard, { steps: runSteps, hist: hist, rules: rules, setRules: setRules, reprise: reprise, phase: reprisePhase }),
+    running && React.createElement(SessionRunner, { steps: runSteps, sig: runSig, hist: hist, rules: rules, reprise: reprise, prep: prepSec, askKnee: seance === "K", onClose: function () { setRunning(false); if (window.__swNew) setTimeout(function () { location.reload(); }, 300); }, onFinish: markDone }),
     React.createElement(DoneMark, { hist: hist, slot: slotIdx, onMark: function () { markDone(null); }, onUnmark: unmarkDone, onEdit: function () { setEditIdx(hist.indexOf(doneThisWeek(hist, slotIdx))); } }),
     React.createElement(BackupReminder, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }),
     React.createElement(RehabLink, { onOpen: function () { setTab("rehab"); window.scrollTo(0, 0); } }),
@@ -4579,7 +4676,9 @@ function App() {
       cursor: "pointer"
     }
   }, p.name))), currentProg && /*#__PURE__*/React.createElement(ProgressionCard, {
-    prog: currentProg
+    key: progId,
+    prog: currentProg,
+    cur: progId === "course" ? courseEtape : progId === "reprise" ? (reprise ? reprisePhase : 4) : null
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "0.82rem",
@@ -4954,7 +5053,7 @@ function App() {
       textAlign: "center",
       lineHeight: 1.5
     }
-  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "courbes" && React.createElement(Curves, { hist: hist, rules: rules, phaseAt: phaseAt, onEdit: setEditIdx }), tab === "suivi" && React.createElement(Suivi, { hist: hist, rules: rules, setRules: setRules, reprise: reprise, onEdit: setEditIdx }), tab === "reglages" && React.createElement(DataPanel, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), editIdx !== null && hist[editIdx] && React.createElement(SessionEditor, { key: editIdx, entry: hist[editIdx], plan: hist[editIdx].slot === slotIdx && hist[editIdx].m === mode ? runSteps : null, hist: hist, rules: rules, onClose: function () { setEditIdx(null); }, onSave: saveEdit }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
+  }, "Schoenfeld (2016/2017) \xB7 Helms (2016) \xB7 Silbernagel (2007) · Ingwersen (2017) \xB7 Yoon (2021) \xB7 Malliaras (BJSM) \xB7 Wilson (2012)"), tab === "courbes" && React.createElement(Curves, { hist: hist, rules: rules, phaseAt: phaseAt, onEdit: setEditIdx }), tab === "suivi" && React.createElement(Suivi, { hist: hist, rules: rules, setRules: setRules, reprise: reprise, onEdit: setEditIdx }), tab === "reglages" && React.createElement(DataPanel, { hist: hist, backupAt: backupAt, setBackupAt: setBackupAt }), tab === "reglages" && React.createElement(VersionLine), editIdx !== null && hist[editIdx] && React.createElement(SessionEditor, { key: editIdx, entry: hist[editIdx], plan: hist[editIdx].slot === slotIdx && hist[editIdx].m === mode ? runSteps : null, hist: hist, rules: rules, onClose: function () { setEditIdx(null); }, onSave: saveEdit }), React.createElement(BottomBar, { tab: tab, setTab: setTab }));
 }
 const container = document.getElementById('root');
 const root = ReactDOM.createRoot(container);
@@ -4962,7 +5061,20 @@ root.render(React.createElement(App));
 
 </script>
 <script>
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator) {
+  var swHad = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(function (reg) {
+    var check = function () { reg.update().catch(function () {}); };
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") check(); });
+    setInterval(check, 30 * 60 * 1000);
+  }).catch(function () {});
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!swHad) { swHad = true; return; }
+    window.__swNew = true;
+    if (!document.querySelector("[data-runner]")) location.reload();
+    else window.dispatchEvent(new Event("sport-update"));
+  });
+}
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 </script>
 </body>
